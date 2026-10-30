@@ -1,9 +1,9 @@
-import { logEvent, observationMetadata } from '@/api/logger';
+import { logEvent } from '@/api/logger';
 
-export interface IAutograderEvent extends Record<string, unknown> {
+export interface IAutograderEvent {
   grader_id: string;
   output: string;
-  success: boolean | null;
+  success: boolean;
   notebook?: string;
 }
 
@@ -13,8 +13,9 @@ export async function logAutograderEvent(
   logEvent({
     event_type: 'autograder_info',
     payload: {
-      ...observationMetadata,
-      ...event,
+      grader_id: event.grader_id,
+      output: event.output,
+      success: event.success,
       timestamp: new Date().toISOString(),
       notebook: event.notebook || ''
     }

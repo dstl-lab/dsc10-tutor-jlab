@@ -14,6 +14,7 @@ from .practice_problems.handler import (
     RandomExamQuestionHandler,
 )
 from .agents.tutor_agent import ask_tutor, stream_ask_tutor
+from .chatsight import ChatSightDashboardHandler, ChatSightSummariesHandler
 from .tools.files_tool import ListFilesHandler, ReadFileHandler, SearchFilesHandler
 
 
@@ -135,6 +136,9 @@ def setup_handlers(web_app):
         (url("ask-stream"), AskStreamHandler),
         (url("practice-problems"), PracticeProblemsHandler),
         (url("random-exam-question"), RandomExamQuestionHandler),
+        (url("chatsight", "summaries"), ChatSightSummariesHandler),
+        (url("chatsight", "app"), ChatSightDashboardHandler),
+        (url("chatsight", "app", "(.*)"), ChatSightDashboardHandler),
     ]
     
     web_app.add_handlers(host_pattern, handlers)

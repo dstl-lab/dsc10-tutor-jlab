@@ -5,11 +5,15 @@ import {
 } from '@jupyterlab/application';
 
 import { MainAreaWidget } from '@jupyterlab/apputils';
+import { URLExt } from '@jupyterlab/coreutils';
 import { INotebookTracker } from '@jupyterlab/notebook';
+import { ServerConnection } from '@jupyterlab/services';
 import { ISettingRegistry } from '@jupyterlab/settingregistry';
+import { Widget } from '@lumino/widgets';
 
 import { createAppWidget } from './AppWidget';
-// import { requestAPI } from './handler';
+
+export const OPEN_DASHBOARD_COMMAND = 'dsc10-tutor-jlab:open-dashboard';
 
 const plugin: JupyterFrontEndPlugin<void> = {
   id: 'dsc10-tutor-jlab-frontend:plugin',
@@ -23,6 +27,54 @@ const plugin: JupyterFrontEndPlugin<void> = {
     settingRegistry: ISettingRegistry | null
   ) => {
     console.log('JupyterLab extension dsc10-tutor-jlab-frontend is activated!');
+
+    let dashboardWidget: MainAreaWidget<Widget> | null = null;
+
+    app.commands.addCommand(OPEN_DASHBOARD_COMMAND, {
+      label: 'ChatSight Dashboard',
+      caption: 'Open the ChatSight student dashboard',
+      execute: () => {
+        const settings = ServerConnection.makeSettings();
+        const dashboardUrl = URLExt.join(
+          settings.baseUrl,
+          'dsc10-tutor-jlab-backend',
+          'chatsight',
+          'app/'
+        );
+
+        if (dashboardWidget && !dashboardWidget.isDisposed) {
+          const iframe = dashboardWidget.content.node.querySelector('iframe');
+          if (iframe) {
+            iframe.src = `${dashboardUrl}?t=${Date.now()}`;
+          }
+          app.shell.activateById(dashboardWidget.id);
+          return;
+        }
+
+        const content = new Widget();
+        content.addClass('jp-ChatSightDashboardContainer');
+        content.node.style.height = '100%';
+        content.node.style.width = '100%';
+        const iframe = document.createElement('iframe');
+        iframe.title = 'ChatSight Dashboard';
+        iframe.src = dashboardUrl;
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.border = '0';
+        content.node.appendChild(iframe);
+
+        dashboardWidget = new MainAreaWidget({ content });
+        dashboardWidget.id = 'chatsight-dashboard-widget';
+        dashboardWidget.title.label = 'ChatSight Dashboard';
+        dashboardWidget.title.closable = true;
+        dashboardWidget.disposed.connect(() => {
+          dashboardWidget = null;
+        });
+
+        app.shell.add(dashboardWidget, 'main');
+        app.shell.activateById(dashboardWidget.id);
+      }
+    });
 
     if (settingRegistry) {
       settingRegistry

@@ -1,0 +1,16 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite --host 127.0.0.1 --port 4181 --strictPort",
+        "build": "vite build"
+    },
+    "dependencies": {
+        "react": "^19",
+        "react-dom": "^19",
+        "vite": "^7",
+        "lucide-react": "^1",
+        "@fontsource-variable/inter": "^5",
+        "papaparse": "^5"
+    }
+}

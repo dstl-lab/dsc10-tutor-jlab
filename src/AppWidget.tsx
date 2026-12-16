@@ -15,19 +15,40 @@ import { CommandRegistry } from '@lumino/commands';
 import { type Widget } from '@lumino/widgets';
 
 import Chat from '@/components/Chat';
-import { NotebookProvider } from '@/contexts/NotebookContext';
+import { NotebookProvider, useNotebook } from '@/contexts/NotebookContext';
 
 // set the min-width to be same as the other default jupyterlab right sidebar
 // widgets (the property inspector and debugger, as of this writing)
 const APP_MIN_WIDTH = '300px';
 
 function App() {
+  const { commands, flushSummaries } = useNotebook();
+
+  const handleOpenDashboard = () => {
+    void flushSummaries()
+      .catch(() => undefined)
+      .finally(() => {
+        void commands?.execute('dsc10-tutor-jlab:open-dashboard');
+      });
+  };
+
   return (
     <div
       id="dsc10-tutor-jlab-app"
       className="flex h-full w-full flex-col gap-2 p-2"
     >
-      <strong className="text-center">🧑‍🏫 DSC 10 AI Tutor</strong>
+      <div className="flex items-center justify-between gap-2">
+        <strong className="text-center">🧑‍🏫 DSC 10 AI Tutor</strong>
+        {commands && (
+          <button
+            type="button"
+            onClick={handleOpenDashboard}
+            className="rounded border border-emerald-700/30 bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100"
+          >
+            ChatSight Dashboard
+          </button>
+        )}
+      </div>
       <Chat />
     </div>
   );

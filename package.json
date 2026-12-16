@@ -133,6 +133,8 @@
     },
     "eslintIgnore": [
         "node_modules",
+        "dashboard",
+        "dsc10_tutor_jlab_backend",
         "dist",
         "coverage",
         "**/*.d.ts",

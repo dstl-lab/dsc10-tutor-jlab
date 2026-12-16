@@ -28,10 +28,15 @@ const EXAM_END_PATTERN =
 export default function Chat() {
   const {
     notebookName,
+    activeCellIndex,
+    availableQuestions,
+    suggestedQuestion,
     getNearestMarkdownCell,
     getSanitizedNotebook,
-    getStructuredContext
+    getStructuredContext,
+    recordTutorQuery
   } = useNotebook();
+  const [selectedQuestion, setSelectedQuestion] = useState<string>('');
   const [messages, setMessages] = useState<IMessage[]>([]);
   const [isExamModeActive, setIsExamModeActive] = useState(false);
   const [examModeConversation, setExamModeConversation] = useState<string[]>(
@@ -143,6 +148,10 @@ export default function Chat() {
     const q = query.toLowerCase();
     return q.includes('practice problems') || q.includes('practice');
   };
+
+  useEffect(() => {
+    setSelectedQuestion('');
+  }, [activeCellIndex, notebookName]);
 
   useEffect(() => {
     return () => {
@@ -357,13 +366,18 @@ export default function Chat() {
             reset_conversation: shouldResetNext || undefined
           };
 
+      const confirmedQuestion = selectedQuestion || null;
+      setSelectedQuestion('');
+      recordTutorQuery(confirmedQuestion);
+
       logEvent({
         event_type: 'tutor_query',
         payload: {
           question: text,
           mode,
           conversation_id: conversationId,
-          notebook: notebookName
+          notebook: notebookName,
+          question_id: confirmedQuestion ?? 'unknown'
         }
       });
 
@@ -555,6 +569,29 @@ export default function Chat() {
         </Button>
         <ToggleMode mode={mode} setMode={setMode} disabled={isWaiting} />
       </div>
+      {availableQuestions.length > 0 && (
+        <div className="px-1">
+          <select
+            aria-label="Question for tutor"
+            className="w-full rounded border border-gray-300 bg-white px-2 py-1 text-xs text-gray-800"
+            value={selectedQuestion}
+            disabled={isWaiting}
+            onChange={e => setSelectedQuestion(e.target.value)}
+          >
+            <option value="">
+              {suggestedQuestion
+                ? `Confirm question (suggested ${suggestedQuestion})`
+                : 'Choose a question or general help'}
+            </option>
+            <option value="unknown">General help</option>
+            {availableQuestions.map(q => (
+              <option key={q} value={q}>
+                {q}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       <ChatMessages messages={messages} isWaiting={isWaiting} />
       <ChatMessageBox
         key={messageBoxKey}

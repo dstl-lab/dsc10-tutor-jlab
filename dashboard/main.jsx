@@ -210,15 +210,17 @@ function Dialog({ title, close, children }) {
     </dialog>
   );
 }
-function App({ profile }) {
+const inLab = document.documentElement.dataset.jlab === 'true';
+const noGrades = ids.map(() => null);
+function App({ profile, activity }) {
   const [page, setPage] = state('Today'),
     [modal, open] = state(''),
     [i, select] = state(5),
-    [scores, setScores] = state(profile?.scores ?? sample),
-    [hw, setHw] = state(profile?.hw ?? {}),
+    [scores, setScores] = state(inLab ? noGrades : (profile?.scores ?? sample)),
+    [hw, setHw] = state(activity?.hw ?? profile?.hw ?? {}),
     [session, setSession] = state(null);
   const [saved, save] = state(() =>
-    JSON.parse(localStorage.getItem('cs-practice-v1') || '{}')
+    inLab ? {} : JSON.parse(localStorage.getItem('cs-practice-v1') || '{}')
   );
   const [privateLog, setLog] = state({});
   const maya = scores === sample,
@@ -296,15 +298,25 @@ function App({ profile }) {
             ))}
           </nav>
           <button onClick={() => open('profile')}>
-            {maya ? 'Maya Chen' : matched ? 'Fall student' : 'Local student'}
+            {inLab
+              ? 'JupyterLab'
+              : maya
+                ? 'Maya Chen'
+                : matched
+                  ? 'Fall student'
+                  : 'Local student'}
             <b className="avatar">{maya ? 'MC' : 'LS'}</b>
           </button>
         </div>
       </header>
       <main>
         {page === 'Today' && <Today {...context} />}
-        {matched && ['Today', 'Progress'].includes(page) && (
-          <ActivityCard hw={hw} onClick={() => open('activity')} />
+        {(matched || inLab) && ['Today', 'Progress'].includes(page) && (
+          <ActivityCard
+            activity={activity}
+            hw={hw}
+            onClick={() => open('activity')}
+          />
         )}
         {page === 'Course' && <Course {...context} />}
         {page === 'Review' && <Review {...context} />}
@@ -318,21 +330,36 @@ function App({ profile }) {
         {page === 'Progress' && <Progress {...context} />}
         {modal === 'activity' && (
           <Dialog title="HW2 by question" close={() => open('')}>
-            <ActivityList hw={hw} />
+            <ActivityList live={inLab} hw={hw} />
           </Dialog>
         )}
         <footer>
           <button onClick={() => open('profile')}>
-            {maya
-              ? 'Maya Chen · Demo scores and practice history'
-              : matched
-                ? 'Fall 2026 · Matched Quiz 2A and HW2 · Session only'
-                : 'Local scores · Session only'}{' '}
+            {inLab
+              ? 'Local notebook activity · Quiz scores unavailable'
+              : maya
+                ? 'Maya Chen · Demo scores and practice history'
+                : matched
+                  ? 'Fall 2026 · Matched Quiz 2A and HW2 · Session only'
+                  : 'Local scores · Session only'}{' '}
             · Data settings
           </button>
         </footer>
       </main>
-      {modal === 'profile' && (
+      {modal === 'profile' && inLab && (
+        <Dialog title="JupyterLab data" close={() => open('')}>
+          <p>
+            Homework 2 shows saved activity from this Jupyter server. Reopen the
+            dashboard to load recent changes.
+          </p>
+          <p>
+            Quiz grades are not connected. Fall 2026 questions and class
+            averages are reference material. Practice results last only until
+            this dashboard reloads.
+          </p>
+        </Dialog>
+      )}
+      {modal === 'profile' && !inLab && (
         <Dialog title="Student data" close={() => open('')}>
           <p>
             Fall 2026 course dates and quiz content. Maya’s scores and starting
@@ -480,6 +507,24 @@ function Settings({ apply }) {
   );
 }
 function Today({ practice, review, go, first, scores, focus, plan }) {
+  if (inLab)
+    return (
+      <>
+        <Head tag="DSC 10　/　JupyterLab" title="Your workspace" />
+        <section className="hero today flex">
+          <div>
+            <small>Fall 2026　/　Practice</small>
+            <h2>Explore Quiz 2A</h2>
+            <p>
+              Quiz scores aren’t connected. Choose a question to review or
+              practice.
+            </p>
+            <CTA onClick={() => review(5)}>Browse questions</CTA>
+          </div>
+          <Graph />
+        </section>
+      </>
+    );
   const exams = courseEvents
     .filter(e => e.date > '2026-10-19' && ['exam', 'quiz'].includes(e.kind))
     .slice(0, 2);
@@ -595,6 +640,11 @@ function Details({ n, hw, compare, close, matched }) {
   return (
     <Dialog title={'Quiz 2A · Question ' + part(n)} close={close}>
       <p>{q.prompt}</p>
+      {inLab && compare && (
+        <p>
+          Saved HW2 activity from JupyterLab. Class totals are from Fall 2026.
+        </p>
+      )}
       {matched && compare && (
         <p>
           Oct 13–15 · Edits and runs are reconstructed. Tutor counts include
@@ -619,9 +669,7 @@ function Details({ n, hw, compare, close, matched }) {
                   {s[4] - s[5] - s[6]} unknown) · {s[7]} tutor queries
                 </p>
               )}
-              {!s && matched && (
-                <p>No linked activity recorded in this window.</p>
-              )}
+              {!s && (matched || inLab) && <p>No linked activity available.</p>}
               {h && (
                 <span>
                   Fall class · {h.passed.toLocaleString()} of{' '}
@@ -731,13 +779,17 @@ function Review({ i, scores, partial, review, practice, open }) {
           <h2>
             {avg
               ? 'Quiz 2A · Class averages'
-              : partial.length +
-                ' question' +
-                (partial.length === 1 ? '' : 's') +
-                ' to revisit'}
+              : inLab
+                ? 'Quiz 2A questions'
+                : partial.length +
+                  ' question' +
+                  (partial.length === 1 ? '' : 's') +
+                  ' to revisit'}
           </h2>
           {avg ? (
             <span>219 graded submissions</span>
+          ) : inLab ? (
+            <span>Quiz scores unavailable</span>
           ) : (
             <span className="legend">
               ● {partial.filter(n => s[n] > 0).length} partial credit　
@@ -898,7 +950,13 @@ function Practice({
   return (
     <>
       <Head
-        tag={solo ? 'Tuesday, October 20' : 'Today　/　Practice'}
+        tag={
+          inLab
+            ? 'Quiz practice'
+            : solo
+              ? 'Tuesday, October 20'
+              : 'Today　/　Practice'
+        }
         title={
           solo
             ? first === 'there'
@@ -1081,7 +1139,7 @@ function Practice({
               {q >= 0 && (
                 <div className="row">
                   <Tile icon={ClipboardList} gold />
-                  Oct 16　 Quiz 2 ·{' '}
+                  Quiz 2 ·{' '}
                   {scores[q] == null
                     ? 'No score'
                     : scores[q] + '/' + max[q] + ' points'}
@@ -1182,7 +1240,7 @@ function Course({ practice, review }) {
         <section>
           <div className="flex">
             <h2>
-              {start === '2026-10-19' ? 'This week' : 'Week of'}{' '}
+              {!inLab && start === '2026-10-19' ? 'This week' : 'Week of'}{' '}
               <span>
                 {courseDate(start)}–
                 {start.slice(5, 7) === end.slice(5, 7)
@@ -1215,7 +1273,11 @@ function Course({ practice, review }) {
               key={e.date + e.kind}
               onClick={() => show(e)}
             >
-              <DateBox date={e.date} week active={e.date === '2026-10-19'} />
+              <DateBox
+                date={e.date}
+                week
+                active={!inLab && e.date === '2026-10-19'}
+              />
               <Tile
                 gold={e.kind !== 'lecture'}
                 icon={
@@ -1230,7 +1292,7 @@ function Course({ practice, review }) {
                 {e.label.replace('HW ', 'Homework ')}
                 <p>{e.detail.split(' · due')[0]}</p>
               </div>
-              {e.date === '2026-10-19' ? (
+              {!inLab && e.date === '2026-10-19' ? (
                 <em className="pass">Today</em>
               ) : e.detail.includes(' · due') ? (
                 <strong>Due 11:59 PM</strong>
@@ -1244,7 +1306,7 @@ function Course({ practice, review }) {
             <div className="actions">
               <DateBox date="2026-10-26" />
               <div>
-                <small>In 7 days</small>
+                <small>{inLab ? 'Fall 2026' : 'In 7 days'}</small>
                 <h2>Midterm exam</h2>Monday, Oct 26　·　Lectures 1–12
               </div>
             </div>
@@ -1499,18 +1561,13 @@ if (document.documentElement.dataset.fall) {
         <main>Fall profile unavailable. Reload the local preview.</main>
       )
     );
-} else if (document.documentElement.dataset.jlab) {
-  fetch('../summaries', { cache: 'no-store' })
-    .then(r => (r.ok ? r.json() : null))
-    .then(data => {
-      const hw = data?.hw || {};
-      root.render(
-        Object.keys(hw).length ? (
-          <App profile={{ scores: [...sample], hw }} />
-        ) : (
-          <App />
-        )
-      );
+} else if (inLab) {
+  fetch('../summaries?assignment=hw2', { cache: 'no-store' })
+    .then(async r => {
+      if (!r.ok) throw Error();
+      const data = await r.json();
+      if (!data?.ok || !data.hw) throw Error();
+      root.render(<App activity={data} />);
     })
-    .catch(() => root.render(<App />));
+    .catch(() => root.render(<App activity={{ ok: false, hw: {} }} />));
 } else root.render(<App />);

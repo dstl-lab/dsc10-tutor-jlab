@@ -159,3 +159,25 @@ async def test_dashboard_static_serving(jp_fetch, tmp_path, monkeypatch):
         assert False, "Expected 404"
     except HTTPClientError as exc:
         assert exc.code == 404
+
+
+async def test_hw2_dashboard_scope(jp_fetch, tmp_path, monkeypatch):
+    monkeypatch.setenv("DSC10_CHATSIGHT_SUMMARY_PATH", str(tmp_path / "local.json"))
+    rows = [
+        dict(slot=100, page="tab", notebook=name, task=task, counts=[1] + [0] * 7)
+        for name, task in [
+            ("hw2.ipynb", "unknown"),
+            ("hw3.ipynb", "unknown"),
+            ("hw3.ipynb", "q1_1"),
+            ("HW2.ipynb", "q1_1"),
+            ("renamed.ipynb", "hw2_q1_1"),
+        ]
+    ]
+    chatsight.upsert_summary_batch(json.dumps({"rows": rows}).encode())
+    response = await jp_fetch(
+        "dsc10-tutor-jlab-backend", "chatsight", "summaries", params={"assignment": "hw2"}
+    )
+    assert json.loads(response.body)["hw"] == {
+        "unknown": [1] + [0] * 7,
+        "hw2_q1_1": [2] + [0] * 7,
+    }

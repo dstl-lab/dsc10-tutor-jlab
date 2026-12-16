@@ -10,7 +10,7 @@ const labels = [
   'Failed',
   'Tutor queries'
 ];
-export function ActivityCard({ hw, onClick }) {
+export function ActivityCard({ hw, onClick, activity }) {
   const count = Object.keys(hw).filter(k => k.startsWith('hw2_q')).length;
   const sums = labels.map((_, i) =>
     Object.values(hw).reduce((n, row) => n + row[i], 0)
@@ -22,11 +22,27 @@ export function ActivityCard({ hw, onClick }) {
           <ChartNoAxesColumn />
           Homework 2 activity
         </h2>
-        <button className="link" onClick={onClick}>
-          By question <ChevronRight />
-        </button>
+        {Object.keys(hw).length > 0 && (
+          <button className="link" onClick={onClick}>
+            By question <ChevronRight />
+          </button>
+        )}
       </div>
-      <p>Oct 13–15 · {count} of 28 questions with linked activity</p>
+      {activity ? (
+        <p role="status">
+          {!activity.ok
+            ? 'Could not load saved activity. Reopen the dashboard to retry.'
+            : !activity.enabled
+              ? 'Recording is off. Only previously saved activity is shown.'
+              : Object.keys(hw).length
+                ? 'Saved in JupyterLab · ' +
+                  count +
+                  ' questions with linked activity'
+                : 'No HW2 activity saved yet. Reopen the dashboard after working in HW2.'}
+        </p>
+      ) : (
+        <p>Oct 13–15 · {count} of 28 questions with linked activity</p>
+      )}
       <div className="counts">
         {labels.map((label, i) => (
           <div key={label}>
@@ -36,24 +52,40 @@ export function ActivityCard({ hw, onClick }) {
         ))}
       </div>
       <p className="note">
-        Totals include unassigned activity. Edits and runs were reconstructed
-        from notebook structure. Checks include retries.
+        {activity ? (
+          'Totals include saved unassigned activity and repeat checks. Reopen the dashboard to refresh.'
+        ) : (
+          <>
+            Totals include unassigned activity. Edits and runs were
+            reconstructed from notebook structure. Checks include retries.
+          </>
+        )}
       </p>
     </section>
   );
 }
-export function ActivityList({ hw }) {
+export function ActivityList({ hw, live }) {
   return (
     <>
-      <p>
-        October 13–15, Pacific time. These logs cover only part of the homework
-        period. Missing activity doesn’t imply a question was skipped.
-      </p>
-      <p>
-        Grader IDs identify checks. Edits and runs are estimates. Only clear,
-        nonconflicting question references link tutor queries. Unassigned events
-        appear separately.
-      </p>
+      {live ? (
+        <p>
+          Saved HW2 activity. Checks include retries. Events without a question
+          ID are shown separately.
+        </p>
+      ) : (
+        <>
+          <p>
+            October 13–15, Pacific time. These logs cover only part of the
+            homework period. Missing activity doesn’t imply a question was
+            skipped.
+          </p>
+          <p>
+            Grader IDs identify checks. Edits and runs are estimates. Only
+            clear, nonconflicting question references link tutor queries.
+            Unassigned events appear separately.
+          </p>
+        </>
+      )}
       {Object.keys(hw)
         .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
         .map(key => {

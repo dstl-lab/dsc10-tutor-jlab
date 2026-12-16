@@ -184,7 +184,7 @@ def upsert_summary_batch(raw_body: bytes) -> dict:
     }
 
 
-def read_aggregated_summaries() -> dict:
+def read_aggregated_summaries(*, hw2_only: bool = False) -> dict:
     with _LOCK:
         path = resolve_store_path()
         store = _load_store(path)
@@ -193,6 +193,16 @@ def read_aggregated_summaries() -> dict:
     by_task: dict[str, list[int]] = {}
     for item in store.values():
         task = item["task"]
+        if hw2_only:
+            # Tagged copies may have been renamed. Only attribute untagged
+            # activity when the original assignment filename identifies it.
+            if not task.startswith("hw2_q"):
+                if item["notebook"].lower() != "hw2.ipynb":
+                    continue
+                if re.fullmatch(r"q[0-9]+_[0-9]+", task):
+                    task = "hw2_" + task
+                elif task not in {"check_all", "citations", "unknown"}:
+                    task = "unknown"
         target = by_task.setdefault(task, [0] * 8)
         for idx, val in enumerate(item["counts"]):
             target[idx] += val
@@ -210,7 +220,8 @@ class ChatSightSummariesHandler(APIHandler):
     @tornado.web.authenticated
     def get(self):
         self.set_header("Cache-Control", "no-store")
-        self.finish(json.dumps(read_aggregated_summaries()))
+        hw2_only = self.get_query_argument("assignment", "") == "hw2"
+        self.finish(json.dumps(read_aggregated_summaries(hw2_only=hw2_only)))
 
     @tornado.web.authenticated
     def post(self):

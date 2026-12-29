@@ -1,0 +1,1147 @@
+{
+  "study-design": [
+    {
+      "id": "13.7",
+      "source": "Question 13 from Winter 2021 Midterm Exam",
+      "url": "https://practice.dsc10.com/lectures/lec13/index.html#problem-7",
+      "original": "https://practice.dsc10.com/wi21-midterm/index.html#problem-13",
+      "cacheId": "lecture_13_prob_12",
+      "context": "",
+      "body": "<p>Describe in your own words the difference between a probability\ndistribution and an empirical distribution. Give an example of what each\ndistribution might look like for a certain experiment. Choose an\nexperiment that we have not already seen in this class.</p>",
+      "choices": [],
+      "mode": "written",
+      "answer": null,
+      "solution": "<p><strong>Answer: </strong> There are many possible correct answers.\nBelow are some student responses that earned full credit, lightly edited\nfor clarity.</p>"
+    },
+    {
+      "id": "13.13",
+      "source": "Question 2 from Winter 2026 Quiz 3",
+      "url": "https://practice.dsc10.com/lectures/lec13/index.html#problem-13",
+      "original": "https://practice.dsc10.com/wi26-quiz3/index.html#problem-2",
+      "cacheId": null,
+      "context": "<p>Ray and Minchan have a joint playlist that combines all songs they\nboth listened to in the past month. Each row in the <code>songs</code>\nDataFrame represents a song in the playlist. The columns are:\n<code>song_name</code> (str), <code>artist</code> (str),\n<code>genre</code> (str), as well as two columns for the number of times\neither has played each song, <code>plays_ray</code> (int) and\n<code>plays_minchan</code> (int). Below are the first six rows of\n<code>songs</code>, though there are many more entries.</p>\n<center><img src=\"./practice/20.png\" alt=\"Original problem figure\"></center>",
+      "body": "<p><strong>Select all</strong> sampling methods below where the\nresulting sample is a simple random sample (SRS) of 20 songs from the\n<code>songs</code> DataFrame.</p>",
+      "choices": [
+        "<p> Use <code>songs.sample(20, replace=1)</code></p>",
+        "<p> Use\n<code>np.random.multinomial(20, np.ones(songs.shape[0]) / songs.shape[0])</code>\nto decide how many times to take each row for a sample.</p>",
+        "<p> <code>np.random.choice(songs.get(\"song_name\"), 20)</code></p>",
+        "<p> Randomly pick 20 genres without replacement, then within each picked\ngenre, randomly pick a song.</p>",
+        "<p> Randomly pick 20 artists without replacement, then within each picked\nartist, randomly pick a song.</p>",
+        "<p> None of the above.</p>"
+      ],
+      "mode": "checkbox",
+      "answer": [
+        5
+      ],
+      "solution": "<p><strong>Answer:</strong> None of the above</p>\n<ul>\n<li><strong>Option 1:</strong> <code>replace=1</code> means sampling\nwith replacement, which is not an SRS (SRS requires sampling without\nreplacement).</li>\n<li><strong>Option 2:</strong> <code>np.random.multinomial</code>\nassigns counts to rows and can select rows multiple times — this is\nsampling with replacement, not SRS.</li>\n<li><strong>Option 3:</strong> <code>np.random.choice</code> on a column\nsamples values with replacement by default and doesn’t return full\nrows.</li>\n<li><strong>Options 4 &amp; 5:</strong> These are not simple random\nsamples, since they first filter by genre/artist before selecting songs.\nThis forces there to be exactly one song from each of the 20 selected\ngenres/artists. Simple random samples are not limited in this way - it\nis possible for a simple random sample to contain all songs of the same\ngenre, for example. To introduce some new vocabulary, the process\ndescribed in these answer choices is known as <em>stratified\nsampling</em>.</li>\n</ul>"
+    }
+  ],
+  "expressions": [
+    {
+      "id": "02.3",
+      "source": "Question 4 from Spring 2025 Quiz 1",
+      "url": "https://practice.dsc10.com/lectures/lec2/index.html#problem-3",
+      "original": "https://practice.dsc10.com/sp25-quiz1/index.html#problem-4",
+      "cacheId": null,
+      "context": "<p>In the video game <em>Minecraft</em>, players mine raw materials,\ncraft various tools, and build structures such as houses.<br></p>\n<p>The <code>items</code> DataFrame contains all the items Steve has in\nhis chests. It is indexed by <code>\"Item\"</code> (name of the item). The\ncolumns are <code>\"Quantity\"</code> (number of such items) and\n<code>\"Chest\"</code> (name of the chest where <strong>all</strong> such\nitems are stored). The first few rows are shown below, though\n<code>items</code> has more rows than pictured.</p>\n<center><img src=\"./practice/10.jpg\" alt=\"Original problem figure\"></center>",
+      "body": "<p>In early versions of Minecraft, players reported sighting a hazy\nfigure with glowing eyes, who they nicknamed Herobrine. Examine the\nmysterious code that Herobrine left behind and determine the output.\nWrite your answer <strong>exactly</strong> how the output would appear\nin Python. Do it wrong and your diamonds will disappear.</p>\n<pre><code>curse = 3 + 4 * 2 ** 2 - 6/3\ncurse</code></pre>",
+      "choices": [],
+      "mode": "number",
+      "answer": 17,
+      "solution": "<p><strong>Answer:</strong> <code>17.0</code></p>\n<p><strong>Solution</strong></p>\n<p>Following the order of operations in Python, we start with\n<code>2 ** 2</code>, which gives us <code>4</code>. Our expression is\nnow <code>3 + 4 * 4 - 6/3</code>. We can now focus on multiplication and\ndivision. <code>4 * 4</code> is <code>16</code>, and <code>6/3</code> is\n<code>2</code>. Our expression is now <code>3 + 16 - 2</code>. Working\nfrom right to left, we get our final answer of <code>17</code>.</p>"
+    },
+    {
+      "id": "02.10",
+      "source": "Question 1 from Fall 2023 Quiz 1",
+      "url": "https://practice.dsc10.com/lectures/lec2/index.html#problem-10",
+      "original": "https://practice.dsc10.com/fa23-quiz1/index.html#problem-1",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>After a trip to the zoo, Anthony wrote the following block of\ncode.</p>\n<pre><code>zebra = 5\nlion = 4\ncow = 1\nzebra = zebra * 2\nlion = abs(cow - lion)\nzebra = zebra + lion ** 2\ncow = (zebra + lion) / 2 * lion</code></pre>\n<p>After running the above block of code, what is the value of\n<code>cow</code>?</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 33,
+      "solution": "<p><strong>Answer</strong>: <code>33.0</code></p>\n<p>zebra becomes 5, then lion becomes 3, then zebra becomes 19, then\nfinally cow = 33.0 since integer division produces a float.</p>"
+    }
+  ],
+  "arrays": [
+    {
+      "id": "03.16",
+      "source": "Question 2 from Winter 2024 Quiz 1",
+      "url": "https://practice.dsc10.com/lectures/lec3/index.html#problem-16",
+      "original": "https://practice.dsc10.com/wi24-quiz1/index.html#problem-2",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>Consider the assignment statement below.</p>\n<pre><code>pear = [6, 10.1, &quot;pear&quot;, 13]</code></pre>\n<p>What does the expression <code>np.array(pear)</code> evaluate to?</p>",
+      "choices": [
+        "<p> <code>array([6, 10.1, \"pear\", 13])</code></p>",
+        "<p> <code>array([6, 10.1, pear, 13])</code></p>",
+        "<p> <code>array([\"6\", \"10.1\", \"pear\", \"13\"])</code></p>",
+        "<p> <code>array([\"pear\"])</code></p>",
+        "<p> <code>array([pear])</code></p>",
+        "<p> This expression errors</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        2
+      ],
+      "solution": "<p><strong>Answer:</strong>\n<code>array([\"6\", \"10.1\", \"pear\", \"13\"])</code></p>\n<p>Every element of an array must have the same type. When\n<code>np.array()</code> receives a list with mixed types, (if possible)\nit converts all of the elements to a single type that can represent\nevery one of them. A number can always be written as a string, but not\nevery string can be written as a number, so every element in this array\nis converted to a string.</p>\n<p><strong>Option 1: <code>array([6, 10.1, \"pear\", 13])</code>.</strong>\nIncorrect. This keeps the original types of the elements, so the array\nwould hold numbers and strings together.</p>\n<p><strong>Option 2: <code>array([6, 10.1, pear, 13])</code>.</strong>\nIncorrect. Without quotes, <code>pear</code> refers to the variable (the\nwhole list), not the string <code>\"pear\"</code>, so this would put a\nlist inside the array alongside numbers.</p>\n<p><strong>Option 3:\n<code>array([\"6\", \"10.1\", \"pear\", \"13\"])</code>.</strong> Correct. All\nfour elements become strings, so the array has a single type.</p>\n<p><strong>Option 4: <code>array([\"pear\"])</code>.</strong> Incorrect.\n<code>np.array()</code> doesn’t throw away elements whose type doesn’t\nmatch. All four elements are kept.</p>\n<p><strong>Option 5: <code>array([pear])</code>.</strong> Incorrect.\nThis would be an array containing the variable <code>pear</code> itself,\nrather than the <em>elements</em> of the list. This nests the list\n<code>pear</code> within another list, ultimately resulting in\n<code>array([['6', '10.1', 'pear', '13']])</code>.</p>\n<p><strong>Option 6: This expression errors.</strong> Incorrect. NumPy\nconverts every element to a common type, which in this problem is a\nstring.</p>"
+    },
+    {
+      "id": "03.18",
+      "source": "Question 1 from Fall 2026 Quiz 1",
+      "url": "https://practice.dsc10.com/lectures/lec3/index.html#problem-18",
+      "original": "https://practice.dsc10.com/fa26-quiz1/index.html#problem-1",
+      "cacheId": null,
+      "context": "<p>Coleman decides that tutoring DSC 10 is not lucrative enough to\nsupport his extravagant lifestyle, so he decides to open up a sushi\nrestaurant called Coleman’s Catch.</p>\n<p>The DataFrame <code>menu</code> has a row for each menu item\navailable at Coleman’s Catch. A few rows are shown below, but there are\nadditional rows not shown. The <code>\"Name\"</code> of the menu item is\nin the index (string), and the columns are <code>\"Type\"</code> (string),\n<code>\"Price\"</code> in dollars (float), number of <code>\"Pieces\"</code>\n(int) per order, and average <code>\"Rating\"</code> from 0 to 5\n(float).</p>\n<center><img src=\"./practice/7.png\" alt=\"Preview of the menu DataFrame, with Name as the index and Type, Price, Pieces, and Rating columns.\"></center>\n<p>Assume we have already run <code>import babypandas as bpd</code> and\n<code>import numpy as np</code>.</p>\n<p>If your answer is a string, put it in quotes. If your answer is a\nfloat, include a decimal point. No calculators and no computers were\nallowed.</p>",
+      "body": "<p>Coleman purchased a property on Clougherty Drive, but the street\nnumber can only be determined by evaluating the following expression.\nWhat is the street number?</p>\n<pre><code>sum(2 ** np.arange(3, 7, 2)) * len(str(len(&quot;sushi&quot; * 999)))</code></pre>",
+      "choices": [],
+      "mode": "number",
+      "answer": 160,
+      "solution": "<p><strong>Answer:</strong> <code>160</code></p>\n<p>The np.arange(3, 7, 2) results in an array that starts at 3, steps by\n2, and stops before 7, which produces [3, 5].</p>\n<p>2 ** np.array([3, 5]) raises 2 to each element, giving [8, 32], and\nsum of that is 40.</p>\n<p>On the other side of the expression, “sushi” * 999 repeats the\n5-character string 999 times, so len(…) is just 5 * 999, which equals\n4995.</p>\n<p>str() wraps around 4995, producing “4995”, and its len is 4.</p>\n<p>Finally, we have 40 * 4, which produces an answer of 160.</p>"
+    }
+  ],
+  "indexing": [
+    {
+      "id": "04.2",
+      "source": "Question 2 from Winter 2021 Midterm Exam",
+      "url": "https://practice.dsc10.com/lectures/lec4/index.html#problem-2",
+      "original": "https://practice.dsc10.com/wi21-midterm/index.html#problem-2",
+      "cacheId": "lecture_4_prob_33",
+      "context": "",
+      "body": "<p>You are given a DataFrame called <code>sports</code>, indexed by\n<code>'Sport'</code> containing one column,\n<code>'PlayersPerTeam'</code>. The first few rows of the DataFrame are\nshown below:</p>\n<table>\n<thead>\n<tr>\n<th>Sport</th>\n<th>PlayersPerTeam</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>baseball</td>\n<td>9</td>\n</tr>\n<tr>\n<td>basketball</td>\n<td>5</td>\n</tr>\n<tr>\n<td>field hockey</td>\n<td>11</td>\n</tr>\n</tbody>\n</table>\n<p><br> Which of the following evaluates to\n<code>'basketball'</code>?</p>",
+      "choices": [
+        "<p> <code>sports.loc[1]</code></p>",
+        "<p> <code>sports.iloc[1]</code></p>",
+        "<p> <code>sports.index[1]</code></p>",
+        "<p> <code>sports.get('Sport').iloc[1]</code></p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        2
+      ],
+      "solution": "<p><strong>Answer: </strong> <code>sports.index[1]</code></p>\n<p>We are told that the DataFrame is indexed by <code>'Sport'</code> and\n<code>'basketball'</code> is one of the elements of the index. To access\nan element of the index, we use <code>.index</code> to extract the index\nand square brackets to extract an element at a certain position.\nTherefore, <code>sports.index[1]</code> will evaluate to\n<code>'basketball'</code>.</p>\n<p>The first two answer choices attempt to use <code>.loc</code> or\n<code>.iloc</code> directly on a DataFrame. We typically use\n<code>.loc</code> or <code>.iloc</code> on a Series that results from\nusing <code>.get</code> on some column. Although we don’t typically do\nit this way, it is possible to use <code>.loc</code> or\n<code>.iloc</code> directly on a DataFrame, but doing so would produce\nan entire row of the DataFrame. Since we want just one word,\n<code>'basketball'</code>, the first two answer choices must be\nincorrect.</p>\n<p>The last answer choice is incorrect because we can’t use\n<code>.get</code> with the index, only with a column. The index is never\nconsidered a column.</p>"
+    },
+    {
+      "id": "04.6",
+      "source": "Question 1 from Spring 2022 Midterm Exam",
+      "url": "https://practice.dsc10.com/lectures/lec4/index.html#problem-6",
+      "original": "https://practice.dsc10.com/sp22-midterm/index.html#problem-1",
+      "cacheId": "lecture_4_prob_14",
+      "context": "<p>Welcome to Sun God!</p>\n<center><img src=\"./practice/8.png\" alt=\"Original problem figure\"></center>\n<p>After a two-year hiatus due to the pandemic, UCSD’s annual music\nfestival, the Sun God festival, is back this year! In this exam, we’ll\nbe looking at a DataFrame named <code>sungod</code> that contains\ninformation on the artists who have performed at Sun God in years past.\n<strong>For each year that the festival was held, we have one row for\neach artist that performed that year.</strong> The columns are:</p>\n<ul>\n<li><code>'Year'</code> (<code>int</code>): the year of the\nfestival</li>\n<li><code>'Artist'</code> (<code>str</code>): the name of the\nartist</li>\n<li><code>'Appearance_Order'</code> (<code>int</code>): the order in\nwhich the artist appeared in that year’s festival (1 means they came\nonstage first)</li>\n</ul>\n<p>The rows of <code>sungod</code> are arranged in <strong>no particular\norder</strong>. The first few rows of <code>sungod</code> are shown\nbelow (though <code>sungod</code> has <strong>many more rows</strong>\nthan pictured here).</p>\n<center><img src=\"./practice/9.png\" alt=\"Original problem figure\"></center>\n<p>Assume:</p>\n<ul>\n<li>Only one artist ever appeared at a time (for example, we can’t have\ntwo separate artists with a <code>'Year'</code> of 2015 and an\n<code>'Appearance_Order'</code> of 3).</li>\n<li>An artist may appear in multiple different Sun God festivals (they\ncould be invited back).</li>\n<li>We have already run <code>import babypandas as bpd</code> and\n<code>import numpy as np</code>.</li>\n</ul>\n<p><strong>Throughout this exam, we will refer to <code>sungod</code>\nrepeatedly.</strong></p>\n<p><strong>Tip:</strong> Open this page in another tab, so that it is\neasy to refer to this data description as you work through the exam.</p>",
+      "body": "<p>Which of the following is a valid reason <strong>not</strong> to set\nthe index of <code>sungod</code> to <code>'Artist'</code>?\n<strong>Select all correct answers.</strong></p>",
+      "choices": [
+        "<p> Two different artists have the same name.</p>",
+        "<p> An artist performed at Sun God in more than one year.</p>",
+        "<p> Several different artists performed at Sun God in the same year.</p>",
+        "<p> Many different artists share the same value of\n<code>'Appearance_Order'</code>.</p>",
+        "<p> None of the above.</p>"
+      ],
+      "mode": "checkbox",
+      "answer": [
+        0,
+        1
+      ],
+      "solution": "<p><strong>Answer: </strong> Two different artists have the same name.,\nAn artist performed at Sun God in more than one year.</p>\n<p>For this question, it is crucial to know that an index should not\ncontain duplicate values, so we need to consider reasons why\n<code>'Artist'</code> might contain two values that are the same. Let’s\ngo through the answer choices in order.</p>\n<p>For the first option, if two different artists had the same name,\nthis would lead to duplicate values in the <code>'Artist'</code> column.\nTherefore, this is a valid reson not to index <code>sungod</code> by\n<code>'Artist'</code>.</p>\n<p>For the second option, if one artist performed at Sun God in more\nthan one year, their name would appear multiple times in the\n<code>'Artist'</code> column, once for each year they performed. This\nwould also be a valid reason not to index <code>sungod</code> by\n<code>'Artist'</code>.</p>\n<p>For the third option, if several different artists performed at Sun\nGod in the same year, that would not necessarily create duplicates in\nthe <code>'Artist'</code> column, unless of course two of the artists\nhad the same name, which we’ve already addressed in the first answer\nchoice. This is not a valid reason to avoid indexing <code>sungod</code>\nby <code>'Artist'</code>.</p>\n<p>For the last answer choice, if many different artists share the same\nvalue of <code>'Appearance_Order'</code>, this would not create\nduplicates in the <code>'Artist'</code> column. Therefore, this is also\nnot a valid reason to avoid indexing <code>sungod</code> by\n<code>'Artist'</code>.</p>"
+    }
+  ],
+  "filtering": [
+    {
+      "id": "05.5",
+      "source": "Question 5 from Winter 2021 Midterm Exam",
+      "url": "https://practice.dsc10.com/lectures/lec5/index.html#problem-5",
+      "original": "https://practice.dsc10.com/wi21-midterm/index.html#problem-5",
+      "cacheId": "lecture_5_prob_54",
+      "context": "",
+      "body": "<p>Suppose <code>df</code> is a DataFrame and <code>b</code> is any\nboolean array whose length is the same as the number of rows of\n<code>df</code>.</p>\n<p>True or False: For any such boolean array <code>b</code>,\n<code>df[b].shape[0]</code> is less than or equal to\n<code>df.shape[0]</code>.</p>",
+      "choices": [
+        "<p> True</p>",
+        "<p> False</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        0
+      ],
+      "solution": "<p><strong>Answer: </strong> True</p>\n<p>The brackets in <code>df[b]</code> perform a query, or filter, to\nkeep only the rows of <code>df</code> for which <code>b</code> has a\n<code>True</code> entry. Typically, <code>b</code> will come from some\ncondition, such as the entry in a certain column of <code>df</code>\nequaling a certain value. Regardless, <code>df[b]</code> contains a\nsubset of the rows of <code>df</code>, and <code>.shape[0]</code> counts\nthe number of rows, so <code>df[b].shape[0]</code> must be less than or\nequal to <code>df.shape[0]</code>.</p>"
+    },
+    {
+      "id": "05.28",
+      "source": "Question 3 from Fall 2025 Quiz 1",
+      "url": "https://practice.dsc10.com/lectures/lec5/index.html#problem-28",
+      "original": "https://practice.dsc10.com/fa25-quiz1/index.html#problem-3",
+      "cacheId": null,
+      "context": "<p>You are the newest employee at Nintendo and you are tasked with\ncreating the next Super Smash Brothers video game! Games in this famous\nseries involve battles between characters from many different\nfranchises, like Pokemon, Mario, and Legend of Zelda. You’ve been given\nthe roster of characters (known as fighters) in the current game, but\nunfortunately, due to budget cuts, you’ll need to eliminate some of\nthem.</p>\n<p>The <code>smash</code> DataFrame, whose first few rows are shown\nbelow, includes information on all fighters in the current game. For\neach fighter, you have their <code>\"Name\"</code> (string),\n<code>\"Species\"</code> (string), <code>\"Franchise\"</code> of origin\n(string), <code>\"Year\"</code> of origin (int), and primary\n<code>\"Weapon\"</code> (string).</p>\n<center><img src=\"./practice/3.png\" alt=\"Original problem figure\"></center>",
+      "body": "<p>You decide to eliminate some of the fighters that have\n<code>\"Sword\"</code> as their <code>\"Weapon\"</code>. <strong>Select\nall</strong> expressions that evaluate to the total number of such\nfighters.</p>",
+      "choices": [
+        "<p> <code>smash[smash.get(\"Weapon\") == \"Sword\"].shape[0]</code></p>",
+        "<p> <code>smash.get(\"Weapon\").count(\"Sword\")</code></p>",
+        "<p> <code>(smash.get(\"Weapon\") == \"Sword\").shape[0]</code></p>",
+        "<p> <code>smash[smash.get(\"Weapon\") == \"Sword\"].sum()</code></p>",
+        "<p> <code>smash.groupby(\"Weapon\").count().get(\"Franchise\").loc[\"Sword\"]</code></p>",
+        "<p> None of the above.</p>"
+      ],
+      "mode": "checkbox",
+      "answer": [
+        0,
+        4
+      ],
+      "solution": "<p><strong>Answer</strong>: Options 1 and 5.</p>\n<p>Option 1: smash[smash.get(“Weapon”) == “Sword”].shape[0] The\ncomparison makes a Boolean Series, and querying it using brackets keeps\nonly the Sword rows. .shape[0] is the number of rows left, which is the\nnumber of sword fighters.</p>\n<p>Option 5:\nsmash.groupby(“Weapon”).count().get(“Franchise”).loc[“Sword”] Grouping\nby “Weapon” and counting gives the number of rows in each group in every\ncolumn. Using the “Franchise” column, then looking up the “Sword” row\nwith .loc, gives the number of sword fighters. Any other column would\ngive the same number.</p>\n<p>Options 2, 3, and 4 are wrong. Option 2:\nsmash.get(“Weapon”).count(“Sword”) count on a Series doesn’t take an\nargument, so this raises an error. (String count does take an argument,\nbut this is a Series, not a string.)</p>\n<p>Option 3: (smash.get(“Weapon”) == “Sword”).shape[0] The Boolean\nSeries has one entry for every fighter, True or False. Its shape[0] is\nthe length of the whole Series, which is the total number of fighters.\nNothing was filtered. To count the True values you would use .sum().</p>\n<p>Option 4: smash[smash.get(“Weapon”) == “Sword”].sum() The filter is\nfine, but .sum() on a DataFrame adds up each column separately. It does\nnot count rows, so it doesn’t give a single number of fighters.</p>"
+    }
+  ],
+  "aggregation": [
+    {
+      "id": "05.19",
+      "source": "Question 5 from Spring 2022 Midterm Exam",
+      "url": "https://practice.dsc10.com/lectures/lec5/index.html#problem-19",
+      "original": "https://practice.dsc10.com/sp22-midterm/index.html#problem-5",
+      "cacheId": "lecture_5_prob_20",
+      "context": "<p>Welcome to Sun God!</p>\n<center><img src=\"./practice/8.png\" alt=\"Original problem figure\"></center>\n<p>After a two-year hiatus due to the pandemic, UCSD’s annual music\nfestival, the Sun God festival, is back this year! In this exam, we’ll\nbe looking at a DataFrame named <code>sungod</code> that contains\ninformation on the artists who have performed at Sun God in years past.\n<strong>For each year that the festival was held, we have one row for\neach artist that performed that year.</strong> The columns are:</p>\n<ul>\n<li><code>'Year'</code> (<code>int</code>): the year of the\nfestival</li>\n<li><code>'Artist'</code> (<code>str</code>): the name of the\nartist</li>\n<li><code>'Appearance_Order'</code> (<code>int</code>): the order in\nwhich the artist appeared in that year’s festival (1 means they came\nonstage first)</li>\n</ul>\n<p>The rows of <code>sungod</code> are arranged in <strong>no particular\norder</strong>. The first few rows of <code>sungod</code> are shown\nbelow (though <code>sungod</code> has <strong>many more rows</strong>\nthan pictured here).</p>\n<center><img src=\"./practice/9.png\" alt=\"Original problem figure\"></center>\n<p>Assume:</p>\n<ul>\n<li>Only one artist ever appeared at a time (for example, we can’t have\ntwo separate artists with a <code>'Year'</code> of 2015 and an\n<code>'Appearance_Order'</code> of 3).</li>\n<li>An artist may appear in multiple different Sun God festivals (they\ncould be invited back).</li>\n<li>We have already run <code>import babypandas as bpd</code> and\n<code>import numpy as np</code>.</li>\n</ul>\n<p><strong>Throughout this exam, we will refer to <code>sungod</code>\nrepeatedly.</strong></p>\n<p><strong>Tip:</strong> Open this page in another tab, so that it is\neasy to refer to this data description as you work through the exam.</p>",
+      "body": "<p>What was the largest number of artists that ever performed in a\nsingle Sun God festival? <strong>Select all expressions that evaluate to\nthe correct answer.</strong></p>",
+      "choices": [
+        "<p> <code>sungod.groupby('Appearance_Order').count().get('Year').max()</code></p>",
+        "<p> <code>sungod.groupby('Year').count().get('Artist').max()</code></p>",
+        "<p> <code>sungod.get('Appearance_Order').max()</code></p>",
+        "<p> <code>sungod.groupby('Year').max().get('Year').max()</code></p>",
+        "<p> None of the above.</p>"
+      ],
+      "mode": "checkbox",
+      "answer": [
+        1,
+        2
+      ],
+      "solution": "<p><strong>Answer: </strong>\n<code>sungod.groupby('Year').count().get('Artist').max()</code>,\n<code>sungod.get('Appearance_Order').max()</code></p>\n<p>Let’s go through all the answer choices.</p>\n<p>For the first option,\n<code>sungod.groupby('Appearance_Order').count()</code> will create a\nDataFrame with one row for each unique value of\n<code>'Appearance_Order'</code>, and each column will contain the same\nvalue, which represents the number of Sun God festivals that had at\nleast a certain amount of performers. For example, the first row of\n<code>sungod.groupby('Appearance_Order').count()</code> will correspond\nto an <code>'Appearance_Order'</code> of 1, and each column will contain\na count of the number of Sun God festivals with at least one performer.\nSince every festival has at least one performer, the largest count in\nany column, including <code>'Year'</code> will be in this first row. So\n<code>sungod.groupby('Appearance_Order').count().get('Year').max()</code>\nrepresents the total number of Sun God festivals, which is not the\nquantity we’re trying to find.</p>\n<p>For the second option, <code>sungod.groupby('Year').count()</code>\nwill create a DataFrame with one row per year, with each column\ncontaining a count of the number of artists that performed in that\nyear’s festival. If we take the largest such count in any one column, we\nare finding the largest number of artists that ever performed in a\nsingle Sun God festival. Therefore,\n<code>sungod.groupby('Year').count().get('Artist').max()</code> is\ncorrect.</p>\n<p>The third option works because we can find the desired quantity by\nsimply looking for the largest value in the\n<code>'Appearance_Order'</code> column. For example, if the largest\nnumber of artists to ever perform in a Sun God festival was, say, 17,\nthen for that year’s festival, the last artist to appear would have a\nvalue of 17 in the <code>'Appearance_Order'</code> column. There can be\nno 18 anywhere in the <code>'Appearance_Order'</code> column, otherwise\nthat would mean there was some festival with 18 performers. Therefore,\n<code>sungod.get('Appearance_Order').max()</code> is correct.</p>\n<p>The fourth option is not even correct Python code. The DataFrame\nproduced by <code>sungod.groupby('Year').max()</code> is indexed by\n<code>'Year'</code> and no longer has <code>'Year'</code> as a column.\nSo we’d get an error if we tried to access this nonexistent column, as\nin <code>sungod.groupby('Year').max().get('Year')</code>.</p>"
+    },
+    {
+      "id": "05.35",
+      "source": "Question 1 from Spring 2026 Quiz 1",
+      "url": "https://practice.dsc10.com/lectures/lec5/index.html#problem-35",
+      "original": "https://practice.dsc10.com/sp26-quiz1/index.html#problem-1",
+      "cacheId": null,
+      "context": "<p>The World Cup is a large international soccer tournament that takes\nplace every 4 years. There have been 22 World Cups in total, and the\nnext one is coming up soon in June 2026!</p>\n<p>The <code>wc</code> DataFrame lists all 22 World Cup winners, in\nreverse chronological order. Each row has the name of the winning\n<code>\"country\"</code> (<code>str</code>), the tournament\n<code>\"year\"</code> (<code>int</code>), the winning team’s\n<code>\"score\"</code> (<code>int</code>), and the color of the winning\nteam’s <code>\"jersey\"</code> (<code>str</code>). The last column,\n<code>\"penalty\"</code> (<code>bool</code>), is <code>True</code> if the\ngame was tied at the end of regular play and the winner was determined\nby a tiebreaker, called a “penalty shoot-out.” The first few rows of\n<code>wc</code> are shown below, though <code>wc</code> has more rows\nthan pictured.</p>\n<center><img src=\"./practice/11.jpg\" alt=\"Original problem figure\"></center>\n<p>Assume that we have already run <code>import babypandas as bpd</code>\nand <code>import numpy as np</code>.</p>",
+      "body": "<p>Suppose we define <code>x</code> as follows.</p>\n<pre><code>x = wc.get([&quot;year&quot;, &quot;score&quot;]).groupby(&quot;year&quot;).mean().shape[0]</code></pre>\n<p>Choose the expression below that evaluates to <code>True</code>.</p>",
+      "choices": [
+        "<p> <code>x &lt; wc.shape[0]</code></p>",
+        "<p> <code>x == wc.shape[0]</code></p>",
+        "<p> <code>x &gt; wc.shape[0]</code></p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        1
+      ],
+      "solution": "<p><strong>Answer</strong>: <code>x == wc.shape[0]</code></p>\n<p>Explanation: <code>wc.get([\"year\", \"score\"])</code> selects the\n“year” and “score” columns. Grouping by “year” creates one group for\neach unique year. Since all <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>22</mn></mrow></semantics></math></span> World\nCups occurred in different years, there are <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>22</mn></mrow></semantics></math></span> groups. Applying <code>.mean()</code> does\nnot change the number of groups, and <code>.shape[0]</code> returns\n<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>22</mn></mrow></semantics></math></span>. Since the original DataFrame also\ncontains <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>22</mn></mrow></semantics></math></span> rows,\n<code>x == wc.shape[0]</code> evaluates to True.</p>"
+    },
+    {
+      "id": "09.42",
+      "source": "Question 3 from Fall 2025 Quiz 2",
+      "url": "https://practice.dsc10.com/lectures/lec9/index.html#problem-42",
+      "original": "https://practice.dsc10.com/fa25-quiz2/index.html#problem-3",
+      "cacheId": null,
+      "context": "<p>The DataFrame <code>chipotle</code> contains information about all\ningredients on the menu at the Chipotle restaurant chain. The DataFrame\nis indexed by ingredient <code>\"name\"</code> (str), and also includes\neach ingredient’s <code>\"calories\"</code> (int), <code>\"protein\"</code>\ncontent in grams (int), <code>\"type\"</code> (str: either\n<code>\"meat\"</code>, <code>\"base\"</code>, or <code>\"veggie\"</code>), and\n<code>\"spice_level\"</code> (int: either 0, 1, 2, or 3). The\n<code>chipotle</code> DataFrame has 30 rows, with the first 5 shown.</p>\n<center><img src=\"./practice/4.jpg\" alt=\"Original problem figure\"></center>",
+      "body": "<p>What is the maximum possible number of rows in the DataFrame that\nresults from the expression below?</p>\n<pre><code>chipotle.groupby([&quot;spice_level&quot;, &quot;type&quot;]).mean()</code></pre>",
+      "choices": [],
+      "mode": "number",
+      "answer": 12,
+      "solution": "<p><strong>Answer</strong>: <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn></mrow></semantics></math></span></p>\n<p>Grouping by two columns makes one row for each combination of\n<code>\"spice_level\"</code> and <code>\"type\"</code> that actually appears\nin the data. There are <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow></semantics></math></span> possible spice\nlevels (<code>0</code>, <code>1</code>, <code>2</code>, <code>3</code>)\nand <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow></semantics></math></span> possible types\n(<code>\"meat\"</code>, <code>\"base\"</code>, <code>\"veggie\"</code>), so\nthere are at most <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow></semantics></math></span>\ncombinations.</p>\n<p>The number of rows could be smaller if some combinations never\nappear, but it can’t be larger. With <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>30</mn></mrow></semantics></math></span>\ningredients, it’s possible for all <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn></mrow></semantics></math></span>\ncombinations to appear, so <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn></mrow></semantics></math></span> is the\nmaximum.</p>"
+    },
+    {
+      "id": "09.26",
+      "source": "Question 8 from Fall 2024 Midterm Exam",
+      "url": "https://practice.dsc10.com/lectures/lec9/index.html#problem-26",
+      "original": "https://practice.dsc10.com/fa24-midterm/index.html#problem-8",
+      "cacheId": "fa24-midterm_prob_14",
+      "context": "<p>Trick-or-treating is a Halloween tradition, where children wear\ncostumes and walk around their neighborhood from house to house to\ncollect candy. In this exam, you’ll work with a data set representing\nthe candy given out on Halloween. Each row represents one type of candy\ngiven out by one house in San Diego.</p>\n<p>The columns of <code>treat</code> are as follows:</p>\n<ul>\n<li><code>\"address\"</code> (<code>str</code>): The address of the house\ngiving out candy.</li>\n<li><code>\"candy\"</code> (<code>str</code>): The type of candy that is\nbeing given out.</li>\n<li><code>\"how_many\"</code> (<code>int</code>): How many pieces of candy\nare being given out.</li>\n<li><code>\"neighborhood\"</code> (<code>str</code>): The neighborhood\nthat the house is in.</li>\n</ul>\n<p>The first few rows of <code>treat</code> are shown below, though\n<code>treat</code> has many more rows than pictured.</p>\n<center><img src=\"./practice/1.jpg\" alt=\"Original problem figure\"></center>\n<p><br></p>\n<p>Throughout this exam, we will refer to <code>treat</code> repeatedly.\nAssume that we have already run <code>import babypandas as bpd</code>\nand <code>import numpy as np</code>.</p>",
+      "body": "<p>Select the correct way to fill in the blank such that the code below\nevaluates to <code>True</code>.</p>\n<pre><code>treat.groupby(______).count().shape[0] == treat.shape[0]</code></pre>",
+      "choices": [
+        "<p> <code>\"address\"</code></p>",
+        "<p> <code>\"candy\"</code></p>",
+        "<p> <code>\"neighborhood\"</code></p>",
+        "<p> <code>[\"address\", \"candy\"]</code></p>",
+        "<p> <code>[\"candy\", \"neighborhood\"]</code></p>",
+        "<p> <code>[\"address\", \"neighborhood\"]</code></p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        3
+      ],
+      "solution": "<p><strong>Answer</strong>: <code>[\"address\", \"candy\"]</code></p>\n<p><code>.shape</code> returns a tuple containing the number of rows and\nnumber of columns of a DataFrame respectively. By indexing\n<code>.shape[0]</code> we get the number of rows. In the above question,\nwe are comparing whether the number of rows of <code>treat</code>\ngrouped by its column(s) is equal to the number of rows of the original\n<code>treat</code> itself. This is only possible when there is a unique\nrow for each value in the column or for each combination of columns.\nSince it is possible for an address to give out different types of\ncandy, values in <code>\"address\"</code> can show up multiple times.\nSimilarly, values in <code>\"candy\"</code> can also show up multiple\ntimes since more than one house may give out a specific candy. A\nneighborhood has multiple houses, so if a neighborhood has more than one\nhouse, <code>\"neighborhood\"</code> will appear multiple times.</p>\n<p>% write for combinations here % Each address gives out a specific\ncandy only once, and hence <code>[\"address\", \"candy\"]</code> would have\na unique row for each combination. This would make the number of rows in\nthe grouped DataFrame equal to <code>treat</code> itself. Multiple\nneighborhoods might be giving out the same candy or a single\nneighborhood could be giving out multiple candies, so\n<code>[\"candy\", \"neighborhood\"]</code> is not the answer. Finally, a\nneighborhood can have multiple addresses, but each address could be\ngiving out more than one candy, which would mean this combination would\noccur multiple times in <code>treat</code>, which means this would also\nnot be an answer. Since <code>[\"address\", \"candy\"]</code> is the only\ncombination that gives a unique row for each combination, the grouped\nDataFrame would contain the same number of rows as <code>treat</code>\nitself.</p>"
+    }
+  ],
+  "visualization": [
+    {
+      "id": "06.11",
+      "source": "Question 3 from Fall 2023 Quiz 2",
+      "url": "https://practice.dsc10.com/lectures/lec6/index.html#problem-11",
+      "original": "https://practice.dsc10.com/fa23-quiz2/index.html#problem-3",
+      "cacheId": null,
+      "context": "<p>The DataFrame <code>items</code> describes various items available to\ncollect or purchase using bells, the currency used in the game\n<em>Animal Crossing: New Horizons</em>.</p>\n<p>For each item, we have:</p>\n<ul>\n<li><code>\"Item\" (str)</code>: The name of the item.</li>\n<li><code>\"Cost\" (int)</code>: The cost of the item in bells. Items that\ncost 0 bells cannot be purchased and must be collected through other\nmeans (such as crafting).</li>\n<li><code>\"Location\" (str)</code>: The store or action through which the\nitem can be obtained.</li>\n</ul>\n<p>The first 6 rows of <code>items</code> are below, though\n<code>items</code> has more rows than are shown here.</p>\n<center><img src=\"./practice/0.png\" alt=\"Original problem figure\"></center>",
+      "body": "<p>Which type of plot should we use to visualize the distribution of the\n<code>\"Location\"</code> column in the <code>items</code> DataFrame?</p>",
+      "choices": [
+        "<p> Scatter plot</p>",
+        "<p> Line plot</p>",
+        "<p> Bar chart</p>",
+        "<p> Histogram</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        2
+      ],
+      "solution": "<p><strong>Answer</strong>: Bar chart</p>\n<p>“Location” is a categorical variable, since each value is the name of\na store or action. The distribution of a categorical variable is shown\nwith a <strong>bar chart</strong> (one bar per category).</p>"
+    },
+    {
+      "id": "06.1",
+      "source": "Question 4 from Summer 2024 Midterm Exam",
+      "url": "https://practice.dsc10.com/lectures/lec6/index.html#problem-1",
+      "original": "https://practice.dsc10.com/su24-midterm/index.html#problem-4",
+      "cacheId": "su24-midterm_prob_7",
+      "context": "<p>In this exam, you’ll work with a data set representing the results of\nthe Collegiate Mario Kart League. Each row represents a team and their\nperformance in the league. The columns of <code>kart</code> are as\nfollows:</p>\n<ul>\n<li><code>\"Ranking\" (int):</code> The team’s ranking within their\ndivision. Rankings are from 1 to 6, with the best teams receiving rank 1\nand the worst teams receiving rank 6.</li>\n<li><code>\"Team\" (str):</code> The name of the team.</li>\n<li><code>\"University\" (str):</code> The university the team\nrepresents.</li>\n<li><code>\"Division\" (str):</code> The division in which the team\ncompetes (Division 1 or Division 2). Each division includes six\nteams.</li>\n<li><code>\"Total Points\" (int):</code> The total points scored by the\nteam during the season.</li>\n<li><code>\"Races Won\" (int):</code> The total number of races won by the\nteam.</li>\n<li><code>\"Region\" (str):</code> The geographic region of the\nuniversity.</li>\n</ul>\n<p>The first few rows of <code>kart</code> are shown below, though\n<code>kart</code> has 12 rows in total (since there are 12 teams total,\n6 in each division).</p>\n<center><img src=\"./practice/12.png\" alt=\"Original problem figure\"></center>\n<p><br></p>\n<p>Assume that we have already run <code>import babypandas as bpd</code>\nand <code>import numpy as np.</code></p>",
+      "body": "<p>Consider the scatterplot generated by the following expression:</p>\n<pre><code>kart.plot(kind=&quot;scatter, x=&quot;Total Points&quot;, y=&quot;Races Won&quot;)</code></pre>\n<p>Which of the following questions would you be able to answer from\nthis scatterplot? Select all that apply.</p>",
+      "choices": [
+        "<p> What is the name of the team that has the highest number of races\nwon?</p>",
+        "<p> How many teams scored more than 6000 total points?</p>",
+        "<p> How many teams scored less than 100 total points per race that they\nwon?</p>",
+        "<p> Which Division 2 school scored the most total points?</p>"
+      ],
+      "mode": "checkbox",
+      "answer": [
+        1,
+        2
+      ],
+      "solution": "<p><strong>Answer:</strong>: Option 2 and Option 3</p>\n<ul>\n<li>Option 1 is incorrect since the scatter plot shows all the\nobservations based on the x and y values and they are not labeled by\nteam. Thus, team information is not shown on this scatterplot.</li>\n<li>Option 4 is incorrect since the scatter plot does not label the\nteams and thus you would not know this information.</li>\n<li>Option 2 is correct. Since the x axis is total points, you can count\nthe number of observations that fall at x≥6000.</li>\n<li>Option 3 is correct. The phrase “100 total points per race that they\nwon” indicates a relationship between total points and races won. Since\nthe x-axis denotes total points and the y-axis represents races won,\nthis relationship is simply the line x=100y. To answer this question,\nsince we are interested in the number of teams that scored less than\nthis, you can count the number of points below this line.</li>\n</ul>"
+    }
+  ],
+  "histograms": [
+    {
+      "id": "07.32:1",
+      "source": "Question 10 from Fall 2026 Midterm Exam",
+      "url": "https://practice.dsc10.com/lectures/lec7/index.html#problem-32.1",
+      "original": "https://practice.dsc10.com/fa26-midterm/index.html#problem-10",
+      "cacheId": null,
+      "context": "<p>Campuswire is an online discussion forum used by many college\ncourses, including DSC 10. Students and instructional staff use it to\nask questions, share announcements, and discuss course material.</p>\n<p>The DataFrame <code>posts</code> has one row for every post made on a\ncourse’s Campuswire forum. The columns are:</p>\n<ul>\n<li><code>\"post_id\"</code> (<code>int</code>): A unique ID number for\nthe post.</li>\n<li><code>\"title\"</code> (<code>str</code>): The title of the post.</li>\n<li><code>\"date\"</code> (<code>str</code>): The date the post was made,\nformatted as <code>\"YYYY-MM-DD\"</code>, for example\n<code>\"2026-02-03\"</code>.</li>\n<li><code>\"author_role\"</code> (<code>str</code>): The role of the\nauthor, either <code>\"student\"</code> or <code>\"staff\"</code>.</li>\n<li><code>\"category\"</code> (<code>str</code>): The category the post\nwas filed under, such as <code>\"General\"</code>, <code>\"Quiz 1\"</code>,\n<code>\"Projects\"</code>, or <code>\"Homework 3\"</code>.</li>\n<li><code>\"is_private\"</code> (<code>bool</code>): <code>True</code> if\nthe post is visible only to the author and course staff, and\n<code>False</code> if it is visible to the whole class.</li>\n<li><code>\"is_question\"</code> (<code>bool</code>): <code>True</code> if\nthe post is a question, and <code>False</code> if it is a note (such as\nan announcement or reminder).</li>\n<li><code>\"is_resolved\"</code> (<code>bool</code>): <code>True</code> if\nthe post has been marked as resolved, and <code>False</code>\notherwise.</li>\n<li><code>\"num_views\"</code> (<code>int</code>): The number of times the\npost has been viewed.</li>\n<li><code>\"num_likes\"</code> (<code>int</code>): The number of likes the\npost has received.</li>\n<li><code>\"num_comments\"</code> (<code>int</code>): The number of\ncomments on the post.</li>\n</ul>\n<p>The first few rows of <code>posts</code> are shown below, though\n<code>posts</code> has many more rows than pictured.</p>\n<center><img src=\"./practice/5.png\" alt=\"Original problem figure\"></center>\n<p><br></p>\n<p>Throughout this exam, we will refer to <code>posts</code> repeatedly.\nAssume that we have already run <code>import babypandas as bpd</code>\nand <code>import numpy as np</code>.</p>",
+      "body": "<p>The density histograms below show response times for <strong>300\npublic</strong> and <strong>100 private</strong> student questions. All\nvalues are exact.</p>\n<center><img src=\"./practice/6.png\" alt=\"Original problem figure\"></center>\n<p><br>\n</p>\n<p><br></p>\n<p>How many <strong>private</strong> questions took <strong>at least 40\nminutes</strong> to receive a response? Give your answer as an\n<strong>integer</strong>.</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 50,
+      "solution": "<p><strong>Answer:</strong> <code>50</code></p>\n<p>In a density histogram, the area of a bar (width × height) is the\nproportion of values in that bin. In the private histogram, the bins at\nor above 40 minutes are [40, 80) and [80, 160]. Their areas are <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>40</mn><mo stretchy=\"false\">(</mo><mn>0.00675</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.27</mn></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>80</mn><mo stretchy=\"false\">(</mo><mn>0.002875</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.23</mn></mrow></semantics></math></span>, so <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.27</mn><mo>+</mo><mn>0.23</mn><mo>=</mo><mn>0.5</mn></mrow></semantics></math></span> of the 100 private\nquestions took at least 40 minutes. That’s <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>100</mn><mo stretchy=\"false\">(</mo><mn>0.5</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>50</mn></mrow></semantics></math></span> questions.</p>\n<p>Equivalently, the bars below 40 minutes have total area <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>20</mn><mo stretchy=\"false\">(</mo><mn>0.015</mn><mo stretchy=\"false\">)</mo><mo>+</mo><mn>20</mn><mo stretchy=\"false\">(</mo><mn>0.01</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.5</mn></mrow></semantics></math></span>, so <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.5</mn><mo>=</mo><mn>0.5</mn></mrow></semantics></math></span> of the questions took at least\n40 minutes.</p>"
+    },
+    {
+      "id": "07.32:3",
+      "source": "Question 10 from Fall 2026 Midterm Exam",
+      "url": "https://practice.dsc10.com/lectures/lec7/index.html#problem-32.3",
+      "original": "https://practice.dsc10.com/fa26-midterm/index.html#problem-10",
+      "cacheId": null,
+      "context": "<p>Campuswire is an online discussion forum used by many college\ncourses, including DSC 10. Students and instructional staff use it to\nask questions, share announcements, and discuss course material.</p>\n<p>The DataFrame <code>posts</code> has one row for every post made on a\ncourse’s Campuswire forum. The columns are:</p>\n<ul>\n<li><code>\"post_id\"</code> (<code>int</code>): A unique ID number for\nthe post.</li>\n<li><code>\"title\"</code> (<code>str</code>): The title of the post.</li>\n<li><code>\"date\"</code> (<code>str</code>): The date the post was made,\nformatted as <code>\"YYYY-MM-DD\"</code>, for example\n<code>\"2026-02-03\"</code>.</li>\n<li><code>\"author_role\"</code> (<code>str</code>): The role of the\nauthor, either <code>\"student\"</code> or <code>\"staff\"</code>.</li>\n<li><code>\"category\"</code> (<code>str</code>): The category the post\nwas filed under, such as <code>\"General\"</code>, <code>\"Quiz 1\"</code>,\n<code>\"Projects\"</code>, or <code>\"Homework 3\"</code>.</li>\n<li><code>\"is_private\"</code> (<code>bool</code>): <code>True</code> if\nthe post is visible only to the author and course staff, and\n<code>False</code> if it is visible to the whole class.</li>\n<li><code>\"is_question\"</code> (<code>bool</code>): <code>True</code> if\nthe post is a question, and <code>False</code> if it is a note (such as\nan announcement or reminder).</li>\n<li><code>\"is_resolved\"</code> (<code>bool</code>): <code>True</code> if\nthe post has been marked as resolved, and <code>False</code>\notherwise.</li>\n<li><code>\"num_views\"</code> (<code>int</code>): The number of times the\npost has been viewed.</li>\n<li><code>\"num_likes\"</code> (<code>int</code>): The number of likes the\npost has received.</li>\n<li><code>\"num_comments\"</code> (<code>int</code>): The number of\ncomments on the post.</li>\n</ul>\n<p>The first few rows of <code>posts</code> are shown below, though\n<code>posts</code> has many more rows than pictured.</p>\n<center><img src=\"./practice/5.png\" alt=\"Original problem figure\"></center>\n<p><br></p>\n<p>Throughout this exam, we will refer to <code>posts</code> repeatedly.\nAssume that we have already run <code>import babypandas as bpd</code>\nand <code>import numpy as np</code>.</p>",
+      "body": "<p>The density histograms below show response times for <strong>300\npublic</strong> and <strong>100 private</strong> student questions. All\nvalues are exact.</p>\n<center><img src=\"./practice/6.png\" alt=\"Original problem figure\"></center>\n<p><br>\n</p>\n<p><br></p>\n<p>Suppose we make a single density histogram for all 400 questions,\nwith one bin being <strong>[20, 40)</strong>. What would the height of\nthis bar be?</p>",
+      "choices": [
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>1</mn><mn>80</mn></mfrac></mstyle><mo>=</mo><mn>0.0125</mn></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>11</mn><mn>800</mn></mfrac></mstyle><mo>=</mo><mn>0.01375</mn></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>3</mn><mn>200</mn></mfrac></mstyle><mo>=</mo><mn>0.015</mn></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>1</mn><mn>40</mn></mfrac></mstyle><mo>=</mo><mn>0.025</mn></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>11</mn><mn>40</mn></mfrac></mstyle><mo>=</mo><mn>0.275</mn></mrow></semantics></math></span></p>",
+        "<p> Not enough information.</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        1
+      ],
+      "solution": "<p><strong>Answer:</strong> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>11</mn><mn>800</mn></mfrac></mstyle><mo>=</mo><mn>0.01375</mn></mrow></semantics></math></span></p>\n<p>Both histograms have a [20, 40) bin. That bin holds <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>20</mn><mo stretchy=\"false\">(</mo><mn>0.015</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>300</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>90</mn></mrow></semantics></math></span> public questions and\n<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>20</mn><mo stretchy=\"false\">(</mo><mn>0.01</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>100</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>20</mn></mrow></semantics></math></span> private questions,\nso <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>110</mn></mrow></semantics></math></span> of the <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>400</mn></mrow></semantics></math></span> questions fall in [20, 40). In a density\nhistogram, the height of a bar is the proportion of values in the bin\ndivided by the bin width, so the height is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mrow><mn>110</mn><mi mathvariant=\"normal\">/</mi><mn>400</mn></mrow><mn>20</mn></mfrac></mstyle><mo>=</mo><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>11</mn><mn>800</mn></mfrac></mstyle><mo>=</mo><mn>0.01375</mn></mrow></semantics></math></span>.</p>"
+    },
+    {
+      "id": "07.32:2",
+      "source": "Question 10 from Fall 2026 Midterm Exam",
+      "url": "https://practice.dsc10.com/lectures/lec7/index.html#problem-32.2",
+      "original": "https://practice.dsc10.com/fa26-midterm/index.html#problem-10",
+      "cacheId": null,
+      "context": "<p>Campuswire is an online discussion forum used by many college\ncourses, including DSC 10. Students and instructional staff use it to\nask questions, share announcements, and discuss course material.</p>\n<p>The DataFrame <code>posts</code> has one row for every post made on a\ncourse’s Campuswire forum. The columns are:</p>\n<ul>\n<li><code>\"post_id\"</code> (<code>int</code>): A unique ID number for\nthe post.</li>\n<li><code>\"title\"</code> (<code>str</code>): The title of the post.</li>\n<li><code>\"date\"</code> (<code>str</code>): The date the post was made,\nformatted as <code>\"YYYY-MM-DD\"</code>, for example\n<code>\"2026-02-03\"</code>.</li>\n<li><code>\"author_role\"</code> (<code>str</code>): The role of the\nauthor, either <code>\"student\"</code> or <code>\"staff\"</code>.</li>\n<li><code>\"category\"</code> (<code>str</code>): The category the post\nwas filed under, such as <code>\"General\"</code>, <code>\"Quiz 1\"</code>,\n<code>\"Projects\"</code>, or <code>\"Homework 3\"</code>.</li>\n<li><code>\"is_private\"</code> (<code>bool</code>): <code>True</code> if\nthe post is visible only to the author and course staff, and\n<code>False</code> if it is visible to the whole class.</li>\n<li><code>\"is_question\"</code> (<code>bool</code>): <code>True</code> if\nthe post is a question, and <code>False</code> if it is a note (such as\nan announcement or reminder).</li>\n<li><code>\"is_resolved\"</code> (<code>bool</code>): <code>True</code> if\nthe post has been marked as resolved, and <code>False</code>\notherwise.</li>\n<li><code>\"num_views\"</code> (<code>int</code>): The number of times the\npost has been viewed.</li>\n<li><code>\"num_likes\"</code> (<code>int</code>): The number of likes the\npost has received.</li>\n<li><code>\"num_comments\"</code> (<code>int</code>): The number of\ncomments on the post.</li>\n</ul>\n<p>The first few rows of <code>posts</code> are shown below, though\n<code>posts</code> has many more rows than pictured.</p>\n<center><img src=\"./practice/5.png\" alt=\"Original problem figure\"></center>\n<p><br></p>\n<p>Throughout this exam, we will refer to <code>posts</code> repeatedly.\nAssume that we have already run <code>import babypandas as bpd</code>\nand <code>import numpy as np</code>.</p>",
+      "body": "<p>The density histograms below show response times for <strong>300\npublic</strong> and <strong>100 private</strong> student questions. All\nvalues are exact.</p>\n<center><img src=\"./practice/6.png\" alt=\"Original problem figure\"></center>\n<p><br>\n</p>\n<p><br></p>\n<p>Suppose we make a single density histogram for all 400 questions,\nwith one bin being <strong>[0, 10)</strong>. What would the height of\nthis bar be?</p>",
+      "choices": [
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>3</mn><mn>200</mn></mfrac></mstyle><mo>=</mo><mn>0.015</mn></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>7</mn><mn>400</mn></mfrac></mstyle><mo>=</mo><mn>0.0175</mn></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>1</mn><mn>50</mn></mfrac></mstyle><mo>=</mo><mn>0.02</mn></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>11</mn><mn>400</mn></mfrac></mstyle><mo>=</mo><mn>0.0275</mn></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>7</mn><mn>200</mn></mfrac></mstyle><mo>=</mo><mn>0.035</mn></mrow></semantics></math></span></p>",
+        "<p> Not enough information.</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        5
+      ],
+      "solution": "<p><strong>Answer:</strong> Not enough information.</p>\n<p>For the public questions, the bin [0, 10) has a height of 0.02, so\n<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn><mo stretchy=\"false\">(</mo><mn>0.02</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.2</mn></mrow></semantics></math></span> of the 300 public\nquestions, or 60, fall in that bin. The private histogram has no [0, 10)\nbin. Its first bin is [0, 20), which holds <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>20</mn><mo stretchy=\"false\">(</mo><mn>0.015</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>100</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>30</mn></mrow></semantics></math></span> questions, but we can’t\ntell how many of those 30 took less than 10 minutes. Without that count,\nwe can’t find the height of the [0, 10) bar for all 400 questions.</p>"
+    },
+    {
+      "id": "07.39",
+      "source": "Question 3 from Fall 2024 Quiz 2",
+      "url": "https://practice.dsc10.com/lectures/lec7/index.html#problem-39",
+      "original": "https://practice.dsc10.com/fa24-quiz2/index.html#problem-3",
+      "cacheId": null,
+      "context": "<p>The DataFrame <code>uc</code> has information about the number of\ndegrees awarded by each University of California campus, for each of the\npast six academic years <code>\"2018-2019\"</code> through\n<code>\"2023-2024\"</code>. Since there are ten UC campuses and six years\nof data, there are 60 rows. The columns are <code>\"Campus\" (str)</code>,\n<code>\"Year\" (str)</code>, and <code>\"Degrees\" (int)</code>.</p>\n<p>The first 3 rows of <code>uc</code> are shown here.</p>\n<center><img src=\"./practice/2.png\" alt=\"Original problem figure\"></center>",
+      "body": "<p>Suppose we plot a density histogram showing the distribution of the\n<code>\"Degrees\"</code> column in <code>uc</code>, using the argument\n<code>bins=np.arange(0, uc.get(\"Degrees\").max() + 3000, 2000)</code>\n.</p>\n<p>Suppose there are 12 rows of <code>uc</code> corresponding to\ncampuses and years in which fewer than 2000 degrees were awarded. How\ntall will the first bar in the histogram be? Give your answer as an\n<strong>exact decimal or simplified fraction</strong>.</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 0.0001,
+      "solution": "<p><strong>Answer:</strong> <code>0.0001</code></p>\n<p>A density histogram has bar heights calculated by dividing the\nproportion of data points in a bin by the width of that bin.</p>\n<p>There are 12 rows with fewer than 2,000 degrees out of 60 total rows.\nThe first bin has a width of 2,000.</p>\n<p>Therefore, the height of the first bar is:</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mtext>Height</mtext><mo>=</mo><mfrac><mrow><mn>12</mn><mi mathvariant=\"normal\">/</mi><mn>60</mn></mrow><mn>2000</mn></mfrac><mo>=</mo><mn>0.0001</mn></mrow></semantics></math></span></p>"
+    },
+    {
+      "id": "07.3:1",
+      "source": "Question 4 from Winter 2025 Quiz 2",
+      "url": "https://practice.dsc10.com/lectures/lec7/index.html#problem-3.1",
+      "original": "https://practice.dsc10.com/wi25-quiz2/index.html#problem-4",
+      "cacheId": null,
+      "context": "<p>The DataFrame <code>blue_bowl</code> contains information about\norders placed by UCSD students at Blue Bowl, an on-campus eatery\nspecializing in custom bowls. For each order, we have the customer’s\n<code>\"student_id\"</code>, the <code>\"base\"</code> of their bowl, which\n<code>\"fruit\"</code> they got, and the number of additional toppings,\n<code>\"num_toppings\"</code>. The first five rows are shown below.</p>\n<center><img src=\"./practice/17.jpg\" alt=\"Original problem figure\"></center>",
+      "body": "<p>The density histogram below shows the distribution of\n<code>\"num_toppings\"</code> for 250 unique orders in\n<code>blue_bowl</code>.</p>\n<center><img src=\"./practice/18.png\" alt=\"Original problem figure\"></center>\n<p><br></p>\n<p>Kate orders a bowl with exactly <strong>two toppings</strong>. Which\nbin is her order included in?</p>",
+      "choices": [
+        "<p> A</p>",
+        "<p> B</p>",
+        "<p> C</p>",
+        "<p> D</p>",
+        "<p> E</p>",
+        "<p> F</p>",
+        "<p> G</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        2
+      ],
+      "solution": "<p><strong>Answer:</strong> C</p>\n<p>C is correct because histogram bins include their left edge but not\ntheir right edge, except for the last bin. With bins one topping wide\nthat start at 0 (A = [0, 1), B = [1, 2), C = [2, 3), …), an order with\nexactly 2 toppings goes in the bin that starts at 2, which is C.</p>\n<p>B is incorrect. It’s the bin [1, 2), which ends at 2 but doesn’t\ninclude it. The other bins cover values far from 2.</p>"
+    },
+    {
+      "id": "07.3:2",
+      "source": "Question 4 from Winter 2025 Quiz 2",
+      "url": "https://practice.dsc10.com/lectures/lec7/index.html#problem-3.2",
+      "original": "https://practice.dsc10.com/wi25-quiz2/index.html#problem-4",
+      "cacheId": null,
+      "context": "<p>The DataFrame <code>blue_bowl</code> contains information about\norders placed by UCSD students at Blue Bowl, an on-campus eatery\nspecializing in custom bowls. For each order, we have the customer’s\n<code>\"student_id\"</code>, the <code>\"base\"</code> of their bowl, which\n<code>\"fruit\"</code> they got, and the number of additional toppings,\n<code>\"num_toppings\"</code>. The first five rows are shown below.</p>\n<center><img src=\"./practice/17.jpg\" alt=\"Original problem figure\"></center>",
+      "body": "<p>The density histogram below shows the distribution of\n<code>\"num_toppings\"</code> for 250 unique orders in\n<code>blue_bowl</code>.</p>\n<center><img src=\"./practice/18.png\" alt=\"Original problem figure\"></center>\n<p><br></p>\n<p>How many <strong>more</strong> orders were there with one topping\nthan orders with no toppings? Give your answer as an integer rounded to\nthe <strong>nearest multiple of 5.</strong></p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 25,
+      "solution": "<p><strong>Answer:</strong> 25</p>\n<p>25 is correct because in a density histogram, the area of a bar is\nthe proportion of data in that bin: area = height × width. Each bin is 1\ntopping wide, so a bar’s height equals the proportion of orders in that\nbin. The bar for one topping (B) is about 0.1 taller than the bar for no\ntoppings (A). That means 10% more of the orders had one topping, and 0.1\n× 250 orders = 25 more orders.</p>\n<p>A common mistake is to read the difference in heights (≈ 0.1) as a\ncount. Heights in a density histogram are proportions per unit, so you\nhave to multiply by the total number of orders, 250.</p>"
+    }
+  ],
+  "functions": [
+    {
+      "id": "08.1",
+      "source": "Question 8 from Winter 2021 Midterm Exam",
+      "url": "https://practice.dsc10.com/lectures/lec8/index.html#problem-1",
+      "original": "https://practice.dsc10.com/wi21-midterm/index.html#problem-8",
+      "cacheId": "lecture_8_prob_44",
+      "context": "",
+      "body": "<p>Which of the following best describes the input and output types of\nthe <code>.apply</code> Series method?</p>",
+      "choices": [
+        "<p> input: string, output: Series</p>",
+        "<p> input: Series, output: function</p>",
+        "<p> input: function, output: Series</p>",
+        "<p> input: function, output: function</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        2
+      ],
+      "solution": "<p><strong>Answer: </strong> input: function, output: Series</p>\n<p>It helps to think of an example of how we typically use\n<code>.apply</code>. Consider a DataFrame called <code>books</code> and\na function called <code>year_to_century</code> that converts a year to\nthe century it belongs to. We might use <code>.apply</code> as\nfollows:</p>\n<p><code>books.assign(publication_century = books.get('publication_year').apply(year_to_century))</code></p>\n<p><code>.apply</code> is called a Series method because we use it on a\nSeries. In this case that Series is\n<code>books.get('publication_year')</code>. <code>.apply</code> takes\none input, which is the name of the function we wish to apply to each\nelement of the Series. In the example above, that function is\n<code>year_to_century</code>. The result is a Series containing the\ncenturies for each book in the <code>books</code> DataFrame, which we\ncan then assign back as a new column to the DataFrame. So\n<code>.apply</code> therefore takes as input a function and outputs a\nSeries.</p>"
+    },
+    {
+      "id": "08.2",
+      "source": "Question 4 from Winter 2024 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec8/index.html#problem-2",
+      "original": "https://practice.dsc10.com/wi24-final/index.html#problem-4",
+      "cacheId": "lecture_8_prob_58",
+      "context": "<p>The Olympic Games are the world’s leading international sporting\nevent, dating back to ancient Greece. Today, we’ll explore data on\nmodern Olympic medalists. Each row in the DataFrame\n<code>olympians</code> corresponds to a type of medal earned by one\nOlympic athlete in one year.</p>\n<p>The columns of <code>olympians</code> are as follows:</p>\n<ul>\n<li><code>\"Name\"</code> (<code>str</code>): The name of the athlete.\nUnique for each athlete.</li>\n<li><code>\"Sex\"</code> (<code>str</code>): The sex of the athlete,\ndenoted by “M” or “F”.</li>\n<li><code>\"Age\"</code> (<code>int</code>): The age of the athlete at the\ntime of the Olympics.</li>\n<li><code>\"Height\"</code> (<code>float</code>): The height of the\nathlete in centimeters.</li>\n<li><code>\"Weight\"</code> (<code>float</code>): The weight of the\nathlete in kilograms.</li>\n<li><code>\"Sport\"</code> (<code>str</code>): The sport in which the\nathlete competed.</li>\n<li><code>\"Team\"</code> (<code>str</code>): The team or country the\nathlete represented.</li>\n<li><code>\"Medal\"</code> (<code>str</code>): The type of medal won\n(“Gold”, “Silver”, or “Bronze”).</li>\n<li><code>\"Year\"</code> (<code>int</code>): The year of the Olympic\nGames.</li>\n<li><code>\"Count\"</code> (<code>int</code>): The number of medals of\nthis type earned by this athlete in this year.</li>\n</ul>\n<p>The first few rows of <code>olympians</code> are shown below, though\n<code>olympians</code> has many more rows than pictured. The data in\n<code>olympians</code> is only a sample from the much larger population\nof all Olympic medalists.</p>\n<center><img src=\"./practice/15.jpg\" alt=\"Original problem figure\"></center>\n<p><br></p>\n<p>Throughout this exam, assume that we have already run\n<code>import babypandas as bpd</code> and\n<code>import numpy as np</code>.</p>",
+      "body": "<p>The Olympics are held every two years, in even-numbered years,\nalternating between the Summer Olympics and Winter Olympics. Summer\nOlympics are held in years that are a <strong>multiple of 4</strong>\n(such as 2024), and Winter Olympics are held in years that are not a\nmultiple of 4 (such as 2022 or 2026).</p>\n<p>We want to add a column to <code>olympics</code> that contains either\n<code>\"Winter\"</code> or <code>\"Summer\"</code> by applying a function\ncalled <code>season</code> as follows:</p>\n<pre><code>olympians.assign(Season=olympians.get(&quot;Year&quot;).apply(season))</code></pre>\n<p>Which of the following definitions of <code>season</code> is correct?\nSelect all that apply.</p>\n<p><em>Notes:</em></p>\n<ul>\n<li><p>We’ll ignore the fact that the 2020 Olympics were rescheduled to\n2021 due to Covid.</p></li>\n<li><p>Recall that the <code>%</code> operator in Python gives the\nremainder upon division. For example, <code>8 % 3</code> evaluates to\n<code>2</code>.</p></li>\n</ul>\n<p>Way 1:</p>\n<pre><code>def season(year):\n    if year % 4 == 0:\n        return &quot;Summer&quot;\n    return &quot;Winter&quot;</code></pre>\n<p>Way 2:</p>\n<pre><code>def season(year):\n    return &quot;Winter&quot;\n    if year % 4 == 0:\n        return &quot;Summer&quot;</code></pre>\n<p>Way 3:</p>\n<pre><code>def season(year):\n    if year % 2 == 0:\n        return &quot;Winter&quot;\n    return &quot;Summer&quot;</code></pre>\n<p>Way 4:</p>\n<pre><code>def season(year):\n    if int(year / 4) != year / 4:\n        return &quot;Winter&quot;\n    return &quot;Summer&quot;</code></pre>",
+      "choices": [
+        "<p> Way 1</p>",
+        "<p> Way 2</p>",
+        "<p> Way 3</p>",
+        "<p> Way 4</p>"
+      ],
+      "mode": "checkbox",
+      "answer": [
+        0,
+        3
+      ],
+      "solution": "<p><strong>Answer:</strong> Way 1 and Way 4</p>\n<ul>\n<li>Way 1: This function first checks if the year is divisible by 4, and\nreturns “Summer” if it is. If the year isn’t divisible by 4, then the\ncode inside that if statement won’t execute, and we move on to the next\nline of code, which just returns “Winter”, as we wanted. So, way 1 is\ncorrect.</li>\n<li>Way 2 looks similar to way 1, but has one key difference: the\n<code>return \"Winter\"</code> line is <strong>before</strong> the if\nstatement. Since nothing after a return statement gets executed\n(assuming that the return statement gets executed), no matter what the\nyear is this function will always return “Winter”. So, way 2 is\nincorrect.</li>\n<li>Way 3 doesn’t account for the fact that all years which are\nmultiples of 4 are also multiples of 2. So even though it gets the 2022\nWinter Olympics correct, it will also return “Winter” for 2020 since\n<code>2020 % 2</code> evaluates to <code>0</code>. So, way 3 is\nincorrect.</li>\n<li>Way 4 uses similar logic to way 1, just using a different method to\ncheck for divisibility. Instead of using the modulo operator, we check\nif casting <code>year / 4</code> to an integer using <code>int</code>\nchanges its value. If the two aren’t equal, then we know that\n<code>year / 4</code> wasn’t an integer before casting, which means that\nthe year isn’t divisible by 4 and we should return\n<code>\"Winter\"</code>. If the code inside the if statement doesn’t\nexecute, then we know that the year is divisible by 4, so we return\n“Summer”. So, way 4 is correct.</li>\n</ul>"
+    }
+  ],
+  "merging": [
+    {
+      "id": "09.18",
+      "source": "Question 3 from Winter 2021 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec9/index.html#problem-18",
+      "original": "https://practice.dsc10.com/wi21-final/index.html#problem-3",
+      "cacheId": "lecture_9_prob_71",
+      "context": "",
+      "body": "<p>If we merge a table with <code>n</code> rows with a table with\n<code>m</code> rows, how many rows does the resulting table have?</p>",
+      "choices": [
+        "<p> <code>n</code></p>",
+        "<p> <code>m</code></p>",
+        "<p> <code>max(m,n)</code></p>",
+        "<p> <code>m * n</code></p>",
+        "<p> not enough information to tell</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        4
+      ],
+      "solution": "<p><strong>Answer: </strong> not enough information to tell</p>\n<p>The question does not provide enough information to know the\nresulting table size with certainty. When merging two tables together,\nthe tables can be merged with a inner, left, right, and outer join. Each\nof these joins will produce a different amount of rows. Since the\nquestion does not provide the type of join, it is impossible to tell the\nresulting table size.</p>"
+    },
+    {
+      "id": "09.36",
+      "source": "Question 3 from Winter 2024 Quiz 3",
+      "url": "https://practice.dsc10.com/lectures/lec9/index.html#problem-36",
+      "original": "https://practice.dsc10.com/wi24-quiz3/index.html#problem-3",
+      "cacheId": null,
+      "context": "<p>The DataFrame <code>flights</code> contains information about recent\nflights, with each row representing a specific flight and the following\ncolumns:</p>\n<ul>\n<li><code>\"flight_num\" (str)</code>: The unique code of the flight,\nconsisting of a two-character airline designator followed by 1 to 4\ndigits (e.g., <code>\"UA1989\"</code>).</li>\n<li><code>\"airline\" (str)</code>: The airline name (e.g.,\n<code>\"United\"</code>).</li>\n<li><code>\"departure\" (str)</code>: The code for the airport from which\nthe flight departs (e.g., <code>\"SAN\"</code>).</li>\n<li><code>\"arrival\" (str)</code>: The code for the airport at which the\nflight arrives (e.g., <code>\"LAX\"</code>).</li>\n</ul>",
+      "body": "<p>Suppose we have another DataFrame <code>more_flights</code> which\ncontains the same columns as <code>flights</code>, but different rows.\nDefine <code>merged</code> as follows.</p>\n<pre><code>merged = flights.merge(more_flights, on = &quot;airline&quot;)</code></pre>\n<p>Suppose that in <code>merged</code>, there are 108 flights where the\nairline is <code>\"United\"</code>, and in <code>more_flights</code>,\nthere are 12 flights where the airline is <code>\"United\"</code>. If\n<code>flights</code> has 15 rows in total, how many of these rows are\n<strong>not</strong> for <code>\"United\"</code> flights? Give your answer\nas an integer.</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 6,
+      "solution": "<p><strong>Answer:</strong> 6</p>\n<p>When we merge on <code>\"airline\"</code>, every <code>\"United\"</code>\nrow in <code>flights</code> is paired with every <code>\"United\"</code>\nrow in <code>more_flights</code>. So the number of <code>\"United\"</code>\nrows in <code>merged</code> is</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mtext># United rows in </mtext><mtext mathvariant=\"monospace\">flights</mtext><mo stretchy=\"false\">)</mo><mo>×</mo><mo stretchy=\"false\">(</mo><mtext># United rows in </mtext><mtext mathvariant=\"monospace\">more_flights</mtext><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow></semantics></math></span></p>\n<p>We’re told this product is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>108</mn></mrow></semantics></math></span>, and\nthat <code>more_flights</code> has <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn></mrow></semantics></math></span>\n<code>\"United\"</code> rows, so</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mtext># United rows in </mtext><mtext mathvariant=\"monospace\">flights</mtext><mo stretchy=\"false\">)</mo><mo>×</mo><mn>12</mn><mo>=</mo><mn>108</mn><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mtext># United rows in </mtext><mtext mathvariant=\"monospace\">flights</mtext><mo>=</mo><mn>9.</mn></mrow></semantics></math></span></p>\n<p>Since <code>flights</code> has <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>15</mn></mrow></semantics></math></span>\nrows in total, the number that are <strong>not</strong>\n<code>\"United\"</code> flights is</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>15</mn><mo>−</mo><mn>9</mn><mo>=</mo><menclose notation=\"box\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>6</mn></mstyle></mstyle></mstyle></menclose><mi mathvariant=\"normal\">.</mi></mrow></semantics></math></span></p>"
+    },
+    {
+      "id": "09.32",
+      "source": "Question 5 from Fall 2024 Quiz 2",
+      "url": "https://practice.dsc10.com/lectures/lec9/index.html#problem-32",
+      "original": "https://practice.dsc10.com/fa24-quiz2/index.html#problem-5",
+      "cacheId": null,
+      "context": "<p>The DataFrame <code>uc</code> has information about the number of\ndegrees awarded by each University of California campus, for each of the\npast six academic years <code>\"2018-2019\"</code> through\n<code>\"2023-2024\"</code>. Since there are ten UC campuses and six years\nof data, there are 60 rows. The columns are <code>\"Campus\" (str)</code>,\n<code>\"Year\" (str)</code>, and <code>\"Degrees\" (int)</code>.</p>\n<p>The first 3 rows of <code>uc</code> are shown here.</p>\n<center><img src=\"./practice/2.png\" alt=\"Original problem figure\"></center>",
+      "body": "<p>The DataFrame <code>mascots</code> has 10 rows, one for each UC\nschool, and only two columns, <code>\"school\"</code> and\n<code>\"mascot\"</code>. Assuming that the entries in the\n<code>\"school\"</code> column are formatted exactly how they appear in\nthe <code>\"Campus\"</code> column of <code>uc</code>, how many rows does\nthe following merged DataFrame have?</p>\n<pre><code>uc.merge(mascots, left_on=&quot;Campus&quot;, right_on=&quot;school&quot;)</code></pre>",
+      "choices": [
+        "<p> <code>10</code></p>",
+        "<p> <code>60</code></p>",
+        "<p> <code>70</code></p>",
+        "<p> <code>600</code></p>",
+        "<p> None of these.</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        1
+      ],
+      "solution": "<p><strong>Answer:</strong> <code>60</code></p>\n<p>The <code>uc</code> DataFrame has 60 rows, with six rows for each of\nthe 10 UC campuses (one for each academic year). The\n<code>mascots</code> DataFrame has exactly one row for each campus.</p>\n<p>Since the merge matches each row in <code>uc</code> with the\ncorresponding single row in <code>mascots</code>, no rows are added or\nremoved. Therefore, the merged DataFrame has 60 rows.</p>"
+    },
+    {
+      "id": "09.28",
+      "source": "Question 5 from Winter 2026 Quiz 2",
+      "url": "https://practice.dsc10.com/lectures/lec9/index.html#problem-28",
+      "original": "https://practice.dsc10.com/wi26-quiz2/index.html#problem-5",
+      "cacheId": null,
+      "context": "<p>You are hired as a data analyst for your local coffee shop. The\n<code>orders</code> DataFrame contains information about drink orders,\nwhere each row corresponds to an individual drink order. The columns are\nthe type of <code>drink</code> (str); the <code>size</code> of the drink\n(str); whether the drink was ordered <code>to_go</code> (bool); whether\nthe drink was <code>iced</code> (bool); a description of\n<code>modifications</code> made to the drink (str); the\n<code>price</code> of the drink (float); and the <code>day</code> of the\nweek on which the drink was purchased (str, with 7 possible values).</p>\n<center><img src=\"./practice/19.png\" alt=\"Original problem figure\"></center>",
+      "body": "<p>A new cafe has opened across the street, and it only offers two drink\nsizes: <code>'small'</code> and <code>'large'</code>. It decides to\ncompile its own DataFrame of drink orders called <code>drinks</code>,\nformatted in the exact same way as <code>orders</code>. In\n<code>drinks</code>, there are currently 10 <code>'small'</code> drinks\nand 5 <code>'large'</code> drinks. In the <code>orders</code> DataFrame,\nsuppose that there are 400 <code>'small'</code> drinks. If the output of\nthe following Python expression is <code>True</code>, how many\n<code>'large'</code> drinks are in the <code>orders</code> DataFrame?\nFill in the blank with an integer answer, or bubble in “Not enough\ninformation” if you believe there is insufficient data given to answer\nthis question.</p>\n<pre><code>orders.merge(drinks, on=&#x27;size&#x27;).shape[0] == 5000</code></pre>",
+      "choices": [],
+      "mode": "number",
+      "answer": 200,
+      "solution": "<p><strong>Answer:</strong> <code>200</code>.</p>\n<p><code>orders.merge(drinks, on='size')</code> performs an\n<strong>inner</strong> merge on <code>size</code>. For each size value\nthat appears in <strong>both</strong> DataFrames, <strong>every</strong>\nrow in <code>orders</code> with that size pairs with\n<strong>every</strong> row in <code>drinks</code> with that size (all\ncombinations). So:</p>\n<ul>\n<li>For <code>'small'</code>: <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>400</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>4000</mn></mrow></semantics></math></span> rows.</li>\n<li>For <code>'large'</code>: if <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>L</mi></mrow></semantics></math></span> is\nthe number of large drinks in <code>orders</code>, there are <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>L</mi><mo>×</mo><mn>5</mn></mrow></semantics></math></span> rows.</li>\n</ul>\n<p>We need <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4000</mn><mo>+</mo><mn>5</mn><mi>L</mi><mo>=</mo><mn>5000</mn></mrow></semantics></math></span>, hence\n<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>L</mi><mo>=</mo><mn>200</mn></mrow></semantics></math></span>.</p>"
+    }
+  ],
+  "iteration": [
+    {
+      "id": "10.7",
+      "source": "Question 5 from Fall 2023 Quiz 2",
+      "url": "https://practice.dsc10.com/lectures/lec10/index.html#problem-7",
+      "original": "https://practice.dsc10.com/fa23-quiz2/index.html#problem-5",
+      "cacheId": null,
+      "context": "<p>The DataFrame <code>items</code> describes various items available to\ncollect or purchase using bells, the currency used in the game\n<em>Animal Crossing: New Horizons</em>.</p>\n<p>For each item, we have:</p>\n<ul>\n<li><code>\"Item\" (str)</code>: The name of the item.</li>\n<li><code>\"Cost\" (int)</code>: The cost of the item in bells. Items that\ncost 0 bells cannot be purchased and must be collected through other\nmeans (such as crafting).</li>\n<li><code>\"Location\" (str)</code>: The store or action through which the\nitem can be obtained.</li>\n</ul>\n<p>The first 6 rows of <code>items</code> are below, though\n<code>items</code> has more rows than are shown here.</p>\n<center><img src=\"./practice/0.png\" alt=\"Original problem figure\"></center>",
+      "body": "<p>Consider the function <code>tom_nook</code>, defined below. Recall\nthat if <code>x</code> is an integer, <code>x % 2</code> is\n<code>0</code> if <code>x</code> is even and <code>1</code> if\n<code>x</code> is odd.</p>\n<pre><code>def tom_nook(crossing):\n    bells = 0\n    for nook in np.arange(crossing):\n        if nook % 2 == 0:\n            bells = bells + 1\n        else:\n            bells = bells - 2\n    return bells</code></pre>\n<p>What value does <code>tom_nook(8)</code> evaluate to?</p>",
+      "choices": [
+        "<p> -6</p>",
+        "<p> -4</p>",
+        "<p> -2</p>",
+        "<p> 0</p>",
+        "<p> 2</p>",
+        "<p> 4</p>",
+        "<p> 6</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        1
+      ],
+      "solution": "<p><strong>Answer</strong>: -4</p>\n<p>Calling <code>tom_nook(8)</code> passes <code>8</code> into\n<code>crossing</code>, so the loop runs over <code>np.arange(8)</code>,\nwhich is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>5</mn><mo separator=\"true\">,</mo><mn>6</mn><mo separator=\"true\">,</mo></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow></semantics></math></span>. We initialize the variable\n<code>bells</code> as <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow></semantics></math></span>.</p>\n<p><code>nook % 2</code> is the remainder when <code>nook</code> is\ndivided by <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow></semantics></math></span>, so it equals <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow></semantics></math></span> for even numbers and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow></semantics></math></span> for odd numbers. That means:</p>\n<p><strong>If <code>nook</code> is even</strong>, <code>bells</code>\ngoes up by <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow></semantics></math></span>. There are <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow></semantics></math></span> evens (<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn></mrow></semantics></math></span>), for a total of <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>+</mo><mn>4</mn></mrow></semantics></math></span>.</p>\n<p><strong>If <code>nook</code> is odd</strong>, <code>bells</code> goes\ndown by <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow></semantics></math></span>. There are <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow></semantics></math></span> odds (<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>5</mn><mo separator=\"true\">,</mo></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow></semantics></math></span>), for a total of <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>×</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mo>−</mo><mn>8</mn></mrow></semantics></math></span>.</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo>+</mo><mn>4</mn><mo>−</mo><mn>8</mn><mo>=</mo><mo>−</mo><mn>4</mn></mrow></semantics></math></span></p>\n<p>Therefore, when we <code>return bells</code> at the end of the\nfunction, it outputs a value of <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><menclose notation=\"box\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mo>−</mo><mn>4</mn></mrow></mstyle></mstyle></mstyle></menclose></mrow></semantics></math></span>.</p>"
+    },
+    {
+      "id": "10.11",
+      "source": "Question 6 from Fall 2024 Quiz 2",
+      "url": "https://practice.dsc10.com/lectures/lec10/index.html#problem-11",
+      "original": "https://practice.dsc10.com/fa24-quiz2/index.html#problem-6",
+      "cacheId": null,
+      "context": "<p>The DataFrame <code>uc</code> has information about the number of\ndegrees awarded by each University of California campus, for each of the\npast six academic years <code>\"2018-2019\"</code> through\n<code>\"2023-2024\"</code>. Since there are ten UC campuses and six years\nof data, there are 60 rows. The columns are <code>\"Campus\" (str)</code>,\n<code>\"Year\" (str)</code>, and <code>\"Degrees\" (int)</code>.</p>\n<p>The first 3 rows of <code>uc</code> are shown here.</p>\n<center><img src=\"./practice/2.png\" alt=\"Original problem figure\"></center>",
+      "body": "<p>Define the function <code>puzzle</code> as below.</p>\n<pre><code>def puzzle(word):\n    if not(len(word) &gt; 2):\n        return False\n    elif word in &quot;UC San Diego&quot;: \n        return True\n    else:\n        return not(&quot;UC&quot; in word)</code></pre>\n<p>Select all the function calls that evaluate to <code>True</code>.</p>",
+      "choices": [
+        "<p> <code>puzzle(\"UC San\")</code></p>",
+        "<p> <code>puzzle(\"UC\")</code></p>",
+        "<p> <code>puzzle(\"UCB\")</code></p>",
+        "<p> <code>puzzle(\"HDSI\")</code></p>"
+      ],
+      "mode": "checkbox",
+      "answer": [
+        0,
+        3
+      ],
+      "solution": "<p><strong>Answer:</strong></p>\n<ul>\n<li>Option 1: <code>puzzle(\"UC San\")</code></li>\n<li>Option 4: <code>puzzle(\"HDSI\")</code></li>\n</ul>\n<p><strong>Explanation:</strong></p>\n<p>Let’s evaluate each function call:</p>\n<ul>\n<li><p><strong>Option 1:</strong> <code>puzzle(\"UC San\")</code> returns\n<code>True</code> because the string has more than two characters and\n<code>\"UC San\"</code> is contained within\n<code>\"UC San Diego\"</code>.</p></li>\n<li><p><strong>Option 2:</strong> <code>puzzle(\"UC\")</code> returns\n<code>False</code> because the string has only two characters, so the\nfirst condition is satisfied and the function immediately returns\n<code>False</code>.</p></li>\n<li><p><strong>Option 3:</strong> <code>puzzle(\"UCB\")</code> returns\n<code>False</code> because the string has more than two characters, but\n<code>\"UCB\"</code> is not contained within <code>\"UC San Diego\"</code>.\nThe final condition then checks whether <code>\"UC\"</code> is contained\nwithin <code>\"UCB\"</code>, which is <code>True</code>. The\n<code>not</code> operator makes the returned value\n<code>False</code>.</p></li>\n<li><p><strong>Option 4:</strong> <code>puzzle(\"HDSI\")</code> returns\n<code>True</code> because the string has more than two characters, is\nnot contained within <code>\"UC San Diego\"</code>, and does not contain\n<code>\"UC\"</code>. Therefore, the final condition returns\n<code>True</code>.</p></li>\n</ul>"
+    }
+  ],
+  "probability": [
+    {
+      "id": "11.3",
+      "source": "Question 3 from Winter 2025 Quiz 2",
+      "url": "https://practice.dsc10.com/lectures/lec11/index.html#problem-3",
+      "original": "https://practice.dsc10.com/wi25-quiz2/index.html#problem-3",
+      "cacheId": null,
+      "context": "<p>The DataFrame <code>blue_bowl</code> contains information about\norders placed by UCSD students at Blue Bowl, an on-campus eatery\nspecializing in custom bowls. For each order, we have the customer’s\n<code>\"student_id\"</code>, the <code>\"base\"</code> of their bowl, which\n<code>\"fruit\"</code> they got, and the number of additional toppings,\n<code>\"num_toppings\"</code>. The first five rows are shown below.</p>\n<center><img src=\"./practice/17.jpg\" alt=\"Original problem figure\"></center>",
+      "body": "<p>Suppose there are five available fruits: strawberries (red), bananas\n(yellow), raspberries (red), pomegranate (red), and pineapple (yellow).\nIf Pranav orders a bowl with one fruit and tells you that the fruit is\nred, what is the probability he <strong>did not get\nstrawberries</strong>?</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 0.6666666666666666,
+      "solution": "<p><strong>Answer:</strong> 2/3</p>\n<p>2/3 is correct because once we know the fruit is red, only three\nfruits are possible: strawberries, raspberries and pomegranate. Each one\nis equally likely. Two of those three are not strawberries, so\n<code>P(not strawberries | red)</code> = 2/3.</p>\n<p>4/5 is incorrect. It counts the fruits that aren’t strawberries out\nof all 5 fruits, which ignores the fact that the fruit is red. 1/3 is\nincorrect because that’s the chance he did get strawberries.</p>"
+    },
+    {
+      "id": "11.37",
+      "source": "Question 8 from Winter 2021 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec11/index.html#problem-37",
+      "original": "https://practice.dsc10.com/wi21-final/index.html#problem-8",
+      "cacheId": "lecture_11_prob_63",
+      "context": "",
+      "body": "<p><strong>True or False</strong>: If you roll two dice, the probability\nof rolling two fives is the same as the probability of rolling a six and\na three.</p>",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "mode": "radio",
+      "answer": [
+        1
+      ],
+      "solution": "<p><strong>Answer: </strong> False</p>\n<p>The probability of rolling two fives can be found with 1/6 * 1/6 =\n1/36. The probability of rolling a six and a three can be found with 2/6\n(can roll either a 3 or 6) * 1/6 (roll a different side from 3 or 6,\ndepending on what you rolled first) = 1/18. Therefore, the probabilities\nare not the same. </p>"
+    }
+  ],
+  "simulation": [
+    {
+      "id": "12.4",
+      "source": "Question 6 from Winter 2024 Midterm Exam",
+      "url": "https://practice.dsc10.com/lectures/lec12/index.html#problem-4",
+      "original": "https://practice.dsc10.com/wi24-midterm/index.html#problem-6",
+      "cacheId": "lecture_12_prob_49",
+      "context": "<p><em>Clue</em> is a murder mystery game where players use the process\nof elimination to figure out the details of a crime. The premise is that\na murder was committed inside a large home, by one of <strong>6\nsuspects</strong>, with one of <strong>7 weapons</strong>, and in one of\n<strong>9 rooms</strong>.</p>\n<p>The game comes with <strong>22 cards</strong>, one for each of the 6\nsuspects, 7 weapons, and 9 rooms. To set up the game, one suspect card,\none weapon card, and one room card are chosen randomly, without being\nlooked at, and placed aside in an envelope. The cards in the envelope\nrepresent the details of the murder: who did it, with what weapon, and\nin what room.</p>\n<p>The remaining 19 cards are randomly shuffled and dealt out to the\nplayers (as equally as possible). Players then look at the cards they\nwere dealt and can conclude that any cards they see were\n<strong>not</strong> involved in the murder. In the gameplay, players\ntake turns moving around to different rooms of the house on the\ngameboard, which gives them opportunities to see cards in other players’\nhands and further eliminate suspects, weapons, and rooms. The first\nplayer to narrow it down to one suspect, with one weapon, and in one\nroom can make an accusation and win the game!</p>\n<p>Suppose Janine, Henry, and Paige are playing a game of Clue. Janine\nand Paige are each dealt 6 cards, and Henry is dealt 7. The DataFrame\n<code>clue</code> has 22 rows, one for each card in the game.\n<code>clue</code> represents <strong>Janine’s knowledge</strong> of who\nis holding each card. <code>clue</code> is indexed by\n“<code>Card</code>”, which contains the name of each suspect, weapon,\nand room in the game. The “<code>Category</code>” column contains\n“<code>suspect</code>”, “<code>weapon</code>”, or “<code>room</code>”.\nThe “<code>Cardholder</code>” column contains “<code>Janine</code>”,\n“<code>Henry</code>”, “<code>Paige</code>”, or\n“<code>Unknown</code>”.</p>\n<p>Since Janine’s knowledge is changing throughout the game, the\n“<code>Cardholder</code>” column needs to be updated frequently. At the\nbeginning of the game, the “<code>Cardholder</code>” column contains\nonly “<code>Janine</code>” and “<code>Unknown</code>” values. We’ll\nassume throughout this exam that <code>clue</code> contains Janine’s\ncurrent knowledge at an arbitrary point in time, not necessarily at the\nbeginning of the game. For example, <code>clue</code> <strong>may look\nlike</strong> the DataFrame below.</p>\n<center><img src=\"./practice/16.jpg\" alt=\"Original problem figure\"></center>\n<p><br></p>\n<p><strong>Note</strong>: Throughout the exam, assume we have already\nrun <code>import babypandas as bpd</code> and\n<code>import numpy as np</code>.</p>",
+      "body": "<p>Which of the following probabilities could most easily be\napproximated by writing a simulation in Python? Select the best\nanswer.</p>",
+      "choices": [
+        "<p> The probability that Janine wins the game.</p>",
+        "<p> The probability that a three-player game takes less than 30 minutes\nto play.</p>",
+        "<p> The probability that Janine has three or more suspect cards.</p>",
+        "<p> The probability that Janine visits the kitchen at some point in the\ngame.</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        2
+      ],
+      "solution": "<p><strong>Answer:</strong> The probability that Janine has three or\nmore suspect cards.</p>\n<p>Let’s explain each choice and why it would be easy or difficult to\nsimulate in Python. The <strong>first choice</strong> is difficult\nbecause these simulations depend on Janine’s strategies and decisions in\nthe game. There is no way to simulate people’s choices. We can only\nsimulate randomness. For the <strong>second choice</strong>, we are not\ngiven information on how long each part of the gameplay takes, so we\nwould not be able to simulate the length of a game. The <strong>third\nchoice</strong> is very plausible to do because when cards are dealt out\nto Janine, this is a random process which we can simulate in code, where\nwe keep track of whether she has three or more suspect cards. The\n<strong>fourth choice</strong> follows the same reasoning as the first\nchoice. There is no way to simulate Janine’s moves in the game, as it\ndepends on the decisions she makes while playing.</p>"
+    },
+    {
+      "id": "18.1",
+      "source": "Question 6 from Spring 2024 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec18/index.html#problem-1",
+      "original": "https://practice.dsc10.com/sp24-quiz4/index.html#problem-6",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>Suppose that the trees on UCSD’s campus are 35% eucalyptus, 25% pine,\nand the remaining 40% some other variety. Write <strong>one line of\ncode</strong> to simulate the act of randomly sampling 40 trees from\nthis distribution, with replacement. Your code should output an array of\nlength 3 where the elements represent the number of eucalyptus, pine,\nand other trees, respectively.</p>",
+      "choices": [],
+      "mode": "written",
+      "answer": null,
+      "solution": "<p><strong>Answer</strong>:\n<code>np.random.multinomial(40, [0.35, 0.25, 0.40])</code></p>\n<p><code>np.random.multinomial(n, pvals)</code> simulates drawing\n<code>n</code> items at random, with replacement, from a categorical\ndistribution with probabilities <code>pvals</code>. It returns an array\nof <strong>counts</strong>, one for each category, in the same order as\n<code>pvals</code>. Here we draw 40 trees, and the probabilities are\nlisted in the order eucalyptus, pine, other. The counts in the result\nalways add up to 40.</p>\n<p><code>np.random.choice([\"eucalyptus\", \"pine\", \"other\"], 40, p=[0.35, 0.25, 0.40])</code>\nwould simulate the same sampling, but it returns 40 individual labels\ninstead of 3 counts. Getting counts from it would take more than one\nline.</p>"
+    }
+  ],
+  "sampling": [
+    {
+      "id": "13.3",
+      "source": "Question 1 from Spring 2024 Quiz 3",
+      "url": "https://practice.dsc10.com/lectures/lec13/index.html#problem-3",
+      "original": "https://practice.dsc10.com/sp24-quiz3/index.html#problem-1",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>Which of the following statements are true in general? Select all\nthat apply.</p>",
+      "choices": [
+        "<p> Parameters are fixed, but statistics can change depending on the\nsample.</p>",
+        "<p> Parameters and statistics can both fluctuate depending on the\nsample.</p>",
+        "<p> For simple random samples, statistics give better estimates of\nparameters when the sample size is larger.</p>",
+        "<p> The distribution of a statistic is the same regardless of the sample\nsize.</p>",
+        "<p> None of the above.</p>"
+      ],
+      "mode": "checkbox",
+      "answer": [
+        0,
+        2
+      ],
+      "solution": "<p><strong>Answer</strong>: Options 1 and 3</p>\n<p>A <strong>parameter</strong> is a number that describes the\npopulation, like the true mean of every value in it. There’s only one\npopulation, so a parameter is fixed. A <strong>statistic</strong> is\ncalculated from a sample. Different random samples contain different\nindividuals, so a statistic changes from sample to sample. This makes\nOption 1 true and Option 2 false.</p>\n<p>Option 3 is true. A bigger simple random sample is more\nrepresentative of the population, so the statistic tends to land closer\nto the parameter. In other words, the distribution of the statistic is\nnarrower for larger samples.</p>\n<p>That’s also why Option 4 is false. The distribution of a statistic\ndepends on the sample size. With small samples it is spread out, and\nwith large samples it is concentrated more tightly around the\nparameter.</p>"
+    },
+    {
+      "id": "13.2",
+      "source": "Question 7 from Winter 2021 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec13/index.html#problem-2",
+      "original": "https://practice.dsc10.com/wi21-final/index.html#problem-7",
+      "cacheId": "lecture_13_prob_10",
+      "context": "",
+      "body": "<p>Assume <code>df</code> is a DataFrame with distinct rows. Which of\nthe following best describes <code>df.sample(10)</code>?</p>",
+      "choices": [
+        "<p> an array of length 10, where some of the entries might be the\nsame</p>",
+        "<p> an array of length 10, where no two entries can be the same</p>",
+        "<p> a DataFrame with 10 rows, where some of the rows might be the\nsame</p>",
+        "<p> a DataFrame with 10 rows, where no two rows can be the same</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        3
+      ],
+      "solution": "<p><strong>Answer: </strong> a DataFrame with 10 rows, where no two rows\ncan be the same</p>\n<p>Looking at the documentation for <code>.sample()</code> we can see\nthat it accepts a few arguments. The first argument specifies the number\nof rows (which is why we specify 10). The next argument is a boolean\nthat specifies if the sampling happens with or without replacement. By\ndefault, the sampling will occur without replacement (which happens in\nthis question since no argument is specified so the default is evoked).\nLooking at the return, we can see that since we are sampling a\ndataframe, a dataframe will also be returned which is why a DataFrame\nwith 10 rows, where no two rows can be the same is correct.</p>"
+    }
+  ],
+  "bootstrap": [
+    {
+      "id": "14.2",
+      "source": "Question 18 from Winter 2021 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec14/index.html#problem-2",
+      "original": "https://practice.dsc10.com/wi21-final/index.html#problem-18",
+      "cacheId": "lecture_14_prob_20",
+      "context": "",
+      "body": "<p><strong>True or False</strong>: Suppose that from a sample, you\ncompute a 95% bootstrapped confidence interval for a population\nparameter to be the interval [L, R]. Then the average of L and R is the\nmean of the original sample.</p>",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "mode": "radio",
+      "answer": [
+        1
+      ],
+      "solution": "<p><strong>Answer: </strong> False</p>\n<p>A 95% confidence interval indicates we are 95% confident that the\ntrue population parameter falls within the interval [L, R]. Note that\nthe problem specifies that the confidence interval is bootstrapped.\nSince the interval is found using bootstrapping, L and R averaged will\nnot be the mean of the original sample since the mean of the original\nsample is not what is used in calculating the bootstrapped confidence\ninterval. The bootstrapped confidence interval is created by re-sampling\nthe data with replacement over and over again. Thus, while the interval\nis typically centered around the sample mean due to the nature of\nbootstrapping, the average of L and R (the 2.5th and 97.5th percentiles\nof the distribution of bootstrapped means) may not exactly equal the\nsample mean, but should be close to it. Additionally, L is the 2.5th\npercentile of the distribution of bootstrapped means and R is the 97.5th\npercentile, and these are not necessarily the same distance away from\nthe mean of the sample.</p>"
+    },
+    {
+      "id": "14.4",
+      "source": "Question 1 from Winter 2025 Quiz 3",
+      "url": "https://practice.dsc10.com/lectures/lec14/index.html#problem-4",
+      "original": "https://practice.dsc10.com/wi25-quiz3/index.html#problem-1",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>A <strong>(a)</strong> provides insight into how much a\n<strong>(b)</strong> might vary across samples and is key for estimating\nthe corresponding <strong>(c)</strong>. This type of distribution is an\nexample of a <strong>(d)</strong> because it is based on trials of an\nexperiment, as opposed to a <strong>(e)</strong>, which is based on\ntheory.</p>\n<p>The <strong>five terms that should fill in the blanks are\nparameter,statistic, probability distribution, empirical distribution,\nbootstrap distribution</strong>. Determine which word corresponds with\neach letter blank.</p>",
+      "choices": [],
+      "mode": "written",
+      "answer": null,
+      "solution": "<p><strong>Answer (a):</strong> bootstrapped distribution</p>\n<p><strong>Answer (b):</strong> statistic</p>\n<p><strong>Answer (c):</strong> parameter</p>\n<p><strong>Answer (d):</strong> empirical distribution</p>\n<p><strong>Answer (e):</strong> probability distribution</p>\n<table>\n\n\n\n\n\n<thead>\n<tr>\n<th>Blank</th>\n<th>Answer</th>\n<th>Why it fits</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>(a)</td>\n<td><strong>Bootstrapped distribution</strong></td>\n<td>Repeatedly resample the original sample with replacement, and find a\nstatistic for each resample. The spread of the resulting statistics\nestimates how much the statistic would vary across fresh samples.</td>\n</tr>\n<tr>\n<td>(b)</td>\n<td><strong>Statistic</strong></td>\n<td>A number computed from a sample, such as the mean visitor count over\n50 sampled days, can change when we draw a new sample.</td>\n</tr>\n<tr>\n<td>(c)</td>\n<td><strong>Parameter</strong></td>\n<td>The mean visitor count overall (not just 50 days) is a fixed\npopulation quantity. The sample mean estimates it.</td>\n</tr>\n<tr>\n<td>(d)</td>\n<td><strong>Empirical distribution</strong></td>\n<td>The frequencies in the bootstrap distribution come from the\nresampling trials we actually ran.</td>\n</tr>\n<tr>\n<td>(e)</td>\n<td><strong>Probability distribution</strong></td>\n<td>It gives the chance of each possible outcome, worked out from theory\ninstead of from trials. For example, each face of a fair die has a\nprobability of <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>6</mn></mfrac></mrow></semantics></math></span>, without our\nrolling it at all.</td>\n</tr>\n</tbody>\n</table>"
+    }
+  ],
+  "intervals": [
+    {
+      "id": "15.4",
+      "source": "Question 2 from Winter 2024 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec15/index.html#problem-4",
+      "original": "https://practice.dsc10.com/wi24-quiz4/index.html#problem-2",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>Select all the true statements below.</p>",
+      "choices": [
+        "<p> The average of the deviations from the mean is a meaningful measure\nof the spread of the data.</p>",
+        "<p> It is possible for the standard deviation of a dataset to equal\nzero.</p>",
+        "<p> It is possible for the standard deviation of a dataset to be\nnegative.</p>",
+        "<p> Given the standard deviation of a dataset, we can determine its\nmean.</p>",
+        "<p> Given the standard deviation of a dataset, we can determine its\nvariance.</p>"
+      ],
+      "mode": "checkbox",
+      "answer": [
+        1,
+        4
+      ],
+      "solution": "<p><strong>Answer:</strong> Option 2 and Option 5</p>\n<ul>\n<li><strong>Option 1 is false.</strong> The deviations from the mean\nalways add up to 0, because the positive deviations exactly cancel the\nnegative ones. So their average is always 0 for every dataset and tells\nus nothing about spread. That’s why we square the deviations before\naveraging.</li>\n<li><strong>Option 2 is true.</strong> If every value in the dataset is\nthe same, every deviation from the mean is 0, so the standard deviation\nis 0.</li>\n<li><strong>Option 3 is false.</strong> The standard deviation is the\nsquare root of the variance, and the variance is an average of squared\ndeviations, which can’t be negative. The square root of a non-negative\nnumber is never negative.</li>\n<li><strong>Option 4 is false.</strong> The standard deviation only\nmeasures how spread out the data is, not where it’s centered. For\nexample, <code>[1, 2, 3]</code> and <code>[101, 102, 103]</code> have\nthe same standard deviation but different means.</li>\n<li><strong>Option 5 is true.</strong> The variance is the standard\ndeviation squared, so if we know the standard deviation, we can square\nit to get the variance.</li>\n</ul>"
+    },
+    {
+      "id": "17.17",
+      "source": "Question 19 from Winter 2021 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec17/index.html#problem-17",
+      "original": "https://practice.dsc10.com/wi21-final/index.html#problem-19",
+      "cacheId": "lecture_17_prob_41",
+      "context": "",
+      "body": "<p><strong>True or False</strong>: Suppose that from a sample, you\ncompute a 95% normal confidence interval for a population parameter to\nbe the interval [L, R]. Then the average of L and R is the mean of the\noriginal sample.</p>",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "mode": "radio",
+      "answer": [
+        0
+      ],
+      "solution": "<p><strong>Answer: </strong> True</p>\n<p>True, a 95% confidence interval indicates we are 95% confident that\nthe true population parameter falls within the interval [L, R]. Looking\nat how a confidence interval is calculated is by adding/ subtracting a\nconfidence level value (z) by the standard error. Since the top and\nbottom of the interval will be different from the mean by the same\namount, the average will be the mean. (For more information, refer to\nthe reference sheet)</p>"
+    }
+  ],
+  "standardization": [
+    {
+      "id": "16.4",
+      "source": "Question 13 from Winter 2021 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec16/index.html#problem-4",
+      "original": "https://practice.dsc10.com/wi21-final/index.html#problem-13",
+      "cacheId": "lecture_16_prob_47",
+      "context": "",
+      "body": "<ul>\n<li>Hector earned a 77 on an exam where the mean was 70 and the standard\ndeviation was 5.</li>\n<li>Clara earned an 80 on an exam where the mean was 75 and the standard\ndeviation was 3.</li>\n<li>Vivek earned an 83 on an exam where the mean was a 75 and the\nstandard deviation was 6.</li>\n</ul>\n<p>Rank these three students in <strong>ascending</strong> order of\ntheir exam performance relative to their classmates.</p>",
+      "choices": [
+        "<p> Hector, Clara, Vivek</p>",
+        "<p> Vivek, Hector, Clara</p>",
+        "<p> Clara, Hector, Vivek</p>",
+        "<p> Vivek, Clara, Hector</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        1
+      ],
+      "solution": "<p><strong>Answer: </strong> Vivek, Hector, Clara</p>\n<p>To compare Vivek, Hector, and Clara’s relative performance we want to\ncompare their Z scores to handle standardization. For Vivek, his Z score\nis (83-75) / 6 = 4/3. For Hector, his score is (77-70) / 5 = 7/5. For\nClara, her score is (80-75) / 3 = 5/3. Ranking these, 5/3 &gt; 7/5 &gt;\n4/3 which yields the result of Vivek, Hector, Clara. </p>"
+    },
+    {
+      "id": "16.17",
+      "source": "Question 2 from Spring 2024 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec16/index.html#problem-17",
+      "original": "https://practice.dsc10.com/sp24-quiz4/index.html#problem-2",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>You are told that <code>scipy.stats.norm.cdf(-1.4)</code> evaluates\nto <code>0.08075665923377107</code>. Suppose you have a standard normal\ncurve with mean at <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></span> and standard\ndeviation 1. What is the area under the curve from <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></span> to <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1.4</mn></mrow></semantics></math></span>? Give your answer as a number rounded\nto 2 decimal places.</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 0.42,
+      "solution": "<p><strong>Answer</strong>: 0.42</p>\n<p><code>scipy.stats.norm.cdf(-1.4)</code> is the area under the\nstandard normal curve to the <strong>left</strong> of <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>1.4</mn></mrow></semantics></math></span>, which is about <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.08</mn></mrow></semantics></math></span>.</p>\n<p>The standard normal curve is symmetric around 0, and the area on each\nside of 0 is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.5</mn></mrow></semantics></math></span>. The area from <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>1.4</mn></mrow></semantics></math></span> to <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow></semantics></math></span> is\nthe left half minus the left tail:</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.5</mn><mo>−</mo><mn>0.0808</mn><mo>=</mo><mn>0.4192</mn></mrow></semantics></math></span></p>\n<p>By symmetry, the area from <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow></semantics></math></span> to\n<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1.4</mn></mrow></semantics></math></span> is the same as the area from <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>1.4</mn></mrow></semantics></math></span> to <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow></semantics></math></span>,\nso the answer is about <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.42</mn></mrow></semantics></math></span>.</p>"
+    }
+  ],
+  "clt": [
+    {
+      "id": "18.17",
+      "source": "Question 11 from Winter 2021 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec18/index.html#problem-17",
+      "original": "https://practice.dsc10.com/wi21-final/index.html#problem-11",
+      "cacheId": "lecture_18_prob_12",
+      "context": "",
+      "body": "<p>Suppose you draw a sample of size 100 from a population with mean 50\nand standard deviation 15. What is the probability that your sample has\na mean between 50 and 53? Input the probability below, as a number\nbetween 0 and 1, rounded to <strong>two decimal places</strong>.</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 0.48,
+      "solution": "<p><strong>Answer: </strong> 0.48</p>\n<p>This problem is testing our understanding of the Central Limit\nTheorem and normal distributions. Recall, the Central Limit Theorem\ntells us that the distribution of the sample mean is roughly normal,\nwith the following characteristics:</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mtable rowspacing=\"0.25em\" columnalign=\"right left\" columnspacing=\"0em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mtext>Mean of Distribution of Possible Sample Means</mtext></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mrow></mrow><mo>=</mo><mtext>Population Mean</mtext><mo>=</mo><mn>50</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mtext>SD of Distribution of Possible Sample Means</mtext></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mrow></mrow><mo>=</mo><mfrac><mtext>Population SD</mtext><msqrt><mtext>Sample Size</mtext></msqrt></mfrac><mo>=</mo><mfrac><mn>15</mn><msqrt><mn>100</mn></msqrt></mfrac><mo>=</mo><mn>1.5</mn></mrow></mstyle></mtd></mtr></mtable></semantics></math></span></p>\n<p>Given this information, it may be easier to express the problem as\n“We draw a value from a normal distribution with mean 50 and SD 1.5.\nWhat is the probability that the value is between 50 and 53?” Note that\nthis probability is equal to the <strong>proportion of values between 50\nand 53</strong> in a normal distribution whose mean is 50 and 1.5 (since\nprobabilities can be thought of as proportions).</p>\n<p>In class, we typically worked with the <em>standard</em> normal\ndistribution, in which the mean was 0, the SD was 1, and the <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow></semantics></math></span>-axis represented values in standard units.\nLet’s convert the quantities of interest in this problem to standard\nunits, keeping in mind that the mean and SD we’re using now are the mean\nand SD of the distribution of possible sample means, not of the\npopulation.</p>\n<ul>\n<li>50 converted to standard units is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><mn>50</mn><mo>−</mo><mtext>mean</mtext></mrow><mtext>SD</mtext></mfrac><mo>=</mo><mfrac><mrow><mn>50</mn><mo>−</mo><mn>50</mn></mrow><mn>1.5</mn></mfrac><mo>=</mo><mn>0</mn></mrow></semantics></math></span> (no\ncalculation was necessary – 0 in standard units is equal to the mean in\noriginal units).</li>\n<li>53 converted to standard units is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><mn>53</mn><mo>−</mo><mtext>mean</mtext></mrow><mtext>SD</mtext></mfrac><mo>=</mo><mfrac><mrow><mn>53</mn><mo>−</mo><mn>50</mn></mrow><mn>1.5</mn></mfrac><mo>=</mo><mn>2</mn></mrow></semantics></math></span>.</li>\n</ul>\n<p>Now, our problem boils down to finding the <strong>proportion of\nvalues in a standard normal distribution that are between 0 and\n2</strong>, or <strong>the proportion of values in a normal distribution\nthat are in the interval <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mtext>mean</mtext><mo separator=\"true\">,</mo><mtext>mean</mtext><mo>+</mo><mn>2</mn><mtext> SDs</mtext><mo stretchy=\"false\">]</mo></mrow></semantics></math></span></strong>.</p>\n<p>From class, we know that in a normal distribution, roughly 95% of\nvalues are within 2 standard deviations of the mean, i.e. the proportion\nof values in the interval <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mtext>mean</mtext><mo>−</mo><mn>2</mn><mtext> SDs</mtext><mo separator=\"true\">,</mo><mtext>mean</mtext><mo>+</mo><mn>2</mn><mtext> SDs</mtext><mo stretchy=\"false\">]</mo></mrow></semantics></math></span> is 0.95.</p>\n<center><img src=\"./practice/13.png\" alt=\"Original problem figure\"></center>\n<p>Since the normal distribution is symmetric about the mean, half of\nthe values in this interval are to the right of the mean, and half are\nto the left. This means that the proportion of values in the interval\n<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mtext>mean</mtext><mo separator=\"true\">,</mo><mtext>mean</mtext><mo>+</mo><mn>2</mn><mtext> SDs</mtext><mo stretchy=\"false\">]</mo></mrow></semantics></math></span> is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>0.95</mn><mn>2</mn></mfrac><mo>=</mo><mn>0.475</mn></mrow></semantics></math></span>,\nwhich rounds to 0.48, and thus the desired result is 0.48.</p>"
+    },
+    {
+      "id": "17.10",
+      "source": "Question 4 from Spring 2024 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec17/index.html#problem-10",
+      "original": "https://practice.dsc10.com/sp24-quiz4/index.html#problem-4",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>Which of the following quantities must be known in order to construct\na CLT-based confidence interval for the population mean? Select all that\napply.</p>",
+      "choices": [
+        "<p> Shape of the population (normal or not)</p>",
+        "<p> Shape of the sample (normal or not)</p>",
+        "<p> Mean of the population</p>",
+        "<p> Mean of the sample</p>",
+        "<p> Standard deviation of the population</p>",
+        "<p> Standard deviation of the sample</p>",
+        "<p> Size of the population</p>",
+        "<p> Size of the sample</p>"
+      ],
+      "mode": "checkbox",
+      "answer": [
+        3,
+        5,
+        7
+      ],
+      "solution": "<p><strong>Answer</strong>: Mean of the sample, Standard deviation of\nthe sample, Size of the sample</p>\n<p>A 95% CLT-based confidence interval for the population mean is</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo fence=\"true\">[</mo><mtext>sample mean</mtext><mo>−</mo><mn>2</mn><mo>⋅</mo><mfrac><mtext>sample SD</mtext><msqrt><mtext>sample size</mtext></msqrt></mfrac><mo separator=\"true\">,</mo><mtext> sample mean</mtext><mo>+</mo><mn>2</mn><mo>⋅</mo><mfrac><mtext>sample SD</mtext><msqrt><mtext>sample size</mtext></msqrt></mfrac><mo fence=\"true\">]</mo></mrow></semantics></math></span></p>\n<p>So the only things we need are the sample mean, the sample SD, and\nthe sample size.</p>\n<ul>\n<li><strong>Shape of the population or sample</strong>: The CLT says the\ndistribution of the sample mean is roughly normal for large samples,\n<strong>no matter</strong> what the population looks like. We don’t need\neither one to be normal.</li>\n<li><strong>Mean of the population</strong>: This is the parameter we’re\ntrying to estimate. If we knew it, we wouldn’t need a confidence\ninterval.</li>\n<li><strong>SD of the population</strong>: We usually don’t know it, so\nwe use the sample SD as an estimate.</li>\n<li><strong>Size of the population</strong>: This doesn’t appear in the\nformula.</li>\n</ul>"
+    }
+  ],
+  "sample-size": [
+    {
+      "id": "18.2:1",
+      "source": "Question 4 from Winter 2026 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec18/index.html#problem-2.1",
+      "original": "https://practice.dsc10.com/wi26-quiz4/index.html#problem-4",
+      "cacheId": null,
+      "context": "<p>We are using (fictional) grading data from Quiz 3. Jeffrey and Kate\neach graded a random sample of DSC 10 submissions. The\n<code>grading</code> DataFrame has one row per graded submission with 50\nrows total (25 per grader). The columns are: <code>\"grader\"</code> (str,\neither <code>\"Jeffrey\"</code> or <code>\"Kate\"</code>),\n<code>\"score\"</code> (int, score between 0 and 100), and\n<code>\"submission_id\"</code> (int, unique ID). The first few rows of\n<code>grading</code> are shown below.</p>\n<center><img src=\"./practice/21.png\" alt=\"Original problem figure\"></center>\n<p>After examining the difficulty of the last DSC 10 quiz, expert\ndetective and professor Peter has deduced that one of the two graders\nhas been grading significantly harsher than the other.</p>",
+      "body": "<p>After finding out through his expertly constructed permutation test\nthat Jeffrey did, in fact, grade significantly harder than Kate,\nDetective Peter resolves to estimate the <strong>proportion</strong> of\nJeffrey’s graded submissions that received a score below 70. He will\nconstruct a <strong>95% CLT-based confidence interval</strong> for this\nproportion.</p>\n<p><br></p>\n<p><strong>(a)</strong> He wants the confidence interval to have\n<strong>width at most 0.08</strong>. What is the\n<strong>minimum</strong> number of Jeffrey’s submissions he needs?</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 625,
+      "solution": "<p><strong>Answer:</strong> <code>625</code></p>\n<p>For a 95% CLT-based interval for a proportion, use <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mn>0.5</mn></mrow></semantics></math></span> (conservative). Requiring width\nat most <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.08</mn></mrow></semantics></math></span> leads to minimum <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>=</mo><mn>625</mn></mrow></semantics></math></span>.</p>"
+    },
+    {
+      "id": "18.13",
+      "source": "Question 1 from Winter 2025 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec18/index.html#problem-13",
+      "original": "https://practice.dsc10.com/wi25-quiz4/index.html#problem-1",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>You want to estimate the proportion of all flower fields in the world\nthat use fertilizer. You will create a <strong>68% confidence\ninterval</strong> for this proportion, based on a sample of flower\nfields. You want your confidence interval to have a width of <strong>at\nmost 0.01</strong>. Using the fact that the standard deviation of any\ndataset of 0s and 1s is no more than 0.5, calculate the <strong>minimum\nsample size required</strong>. Give your answer as an\n<strong>integer</strong>.</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 10000,
+      "solution": "<p><strong>Answer</strong>: 10,000</p>\n<p>By the Central Limit Theorem, the distribution of the sample\nproportion is roughly normal, with</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mtext>SD of sample proportion</mtext><mo>=</mo><mfrac><mtext>population SD</mtext><msqrt><mi>n</mi></msqrt></mfrac></mrow></semantics></math></span></p>\n<p>A <strong>68%</strong> confidence interval covers about <strong>1\nSD</strong> on either side of the sample proportion, so</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mtext>width</mtext><mo>=</mo><mn>2</mn><mo>⋅</mo><mfrac><mtext>population SD</mtext><msqrt><mi>n</mi></msqrt></mfrac></mrow></semantics></math></span></p>\n<p>The population SD of 0s and 1s is at most 0.5, so the worst case\nis:</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>⋅</mo><mfrac><mn>0.5</mn><msqrt><mi>n</mi></msqrt></mfrac><mo>≤</mo><mn>0.01</mn><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mfrac><mn>1</mn><msqrt><mi>n</mi></msqrt></mfrac><mo>≤</mo><mn>0.01</mn><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><msqrt><mi>n</mi></msqrt><mo>≥</mo><mn>100</mn><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mi>n</mi><mo>≥</mo><mn>10000</mn></mrow></semantics></math></span></p>"
+    },
+    {
+      "id": "18.10",
+      "source": "Question 3 from Spring 2024 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec18/index.html#problem-10",
+      "original": "https://practice.dsc10.com/sp24-quiz4/index.html#problem-3",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>Suppose we measure the height in feet of a sample of trees on UCSD’s\ncampus and use this sample to generate a 95% CLT-based confidence\ninterval for the mean height of trees on campus. Let <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W</mi></mrow></semantics></math></span> be the width of this confidence\ninterval.</p>\n<p>If we instead were to measure the height of the same sample in\ninches, and again generate a 95% CLT-based confidence interval for the\nmean, what would be the width of this confidence interval in terms of\n<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W</mi></mrow></semantics></math></span>? There are 12 inches in 1 foot.</p>",
+      "choices": [
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mi>W</mi><mn>12</mn></mfrac></mstyle></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mi>W</mi><msqrt><mn>12</mn></msqrt></mfrac></mstyle></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W</mi></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn><mi>W</mi></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>144</mn><mi>W</mi></mrow></semantics></math></span></p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        3
+      ],
+      "solution": "<p><strong>Answer</strong>: <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn><mi>W</mi></mrow></semantics></math></span></p>\n<p>The width of a 95% CLT-based confidence interval for the mean is</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>⋅</mo><mfrac><mtext>sample SD</mtext><msqrt><mi>n</mi></msqrt></mfrac></mrow></semantics></math></span></p>\n<p>Converting from feet to inches multiplies every height by 12. That\nmultiplies the sample SD by 12 too, because every distance from the mean\nis 12 times bigger. The sample size <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow></semantics></math></span>\nis the same, since it’s the same trees. So the new width is</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>⋅</mo><mfrac><mrow><mn>12</mn><mo>⋅</mo><mtext>sample SD</mtext></mrow><msqrt><mi>n</mi></msqrt></mfrac><mo>=</mo><mn>12</mn><mi>W</mi></mrow></semantics></math></span></p>\n<p>It makes sense that the width scales by 12, because we’re describing\nthe same interval in a different unit. <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>144</mn><mi>W</mi></mrow></semantics></math></span> would be the answer if we scaled by the\nchange in <strong>variance</strong> (<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>12</mn><mn>2</mn></msup></mrow></semantics></math></span>), but the width depends on the SD.</p>"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "19.1",
+      "source": "Question 2 from Fall 2024 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec19/index.html#problem-1",
+      "original": "https://practice.dsc10.com/fa24-quiz4/index.html#problem-2",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>Consider the following pair of hypotheses:</p>\n<ul>\n<li><p><strong>Null:</strong> The proportion of <code>\"Comedy\"</code>\nmovies with an average rating above 9 <strong>equals</strong> the\nproportion of <code>\"Action\"</code> movies with a rating above\n9.</p></li>\n<li><p><strong>Alternative:</strong> The proportion of\n<code>\"Comedy\"</code> movies with an average rating above 9 is\n<strong>greater than</strong> the proportion of <code>\"Action\"</code>\nmovies with a rating above 9.</p></li>\n</ul>\n<p>Let <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mn>9</mn></msub></mrow></semantics></math></span> be the proportion of\n<code>\"Comedy\"</code> movies with a rating above 9 and let <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mn>9</mn></msub></mrow></semantics></math></span> be the proportion of\n<code>\"Action\"</code> movies with a rating above 9. Which of the\nfollowing are valid test statistics to test these hypotheses?\n<strong>Select all that apply.</strong></p>",
+      "choices": [
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mn>9</mn></msub></mrow></semantics></math></span> - 0.5</p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mn>9</mn></msub></mrow></semantics></math></span> - 0.5</p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mn>9</mn></msub><mo>⋅</mo><msub><mi>C</mi><mn>9</mn></msub></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mn>9</mn></msub><mo>+</mo><msub><mi>C</mi><mn>9</mn></msub></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mn>9</mn></msub><mo>−</mo><msub><mi>A</mi><mn>9</mn></msub></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mn>9</mn></msub><mo>−</mo><msub><mi>C</mi><mn>9</mn></msub></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><msub><mi>A</mi><mn>9</mn></msub><mo>−</mo><msub><mi>C</mi><mn>9</mn></msub><mi mathvariant=\"normal\">∣</mi></mrow></semantics></math></span></p>",
+        "<p> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><msub><mi>C</mi><mn>9</mn></msub><mo>−</mo><msub><mi>A</mi><mn>9</mn></msub><mi mathvariant=\"normal\">∣</mi></mrow></semantics></math></span></p>"
+      ],
+      "mode": "checkbox",
+      "answer": [
+        4,
+        5
+      ],
+      "solution": "<p><strong>Answer</strong>: <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mn>9</mn></msub><mo>−</mo><msub><mi>A</mi><mn>9</mn></msub></mrow></semantics></math></span>\nand <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mn>9</mn></msub><mo>−</mo><msub><mi>C</mi><mn>9</mn></msub></mrow></semantics></math></span></p>\n<p>The hypotheses compare two proportions, and the alternative has a\ndirection (“Comedy is <strong>greater</strong>”). So a valid test\nstatistic needs to do two things:</p>\n<ol>\n<li><strong>Compare <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mn>9</mn></msub></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mn>9</mn></msub></mrow></semantics></math></span> to each other.</strong> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mn>9</mn></msub><mo>−</mo><mn>0.5</mn></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mn>9</mn></msub><mo>−</mo><mn>0.5</mn></mrow></semantics></math></span> each look at only one proportion. <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mn>9</mn></msub><mo>⋅</mo><msub><mi>C</mi><mn>9</mn></msub></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mn>9</mn></msub><mo>+</mo><msub><mi>C</mi><mn>9</mn></msub></mrow></semantics></math></span> use both, but they don’t measure\nhow far apart the two are. For example, <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mn>0.3</mn><mo separator=\"true\">,</mo><mn>0.5</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mn>0.5</mn><mo separator=\"true\">,</mo><mn>0.3</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math></span> have the\nsame sum and the same product.</li>\n<li><strong>Tell us which proportion is bigger.</strong> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><msub><mi>A</mi><mn>9</mn></msub><mo>−</mo><msub><mi>C</mi><mn>9</mn></msub><mi mathvariant=\"normal\">∣</mi></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><msub><mi>C</mi><mn>9</mn></msub><mo>−</mo><msub><mi>A</mi><mn>9</mn></msub><mi mathvariant=\"normal\">∣</mi></mrow></semantics></math></span> measure how far apart the two\nproportions are, but they can’t tell whether Comedy or Action is higher.\nThey’d fit a two-sided alternative (“the proportions are different”),\nnot this one.</li>\n</ol>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mn>9</mn></msub><mo>−</mo><msub><mi>A</mi><mn>9</mn></msub></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mn>9</mn></msub><mo>−</mo><msub><mi>C</mi><mn>9</mn></msub></mrow></semantics></math></span> satisfy both. With <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mn>9</mn></msub><mo>−</mo><msub><mi>A</mi><mn>9</mn></msub></mrow></semantics></math></span>, large positive values point toward\nthe alternative. With <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mn>9</mn></msub><mo>−</mo><msub><mi>C</mi><mn>9</mn></msub></mrow></semantics></math></span>, large\nnegative values do. Either one works, as long as we calculate the\np-value in the matching direction.</p>"
+    },
+    {
+      "id": "19.6:1",
+      "source": "Question 20 from Winter 2021 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec19/index.html#problem-6.1",
+      "original": "https://practice.dsc10.com/wi21-final/index.html#problem-20",
+      "cacheId": "lecture_19_prob_1",
+      "context": "",
+      "body": "<p>You order 25 large pizzas from your local pizzeria. The pizzeria\nclaims that these pizzas are 16 inches in diameter, but you’re not so\nsure. You measure each pizza’s diameter and collect a dataset of 25\nactual pizza diameters. You want to run a hypothesis test to determine\nwhether the pizzeria’s claim is accurate.</p>\n<p><br></p>\n<p>What would your Null Hypothesis be?</p>\n<p>What would your Alternative Hypothesis be?</p>",
+      "choices": [],
+      "mode": "written",
+      "answer": null,
+      "solution": "<p><strong>Answer: </strong></p>\n<p>Null Hypothesis: The mean pizza diameter at the local pizzeria is 16\ninches.</p>\n<p>Alternative Hypothesis: The mean pizza diameter at the local pizzeria\nis not 16 inches.</p>\n<p>The null hypothesis is the hypothesis where there is no significant\ndifference from some statement. In this case, the statement of interest\nis the pizzeria’s claims of pizzas are 16 inches in diameter.</p>\n<p>The alternative hypothesis is a statement that contradicts the null\nhypothesis. In this case this statement is that the mean pizza diameter\nat the local pizzeria is not 16 inches. (ie. the other option to the\nnull hypothesis) </p>"
+    }
+  ],
+  "tvd": [
+    {
+      "id": "21.11:1",
+      "source": "Question 3 from Fall 2026 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec21/index.html#problem-11.1",
+      "original": "https://practice.dsc10.com/fa26-quiz4/index.html#problem-3",
+      "cacheId": null,
+      "context": "<p>Julian, California is a popular apple-picking destination near San\nDiego. The DataFrame <code>apples</code> contains <strong>1000\nrows</strong>, with each row representing a single ticket sold to one of\nthree apple orchards. We can treat <code>apples</code> as a random\nsample of <em>all</em> tickets sold. The columns of <code>apples</code>\nare:</p>\n<ul>\n<li><code>\"type\"</code> (str): ticket type, either <code>\"Adult\"</code>,\n<code>\"Child\"</code>, or <code>\"Senior\"</code></li>\n<li><code>\"orchard\"</code> (int): the orchard visited, either 1, 2, or\n3</li>\n<li><code>\"apples\"</code> (int): the number of apples picked by the\nticket holder</li>\n</ul>\n<p>Assume we have already run <code>import babypandas as bpd</code>,\n<code>import numpy as np</code>, and\n<code>from scipy import stats</code>.</p>\n<p>If your answer is a string, make sure to put it in quotes. If your\nanswer is a float, make sure to include a decimal point. No calculators\nand no computers.</p>",
+      "body": "<p>Aarush claims that 35% of apple-picking visits are to Orchard 1, 35%\nto Orchard 2, and 30% to Orchard 3. In <code>apples</code>, the\ncorresponding proportions are 0.40, 0.30, and 0.30.</p>\n<p>We test the null hypothesis that the 1000 visits in\n<code>apples</code> are a random sample from the claimed distribution,\nagainst the alternative that they are not. We use total variation\ndistance (TVD) as our test statistic.</p>\n<p>Suppose <code>tvd</code> is a function that has already been defined\nto calculate the TVD between two distributions (numpy arrays that sum to\n1), and that the following variables are defined:</p>\n<pre><code>claim = np.array([0.35, 0.35, 0.30])\nobs = np.array([0.40, 0.30, 0.30])</code></pre>\n<p><br></p>\n<p>Calculate <code>tvd(obs, claim)</code>. Give an <strong>exact\ndecimal</strong>.</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 0.05,
+      "solution": "<p><strong>Answer:</strong> <code>0.05</code></p>\n<p>To find the TVD, take the absolute difference between the observed\nand claimed proportions for each orchard, add up the three differences,\nand divide by 2.</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><mi mathvariant=\"normal\">∣</mi><mn>0.40</mn><mo>−</mo><mn>0.35</mn><mi mathvariant=\"normal\">∣</mi><mo>+</mo><mi mathvariant=\"normal\">∣</mi><mn>0.30</mn><mo>−</mo><mn>0.35</mn><mi mathvariant=\"normal\">∣</mi><mo>+</mo><mi mathvariant=\"normal\">∣</mi><mn>0.30</mn><mo>−</mo><mn>0.30</mn><mi mathvariant=\"normal\">∣</mi></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mn>0.05</mn><mo>+</mo><mn>0.05</mn><mo>+</mo><mn>0</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>0.05.</mn></mrow></semantics></math></span></p>"
+    },
+    {
+      "id": "21.13",
+      "source": "Question 3 from Fall 2024 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec21/index.html#problem-13",
+      "original": "https://practice.dsc10.com/fa24-quiz4/index.html#problem-3",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>The table below shows how many movies in each of four genres Jack and\nEric have seen. What is the total variation distance (TVD) between Jack\nand Eric’s distribution of movies by genre?</p>\n\n<table>\n<thead>\n<tr>\n<th> </th>\n<th><code>\"Musical\"</code></th>\n<th><code>\"Comedy\"</code></th>\n<th><code>\"Action\"</code></th>\n<th><code>\"Horror\"</code></th>\n<th>Total</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Jack</td>\n<td>2</td>\n<td>14</td>\n<td>2</td>\n<td>2</td>\n<td>20</td>\n</tr>\n<tr>\n<td>Eric</td>\n<td>55</td>\n<td>15</td>\n<td>15</td>\n<td>15</td>\n<td>100</td>\n</tr>\n</tbody>\n</table>",
+      "choices": [],
+      "mode": "number",
+      "answer": 0.55,
+      "solution": "<p><strong>Answer</strong>: 0.55</p>\n<p>TVD compares two <strong>distributions</strong>, so first turn each\nperson’s counts into proportions. Jack watched 20 movies and Eric\nwatched 100.</p>\n<table>\n<thead>\n<tr>\n<th></th>\n<th><code>\"Musical\"</code></th>\n<th><code>\"Comedy\"</code></th>\n<th><code>\"Action\"</code></th>\n<th><code>\"Horror\"</code></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Jack</td>\n<td>2/20 = 0.10</td>\n<td>14/20 = 0.70</td>\n<td>2/20 = 0.10</td>\n<td>2/20 = 0.10</td>\n</tr>\n<tr>\n<td>Eric</td>\n<td>55/100 = 0.55</td>\n<td>15/100 = 0.15</td>\n<td>15/100 = 0.15</td>\n<td>15/100 = 0.15</td>\n</tr>\n<tr>\n<td>Absolute difference</td>\n<td>0.45</td>\n<td>0.55</td>\n<td>0.05</td>\n<td>0.05</td>\n</tr>\n</tbody>\n</table>\n<p>The TVD is half the sum of the absolute differences:</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mtext>TVD</mtext><mo>=</mo><mfrac><mrow><mn>0.45</mn><mo>+</mo><mn>0.55</mn><mo>+</mo><mn>0.05</mn><mo>+</mo><mn>0.05</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>1.10</mn><mn>2</mn></mfrac><mo>=</mo><mn>0.55</mn></mrow></semantics></math></span></p>"
+    }
+  ],
+  "test-decisions": [
+    {
+      "id": "20.16:2",
+      "source": "Question 1 from Spring 2025 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec20/index.html#problem-16.2",
+      "original": "https://practice.dsc10.com/sp25-quiz4/index.html#problem-1",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>You want to test the following hypotheses:</p>\n<p><strong>Null Hypothesis:</strong> Everyone who applies for an\ninternship at Google has <strong>a 20% chance</strong> of receiving a\njob offer, independently of all other applicants.</p>\n<p><strong>Alternative Hypothesis:</strong> Everyone who applies for an\ninternship at Google has <strong>a more than 20% chance</strong> of\nreceiving a job offer, independently of all other applicants.</p>\n<p>To test these hypotheses, you collected information from <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>50</mn></mrow></semantics></math></span> applicants and found that <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16</mn></mrow></semantics></math></span> of them received a job offer.</p>\n<p><br></p>\n<p>Suppose the p-value comes out to <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.03</mn></mrow></semantics></math></span>. What conclusion do we draw?</p>",
+      "choices": [
+        "<p> We reject the null hypothesis at both the <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.01</mn></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.05</mn></mrow></semantics></math></span> significance levels.</p>",
+        "<p> We fail to reject the null hypothesis at the <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.01</mn></mrow></semantics></math></span> significance level and we reject the\nnull hypothesis at the <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.05</mn></mrow></semantics></math></span>\nsignificance level.</p>",
+        "<p> We reject the null hypothesis at the <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.01</mn></mrow></semantics></math></span> significance level and we fail to reject\nthe null hypothesis at the <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.05</mn></mrow></semantics></math></span>\nsignificance level.</p>",
+        "<p> We fail to reject the null hypothesis at both the <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.01</mn></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.05</mn></mrow></semantics></math></span> significance levels.</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        1
+      ],
+      "solution": "<p><strong>Answer</strong>: Option 2</p>\n<p>Since 0.03 &lt; 0.05, the p-value is small enough to reject the null\nat the 0.05 significance level. But 0.03 &gt; 0.01, so it isn’t small\nenough to reject at the 0.01 level, which makes Option 2 correct.</p>"
+    },
+    {
+      "id": "21.11:2",
+      "source": "Question 3 from Fall 2026 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec21/index.html#problem-11.2",
+      "original": "https://practice.dsc10.com/fa26-quiz4/index.html#problem-3",
+      "cacheId": null,
+      "context": "<p>Julian, California is a popular apple-picking destination near San\nDiego. The DataFrame <code>apples</code> contains <strong>1000\nrows</strong>, with each row representing a single ticket sold to one of\nthree apple orchards. We can treat <code>apples</code> as a random\nsample of <em>all</em> tickets sold. The columns of <code>apples</code>\nare:</p>\n<ul>\n<li><code>\"type\"</code> (str): ticket type, either <code>\"Adult\"</code>,\n<code>\"Child\"</code>, or <code>\"Senior\"</code></li>\n<li><code>\"orchard\"</code> (int): the orchard visited, either 1, 2, or\n3</li>\n<li><code>\"apples\"</code> (int): the number of apples picked by the\nticket holder</li>\n</ul>\n<p>Assume we have already run <code>import babypandas as bpd</code>,\n<code>import numpy as np</code>, and\n<code>from scipy import stats</code>.</p>\n<p>If your answer is a string, make sure to put it in quotes. If your\nanswer is a float, make sure to include a decimal point. No calculators\nand no computers.</p>",
+      "body": "<p>Aarush claims that 35% of apple-picking visits are to Orchard 1, 35%\nto Orchard 2, and 30% to Orchard 3. In <code>apples</code>, the\ncorresponding proportions are 0.40, 0.30, and 0.30.</p>\n<p>We test the null hypothesis that the 1000 visits in\n<code>apples</code> are a random sample from the claimed distribution,\nagainst the alternative that they are not. We use total variation\ndistance (TVD) as our test statistic.</p>\n<p>Suppose <code>tvd</code> is a function that has already been defined\nto calculate the TVD between two distributions (numpy arrays that sum to\n1), and that the following variables are defined:</p>\n<pre><code>claim = np.array([0.35, 0.35, 0.30])\nobs = np.array([0.40, 0.30, 0.30])</code></pre>\n<p><br></p>\n<p>Which expression evaluates to <strong>one simulated value of the test\nstatistic</strong> under the null hypothesis?</p>",
+      "choices": [
+        "<p> <code>tvd(np.random.multinomial(1000, obs) / 1000, claim)</code></p>",
+        "<p> <code>tvd(np.random.multinomial(1000, claim) / 1000, obs)</code></p>",
+        "<p> <code>tvd(np.random.multinomial(1000, claim) / 1000, claim)</code></p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        2
+      ],
+      "solution": "<p><strong>Answer:</strong> Option 3,\n<code>tvd(np.random.multinomial(1000, claim) / 1000, claim)</code></p>\n<p>Under the null hypothesis, we assume that Aarush’s claimed\ndistribution is true. Therefore, we need to simulate 1000 visits using\nthe probabilities in <code>claim</code> and calculate the TVD between\nthe simulated distribution and the claimed distribution.</p>\n<p>Let’s break down the expression:</p>\n<ul>\n<li><code>np.random.multinomial(1000, claim)</code> simulates 1000\nvisits under the null hypothesis and returns an array containing the\nnumber of visits to each orchard.</li>\n<li>Dividing this array by 1000 converts the counts into proportions,\ngiving us our simulated distribution.</li>\n<li><code>tvd(..., claim)</code> calculates the TVD between the\nsimulated distribution and the claimed distribution.</li>\n</ul>\n<p>Recall that in part (a), we calculated <code>tvd(obs, claim)</code>.\nWhen simulating the test statistic, we simply replace <code>obs</code>\nwith our simulated distribution while keeping <code>claim</code>\nfixed.</p>\n<p><strong>Option 1 is incorrect</strong> because it simulates visits\nusing the observed distribution (<code>obs</code>) instead of the\ndistribution specified by the null hypothesis (<code>claim</code>).</p>\n<p><strong>Option 2 is incorrect</strong> because although it correctly\nsimulates visits using <code>claim</code>, it calculates the TVD between\nthe simulated distribution and <code>obs</code> instead of\n<code>claim</code>.</p>"
+    }
+  ],
+  "permutation": [
+    {
+      "id": "22.9:1",
+      "source": "Question 2 from Winter 2025 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec22/index.html#problem-9.1",
+      "original": "https://practice.dsc10.com/wi25-quiz4/index.html#problem-2",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>A researcher collects data on many flowers, some of which have been\ntreated with fertilizer and some of which have not (untreated). The\nresearcher wants to determine whether there is a relationship between\nfertilizer use and the height of the flowers.</p>\n<p><br></p>\n<p>Choose the correct formulation of the null and alternative\nhypotheses.</p>",
+      "choices": [
+        "<p> <strong>Null</strong>: There is a difference in the average height of\ntreated and untreated\nflowers. <strong>Alt:</strong> There is no difference in the average height of treated and\nuntreated flowers.</p>",
+        "<p> <strong>Null:</strong> There is no difference in the average height\nof treated and untreated flowers. <strong>Alt</strong>: There is a\ndifference in the average height of treated and untreated flowers.<br>\n</p>",
+        "<p> <strong>Null</strong>: There is no difference in the average height\nof treated and untreated\nflowers. <strong>Alt:</strong> Treated flowers grow taller,on average, than untreated flowers.</p>",
+        "<p> <strong>Null</strong>: Fertilizer use has no impact on flower\nheight. <strong>Alt:</strong> Fertilizer use causes taller flowers.</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        1
+      ],
+      "solution": "<p><strong>Answer:</strong> B</p>\n<ul>\n<li><p>The null hypothesis has to be the “nothing interesting is\nhappening” model, so option 1 is backwards.</p></li>\n<li><p>The researcher wants to know whether there is <em>a\nrelationship</em> between fertilizer and height. No direction is given,\nso the alternative should be two-sided (“there is a difference”), not\n“treated flowers grow taller” (option 3).</p></li>\n<li><p>Option 4 talks about <strong>causation</strong>. This is\nobservational data (the researcher only collects data and does not\nrandomly assign fertilizer), so a hypothesis test can’t show that\nfertilizer <em>causes</em> taller flowers.</p></li>\n</ul>"
+    },
+    {
+      "id": "22.9:2",
+      "source": "Question 2 from Winter 2025 Quiz 4",
+      "url": "https://practice.dsc10.com/lectures/lec22/index.html#problem-9.2",
+      "original": "https://practice.dsc10.com/wi25-quiz4/index.html#problem-2",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>A researcher collects data on many flowers, some of which have been\ntreated with fertilizer and some of which have not (untreated). The\nresearcher wants to determine whether there is a relationship between\nfertilizer use and the height of the flowers.</p>\n<p><br></p>\n<p>True or False: We could use a permutation test to test these\nhypotheses.</p>",
+      "choices": [
+        "<p> True</p>",
+        "<p> False</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        0
+      ],
+      "solution": "<p><strong>Answer:</strong> True</p>\n<p>The question is whether two samples (treated and untreated) come from\nthe same population distribution. That is exactly what a permutation\ntest checks. We shuffle the treated/untreated labels, recompute a\nstatistic such as the absolute difference in group means each time, and\ncompare the observed statistic to that simulated distribution.</p>"
+    }
+  ],
+  "correlation": [
+    {
+      "id": "23.1",
+      "source": "Question 16 from Winter 2021 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec23/index.html#problem-1",
+      "original": "https://practice.dsc10.com/wi21-final/index.html#problem-16",
+      "cacheId": "lecture_23_prob_5",
+      "context": "",
+      "body": "<p><strong>True or False</strong>: The slope of the regression line,\nwhen both variables are measured in standard units, is never more than\n1.</p>",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "mode": "radio",
+      "answer": [
+        0
+      ],
+      "solution": "<p><strong>Answer: </strong> True</p>\n<p>Standard units standardize the data into z scores. When converting to\nZ scores the scale of both the dependent and independent variables are\nthe same, and consequently, the slope can at most increase by 1.\nAlternatively, according to the reference sheet, the slope of the\nregression line, when both variables are measured in standard units, is\nalso equal to the correlation coefficient. And by definition, the\ncorrelation coefficient can never be greater than 1 (since you can’t\nhave more than a ‘perfect’ correlation). </p>"
+    },
+    {
+      "id": "23.2",
+      "source": "Question 3 from Winter 2024 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec23/index.html#problem-2",
+      "original": "https://practice.dsc10.com/wi24-final/index.html#problem-3",
+      "cacheId": "lecture_23_prob_6",
+      "context": "<p>The Olympic Games are the world’s leading international sporting\nevent, dating back to ancient Greece. Today, we’ll explore data on\nmodern Olympic medalists. Each row in the DataFrame\n<code>olympians</code> corresponds to a type of medal earned by one\nOlympic athlete in one year.</p>\n<p>The columns of <code>olympians</code> are as follows:</p>\n<ul>\n<li><code>\"Name\"</code> (<code>str</code>): The name of the athlete.\nUnique for each athlete.</li>\n<li><code>\"Sex\"</code> (<code>str</code>): The sex of the athlete,\ndenoted by “M” or “F”.</li>\n<li><code>\"Age\"</code> (<code>int</code>): The age of the athlete at the\ntime of the Olympics.</li>\n<li><code>\"Height\"</code> (<code>float</code>): The height of the\nathlete in centimeters.</li>\n<li><code>\"Weight\"</code> (<code>float</code>): The weight of the\nathlete in kilograms.</li>\n<li><code>\"Sport\"</code> (<code>str</code>): The sport in which the\nathlete competed.</li>\n<li><code>\"Team\"</code> (<code>str</code>): The team or country the\nathlete represented.</li>\n<li><code>\"Medal\"</code> (<code>str</code>): The type of medal won\n(“Gold”, “Silver”, or “Bronze”).</li>\n<li><code>\"Year\"</code> (<code>int</code>): The year of the Olympic\nGames.</li>\n<li><code>\"Count\"</code> (<code>int</code>): The number of medals of\nthis type earned by this athlete in this year.</li>\n</ul>\n<p>The first few rows of <code>olympians</code> are shown below, though\n<code>olympians</code> has many more rows than pictured. The data in\n<code>olympians</code> is only a sample from the much larger population\nof all Olympic medalists.</p>\n<center><img src=\"./practice/15.jpg\" alt=\"Original problem figure\"></center>\n<p><br></p>\n<p>Throughout this exam, assume that we have already run\n<code>import babypandas as bpd</code> and\n<code>import numpy as np</code>.</p>",
+      "body": "<p>In <code>olympians</code>, <code>\"Weight\"</code> is measured in\nkilograms. There are 2.2 pounds in 1 kilogram. If we converted\n<code>\"Weight\"</code> to pounds instead, which of the following\nquantities would increase?</p>",
+      "choices": [
+        "<p> The mean of the <code>\"Weight\"</code> distribution.</p>",
+        "<p> The standard deviation of the <code>\"Weight\"</code> distribution.</p>",
+        "<p> The proportion of <code>\"Weight\"</code> values within 3 standard\ndeviations</p>",
+        "<p> The correlation between <code>\"Height\"</code> and\n<code>\"Weight\"</code>.</p>",
+        "<p> The slope of the regression line predicting <code>\"Weight\"</code>\nfrom</p>",
+        "<p> The slope of the regression line predicting <code>\"Height\"</code>\nfrom</p>"
+      ],
+      "mode": "checkbox",
+      "answer": [
+        0,
+        1,
+        4
+      ],
+      "solution": "<p><strong>Answer:</strong> Options 1, 2, and 5 are correct.</p>\n<ol>\n<li>The mean of the new distribution where weight is in pounds would be\ngiven by <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2.2</mn><mo>⋅</mo><mtext>mean</mtext></mrow></semantics></math></span> in\nkilograms. Since the mean in kilograms is positive, this quantity must\nthen increase if we multiply it by 2.2. Intuitively this should make\nsense as we are basically scaling all the (positive) values by 2.2 (a\npositive constant), so we expect the values to increase and thus the\nmean to increase. So, option 1 is correct.</li>\n<li>The standard deviation of the new distribution where weight is in\npounds would be given by <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2.2</mn><mo>⋅</mo><mtext>standard deviation</mtext></mrow></semantics></math></span> in kilograms. Since the standard\ndeviation in kilograms is positive, this quantity must then increase if\nwe multiply it by 2.2. Intuitively this should make sense as we are\nscaling all the values by 2.2, so the difference between larger and\nsmaller values will be greater once they are scaled. Thus, we expect the\nspread of our distribution to be larger, and the standard deviation to\nincrease. So, option 2 is correct.</li>\n<li>We are basically interested in the proportion of <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow></semantics></math></span> that satisfy <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>⋅</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mi mathvariant=\"normal\">∣</mi><mo>&lt;</mo><mn>3</mn></mrow></semantics></math></span>,\nwith <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow></semantics></math></span> being the values of\n<code>\"Weight\"</code>, μ being the mean in kg and σ being the standard\ndeviation in kg. Once we scale everything by 2.2 to convert from\nkilograms to pounds, we have that<br></li>\n<li>Recall that the correlation coefficient, r, is the average value of\nthe product of two variables, when both variables are measured in\nstandard units. In kilograms, <code>\"Weight\"</code>(kg) in standard\nunits is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><mi>x</mi><mtext> </mtext><mi>i</mi><mtext> </mtext><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow></semantics></math></span>. Similar to\noption 3, <code>\"Weight\"</code>(pounds) in standard units is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><mn>2.2</mn><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mn>2.2</mn><mi>μ</mi></mrow><mrow><mn>2.2</mn><mi>σ</mi></mrow></mfrac><mo>=</mo><mfrac><mn>2.2</mn><mn>2.2</mn></mfrac><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>⋅</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>⋅</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow></semantics></math></span>. Again, notice\nthat the equation in pounds ends up the exact same as in kilograms. The\nsame applies for <code>\"Height\"</code> in standard units. Since none of\nthe variables change when measured in standard units, r doesn’t change.\nSo, option 4 is incorrect.</li>\n<li>Intuitively, this makes sense when we imagine a scatterplot with the\ny-axis (value being predicted) representing <code>\"Weight\"</code> and\nthe x-axis representing <code>\"Height\"</code>. We expect that the taller\nsomeone is, the heavier they will be. So we can expect a positive\nregression line slope between Weight and Height. When we convert Weight\nfrom kg to pounds, we are scaling every value in <code>\"Weight\"</code>,\nmaking their values increase. When we scale the the weight values\n(y-values) to become bigger, we are making the regression slope even\nsteeper, because an increase in Height (x) now corresponds to an even\nlarger increase in Weight(y). So, option 5 is correct.</li>\n<li>Similar to the last problem, we can also imagine a scatterplot\nexcept this time with <code>\"Weight\"</code> on the x-axis and\n<code>\"Height\"</code> on the y-axis. Since we are increasing the values\nof <code>\"Height\"</code>, we can imagine stretching the x-axis’ values\nwithout changing the y-values, which makes the line more flat and\ntherefore decreases the slope. So, option 6 is incorrect. Another\napproach to both 5 and 6 is to utilize the correlation coefficient\n<em>r</em>, which is equal to the slope times <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><mi>σ</mi><mtext> </mtext><mi>y</mi><mtext> </mtext></mrow><mrow><mi>σ</mi><mtext> </mtext><mi>x</mi><mtext> </mtext></mrow></mfrac></mrow></semantics></math></span>. We know that multiplying a\nset values by a value greater than one increases the spread of the data\nwhich increases standard deviation. In option 5, <code>\"Weight\"</code>\nis in the y-axis, and increasing the numerator of the fraction <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><mi>σ</mi><mtext> </mtext><mi>y</mi><mtext> </mtext></mrow><mrow><mi>σ</mi><mtext> </mtext><mi>x</mi><mtext> </mtext></mrow></mfrac></mrow></semantics></math></span> increases <em>r</em>. In\noption 6, <code>\"Weight\"</code> is in the x-axis, and increasing the\ndenominator the fraction <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><mi>σ</mi><mtext> </mtext><mi>y</mi><mtext> </mtext></mrow><mrow><mi>σ</mi><mtext> </mtext><mi>x</mi><mtext> </mtext></mrow></mfrac></mrow></semantics></math></span> decreases <em>r</em>.</li>\n</ol>"
+    }
+  ],
+  "regression": [
+    {
+      "id": "24.4",
+      "source": "Question 21 from Winter 2021 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec24/index.html#problem-4",
+      "original": "https://practice.dsc10.com/wi21-final/index.html#problem-21",
+      "cacheId": "lecture_24_prob_32",
+      "context": "",
+      "body": "<p>A restaurant keeps track of each table’s number of people (average 3;\nstandard deviation 1) and the amount of the bill (average $60, standard\ndeviation $12). If the number of people and amount of the bill are\nlinearly associated with correlation 0.8, what is the predicted bill for\na table of 5 people? Input your answer below, <strong>to the nearest\ncent</strong>. Make sure your answer is just a number and does not\ninclude the $ symbol or any text.</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 79.2,
+      "solution": "<p><strong>Answer: </strong> 79.20</p>\n<p>To answer this question, first find the z score for a table of 5\npeople. Z = (5-3)/1 = 2. Now having this Z score, find the price that\ncorrelated in the bill distribution by finding the value for 2 standard\ndeviations larger than the mean while also accounting for the\ncorrelation between the two variables. This is calculated with mean +\n((Z<em>SD) </em> r) which is 60 + ((12 * 2) * 0.8) = 79.20.</p>\n<p>Alternatively, we could solve for the regression line and plug our\nvalues in according to the reference sheet:</p>\n<p>m = (0.8) * (12/1) and b = 60 - (48/5) * 3 (where m is the slope and\nb is the y-intercept)</p>\n<p>Thus plugging the appropriate values in our regression line\nyields</p>\n<p>y = (48/5) * 5 + 60 - (48/5)*3 = 79.2</p>"
+    },
+    {
+      "id": "24.16",
+      "source": "Question 8 from Winter 2023 Final Exam",
+      "url": "https://practice.dsc10.com/lectures/lec24/index.html#problem-16",
+      "original": "https://practice.dsc10.com/wi23-final/index.html#problem-8",
+      "cacheId": "lecture_24_prob_38",
+      "context": "<p>The DataFrame <code>games</code> contains information about a sample\nof popular games, including board games, dice games, and card games. The\ndata comes from Board Game Geek, a popular website and vibrant online\ncommunity for game enthusiasts.</p>\n<p>The columns of games are as follows.</p>\n<ul>\n<li><code>\"Name\"</code> (<code>str</code>): The name of the game.</li>\n<li><code>\"Mechanics\"</code> (<code>str</code>): A sequence of\ndescriptors for how the game is played. A game can have several\ndescriptors, each of which is separated by a comma.</li>\n<li><code>\"Domains\"</code> (<code>str</code>): A sequence of domains to\nwhich the game belongs. A game can belong to multiple domains.</li>\n<li><code>\"Play Time\"</code> (<code>int</code>): The average play time\nof the game, in minutes, as suggested by the game’s creators.</li>\n<li><code>\"Complexity\"</code> (<code>float</code>): The average\ncomplexity of the game, on a scale of 1 to 5 points, as reported by\nBoard Game Geek community members.</li>\n<li><code>\"Rating\"</code> (<code>str</code>): The average rating of the\ngame, on a scale of 1 to 10 points, as rated by Board Game Geek\ncommunity members. Note that while this data should be numerical, it is\nactually stored as a string, because some entries use a comma in place\nof a decimal point. For example 8,79 actually represents the number\n8.79.</li>\n<li><code>\"BGG Rank\"</code> (<code>int</code>): The rank of the game in\nBoard Game Geek’s database. The formula for how this rank is calculated\nis not publicly known, but it likely includes many factors, such as\n<code>\"Rating\"</code>, number of registered owners of the game, and\nnumber of reviews.</li>\n</ul>\n<p>The first few rows of <code>games</code> are shown below (though\n<code>games</code> has many more rows than pictured here).</p>\n<center><img src=\"./practice/14.jpg\" alt=\"Original problem figure\"></center>\n<p><br></p>\n<p>Throughout this exam, we will refer to games repeatedly. Assume that\nwe have already run <code>import babypandas as bpd</code> and\n<code>import numpy as np</code>.</p>",
+      "body": "<p>Suppose that for children’s games, <code>\"Play Time\"</code> and\n<code>\"Rating\"</code> are negatively linearly associated due to children\nhaving short attention spans. Suppose that for children’s games, the\nstandard deviation of <code>\"Play Time\"</code> is twice the standard\ndeviation of <code>\"Rating\"</code>, and the average\n<code>\"Play Time\"</code> is 10 minutes. We use linear regression to\npredict the <code>\"Rating\"</code> of a children’s game based on its\n<code>\"Play Time\"</code>. The regression line predicts that <em>Don’t\nBreak the Ice</em>, a children’s game with a <code>\"Play Time\"</code> of\n8 minutes will have a <code>\"Rating\"</code> of 4. Which of the following\ncould be the average <code>\"Rating\"</code> for children’s games?</p>",
+      "choices": [
+        "<p> 2</p>",
+        "<p> 2.8</p>",
+        "<p> 3.1</p>",
+        "<p> 4</p>"
+      ],
+      "mode": "radio",
+      "answer": [
+        2
+      ],
+      "solution": "<p><strong>Answer:</strong> 3.1</p>\n<p>Let’s recall the formulas for the regression line in original units,\nsince we’re given information in original units in this question (such\nas the fact that for a <code>\"Play Time\"</code> of 8\n<strong>minutes</strong>, the predicted <code>\"Rating\"</code> is 4\nstars). Remember that throughout this question, <code>\"Play Time\"</code>\nis our <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow></semantics></math></span> and <code>\"Rating\"</code> is\nour <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi></mrow></semantics></math></span>.</p>\n<p>The regression line is of the form <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></semantics></math></span>, where</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>m</mi><mo>=</mo><mi>r</mi><mo>⋅</mo><mfrac><mrow><mtext>SD of </mtext><mi>y</mi></mrow><mrow><mtext>SD of </mtext><mi>x</mi></mrow></mfrac><mo separator=\"true\">,</mo><mi>b</mi><mo>=</mo><mtext>mean of </mtext><mi>y</mi><mo>−</mo><mi>m</mi><mo>⋅</mo><mtext>mean of </mtext><mi>x</mi></mrow></semantics></math></span></p>\n<p>There’s a lot of information provided to us in the question – let’s\nthink about what it means in the context of our <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow></semantics></math></span>s and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi></mrow></semantics></math></span>s.</p>\n<ul>\n<li>The first piece is that <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi></mrow></semantics></math></span> is\nnegative, so <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>1</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mn>0</mn></mrow></semantics></math></span>.</li>\n<li>The second piece is that <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mtext>SD of </mtext><mi>x</mi><mo>=</mo><mn>2</mn><mo>⋅</mo><mo stretchy=\"false\">(</mo><mtext>SD of </mtext><mi>y</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math></span>. Equivalently, we can say that <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><mtext>SD of </mtext><mi>y</mi></mrow><mrow><mtext>SD of </mtext><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></semantics></math></span>. This form is convenient, because it’s close to the\ndefinition of the slope of the regression line, <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>m</mi></mrow></semantics></math></span>. Using this fact, the slope of the\nregression line is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>m</mi><mo>=</mo><mi>r</mi><mo>⋅</mo><mfrac><mrow><mtext>SD of </mtext><mi>y</mi></mrow><mrow><mtext>SD of </mtext><mi>x</mi></mrow></mfrac><mo>=</mo><mi>r</mi><mo>⋅</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mi>r</mi><mn>2</mn></mfrac></mrow></semantics></math></span>.</li>\n<li>The <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mtext>mean of </mtext><mi>x</mi></mrow></semantics></math></span> is 10. This\nmeans that the intercept of the regression line, <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow></semantics></math></span>, is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi><mo>=</mo><mtext>mean of </mtext><mi>y</mi><mo>−</mo><mi>m</mi><mo>⋅</mo><mtext>mean of </mtext><mi>x</mi><mo>=</mo><mtext>mean of </mtext><mi>y</mi><mo>−</mo><mfrac><mi>r</mi><mn>2</mn></mfrac><mo>⋅</mo><mn>10</mn><mo>=</mo><mtext>mean of </mtext><mi>y</mi><mo>−</mo><mn>5</mn><mi>r</mi></mrow></semantics></math></span>.</li>\n<li>If <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow></semantics></math></span> is 8, the predicted <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi></mrow></semantics></math></span> is 4.</li>\n</ul>\n<p>Given all of this information, we need to find possible values for\nthe <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mtext>mean of </mtext><mi>y</mi></mrow></semantics></math></span>. Substituting our\nknown values for <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>m</mi></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow></semantics></math></span> into <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></semantics></math></span> gives us</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mi>r</mi><mn>2</mn></mfrac><mi>x</mi><mo>+</mo><mtext>mean of </mtext><mi>y</mi><mo>−</mo><mn>5</mn><mi>r</mi></mrow></semantics></math></span></p>\n<p>Now, using the fact that if if <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mn>8</mn></mrow></semantics></math></span>, the predicted <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi></mrow></semantics></math></span> is 4, we\nhave</p>\n<p><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mtable rowspacing=\"0.25em\" columnalign=\"right left\" columnspacing=\"0em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mrow></mrow><mo>=</mo><mfrac><mi>r</mi><mn>2</mn></mfrac><mo>⋅</mo><mn>8</mn><mo>+</mo><mtext>mean of </mtext><mi>y</mi><mo>−</mo><mn>5</mn><mi>r</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mrow></mrow><mo>=</mo><mn>4</mn><mi>r</mi><mo>−</mo><mn>5</mn><mi>r</mi><mo>+</mo><mtext>mean of </mtext><mi>y</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mn>4</mn><mo>+</mo><mi>r</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mrow></mrow><mo>=</mo><mtext>mean of</mtext><mi>y</mi></mrow></mstyle></mtd></mtr></mtable></semantics></math></span></p>\n<p>Cool! We now know that the <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mtext>mean of </mtext><mi>y</mi></mrow></semantics></math></span> is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>+</mo><mi>r</mi></mrow></semantics></math></span>. We know that <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi></mrow></semantics></math></span> must satisfy the relationship <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>1</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mn>0</mn></mrow></semantics></math></span>. By adding 4 to all pieces\nof this inequality, we have that <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo>≤</mo><mi>r</mi><mo>+</mo><mn>4</mn><mo>&lt;</mo><mn>4</mn></mrow></semantics></math></span>, which means that <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo>≤</mo><mtext>mean of </mtext><mi>y</mi><mo>&lt;</mo><mn>4</mn></mrow></semantics></math></span>. Of the four options provided, only one\nis greater than or equal to 3 and less than 4, which is 3.1.</p>"
+    }
+  ],
+  "residuals": [
+    {
+      "id": "25.10:1",
+      "source": "Question 3 from Winter 2025 Quiz 5",
+      "url": "https://practice.dsc10.com/lectures/lec25/index.html#problem-10.1",
+      "original": "https://practice.dsc10.com/wi25-quiz5/index.html#problem-3",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>UCSD uses a system called EASy for students to submit requests for\nenrollment if they need an exception to the enrollment requirements.\nNaturally, bigger classes generally receive more EASy requests.</p>\n<p>Suppose the average number of seats per class (<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow></semantics></math></span>) is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>75</mn></mrow></semantics></math></span>,\nwith a standard deviation of <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>25</mn></mrow></semantics></math></span>, and\nthe average number of EASy requests per class (<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi></mrow></semantics></math></span>) is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow></semantics></math></span>,\nwith a standard deviation of <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow></semantics></math></span>.</p>\n<p><br></p>\n<p>For this subpart only, suppose the correlation between <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi></mrow></semantics></math></span> is\n0.5. Use the regression line to predict the number of EASy requests for\na class with 100 seats. Give your answer as an\n<strong>integer</strong>.</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 12,
+      "solution": "<p><strong>Answer</strong>: 12</p>\n<p><strong>Step 1. Convert x to standard units:</strong> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>x</mi><mtext>su</mtext></msub><mo>=</mo><mfrac><mrow><mn>100</mn><mo>−</mo><mn>75</mn></mrow><mn>25</mn></mfrac><mo>=</mo><mn>1</mn></mrow></semantics></math></span> A\n100-seat class is <strong>1 SD above</strong> the average class\nsize.</p>\n<p><strong>Step 2. Multiply by r:</strong> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mtext>predicted </mtext><msub><mi>y</mi><mtext>su</mtext></msub><mo>=</mo><mn>0.5</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>0.5</mn></mrow></semantics></math></span> The prediction is only <strong>0.5 SDs</strong> above average\nfor y. This is <strong>regression to the mean</strong>: when |r| &lt; 1,\nthe prediction is fewer SDs from the mean than x is.</p>\n<p><strong>Step 3. Convert back to original units:</strong> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mtext>predicted </mtext><mi>y</mi><mo>=</mo><mn>10</mn><mo>+</mo><mn>0.5</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>12</mn></mrow></semantics></math></span></p>"
+    },
+    {
+      "id": "25.10:2",
+      "source": "Question 3 from Winter 2025 Quiz 5",
+      "url": "https://practice.dsc10.com/lectures/lec25/index.html#problem-10.2",
+      "original": "https://practice.dsc10.com/wi25-quiz5/index.html#problem-3",
+      "cacheId": null,
+      "context": "",
+      "body": "<p>UCSD uses a system called EASy for students to submit requests for\nenrollment if they need an exception to the enrollment requirements.\nNaturally, bigger classes generally receive more EASy requests.</p>\n<p>Suppose the average number of seats per class (<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow></semantics></math></span>) is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>75</mn></mrow></semantics></math></span>,\nwith a standard deviation of <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>25</mn></mrow></semantics></math></span>, and\nthe average number of EASy requests per class (<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi></mrow></semantics></math></span>) is <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow></semantics></math></span>,\nwith a standard deviation of <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow></semantics></math></span>.</p>\n<p><br></p>\n<p>A Japanese class has 150 seats and receives 16 EASy requests. Say we\nuse linear regression to predict the number of EASy requests from the\nnumber of seats, and find that the <strong>squared</strong> residual for\nthis Japanese class is 4. What is the <strong>smallest</strong> possible\ncorrelation between <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow></semantics></math></span> and <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi></mrow></semantics></math></span> in this case? Give your answer as a\n<strong>simplified fraction</strong>.</p>",
+      "choices": [],
+      "mode": "number",
+      "answer": 0.3333333333333333,
+      "solution": "<p><strong>Answer</strong>: 1/3</p>\n<p><strong>Step 1. Find the residual.</strong> Residual = actual −\npredicted. The <strong>squared</strong> residual is 4, so: <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mtext>residual</mtext><mo>=</mo><mo>+</mo><mn>2</mn><mspace width=\"1em\"/><mtext>or</mtext><mspace width=\"1em\"/><mtext>residual</mtext><mo>=</mo><mo>−</mo><mn>2</mn></mrow></semantics></math></span> Squaring loses the sign, so we have to check\n<strong>both</strong> cases.</p>\n<p><strong>Step 2. Turn each residual into a prediction.</strong> The\nactual value is 16 requests: - residual = +2 → predicted = 16 − 2 =\n<strong>14</strong> - residual = −2 → predicted = 16 + 2 =\n<strong>18</strong></p>\n<p><strong>Step 3. Write the prediction in terms of r.</strong> The\nJapanese class has 150 seats: <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>x</mi><mtext>su</mtext></msub><mo>=</mo><mfrac><mrow><mn>150</mn><mo>−</mo><mn>75</mn></mrow><mn>25</mn></mfrac><mo>=</mo><mn>3</mn></mrow></semantics></math></span> <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mtext>predicted </mtext><mi>y</mi><mo>=</mo><mn>10</mn><mo>+</mo><mo stretchy=\"false\">(</mo><mi>r</mi><mo>⋅</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>⋅</mo><mn>4</mn><mo>=</mo><mn>10</mn><mo>+</mo><mn>12</mn><mi>r</mi></mrow></semantics></math></span></p>\n<p><strong>Step 4. Solve for r in each case.</strong> - 10 + 12r = 14 →\n12r = 4 → <strong>r = 1/3</strong> - 10 + 12r = 18 → 12r = 8 → <strong>r\n= 2/3</strong></p>\n<p>Both values are between −1 and 1, so both are possible correlations.\nThe question asks for the <strong>smallest</strong>, so the answer is\n<strong>r = 1/3</strong>.</p>"
+    }
+  ]
+}

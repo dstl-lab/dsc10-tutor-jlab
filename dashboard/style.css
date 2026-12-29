@@ -422,8 +422,7 @@ em {
 .today .graph {
   margin: 0 12px 10px 0;
 }
-.graph > div,
-.units div {
+.graph > div {
   position: relative;
   display: grid;
   place-items: center;
@@ -432,8 +431,7 @@ em {
   font-weight: 580;
   border-radius: 6px 6px 0 0;
 }
-.graph > div:nth-child(2),
-.units div:first-child {
+.graph > div:nth-child(2) {
   background: linear-gradient(#319879, #095447);
   color: white;
   font-size: 22px;
@@ -442,16 +440,14 @@ em {
   background: var(--lime);
   color: #12382b;
 }
-.graph span,
-.units span {
+.graph span {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
   font-size: 12px;
   color: inherit;
 }
-.graph > div:nth-child(2) span,
-.units div:first-child span {
+.graph > div:nth-child(2) span {
   color: #1b3332;
 }
 .today .graph span {
@@ -463,10 +459,8 @@ em {
 }
 .parts,
 .track,
-.answers,
 .badges,
-.meter,
-.units {
+.meter {
   display: flex;
   gap: 8px;
 }
@@ -510,8 +504,7 @@ em {
 .parts button:hover {
   outline: 1px solid #c6ec88;
 }
-.review,
-.practice > section {
+.review {
   display: flex;
   flex-direction: column;
 }
@@ -563,80 +556,9 @@ em {
   margin: 12px 0;
   color: var(--green);
 }
-.review .actions,
-.practice > section > .actions {
+.review .actions {
   margin-top: auto;
   padding: 12px 0 4px;
-}
-.practice {
-  grid-template-columns: 1.82fr 1fr;
-  gap: 32px;
-}
-.practice > section {
-  padding: 29px;
-}
-.practice h2 {
-  margin: 22px 0 18px;
-  max-width: 460px;
-  font-size: 23px;
-}
-.plot {
-  text-align: center;
-  font-size: 13px;
-  color: #536c62;
-  padding: 20px 0 14px;
-}
-.plot .graph {
-  margin-bottom: 38px;
-}
-.answers {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px 18px;
-  margin-bottom: 12px;
-}
-.answers button,
-form {
-  padding: 14px 16px;
-  gap: 18px;
-  border-radius: 10px;
-  border: 1px solid #d6e4db;
-  box-shadow:
-    0 3px 5px #15372b22,
-    0 1px 0 #8cbaa7;
-  background: white;
-  text-align: left;
-  min-height: 54px;
-  font-size: 16px;
-}
-.answers b {
-  color: #647f77;
-}
-.answers [aria-pressed='true'] {
-  border-color: #007860;
-  background: #e2f6e8;
-}
-.answers .wrong {
-  background: #fff0de;
-  border-color: #c78532;
-}
-.practice h3 {
-  margin-top: 9px;
-}
-.units {
-  margin: 20px 0 36px;
-}
-.units div {
-  height: 54px;
-  flex: 1;
-  font-size: 20px;
-  border-radius: 6px;
-}
-.units div:first-child {
-  color: #edffba;
-}
-form {
-  margin-top: 18px;
 }
 input {
   min-width: 0;
@@ -832,8 +754,7 @@ pre {
     gap: 16px;
     grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
   }
-  section,
-  .practice > section {
+  section {
     padding: 18px;
   }
   .row {
@@ -970,9 +891,6 @@ pre {
   .worked > div + div {
     border: 0;
     padding: 0;
-  }
-  .answers {
-    grid-template-columns: 1fr;
   }
   .cta {
     padding: 0 14px;

@@ -1,0 +1,88 @@
+"""Run with Python Playwright and Chromium after npm run build in dashboard/."""
+
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+
+def check(page):
+    def click(text):
+        page.get_by_text(text, exact=True).first.click()
+
+    def topic(index):
+        click("All topics")
+        page.locator("dialog .row").nth(index).click()
+
+    def reveal():
+        assert page.locator(".exam-paper > .source-material").inner_text().strip()
+        assert not page.locator(".official").count()
+        click("Show answer")
+        if page.locator(".exam-choices").count():
+            assert page.locator(".exam-choices .right").count() > 0
+        assert page.locator(".official .source-material").text_content()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    topic(0)
+    reveal()
+    click("Explore confidence and sample size")
+    page.get_by_label("Sample size", exact=True).fill("256")
+    assert page.locator(".width-readout").last.inner_text() == "Width 2.45"
+    click("My progress")
+    assert page.locator(".row.table").count() == 0
+    click("Today")
+    click("Practice")
+    page.locator(".number-entry").fill("49")
+    reveal()
+    click("Today")
+    assert "missed" in page.locator(".focus-card p").inner_text()
+    click("Practice")
+    click("Hint")
+    page.locator(".exam-choices input").nth(1).check()
+    reveal()
+    click("My progress")
+    result = page.locator(".row.table").first.inner_text()
+    assert "Try again" in result and "With help" in result
+    page.set_viewport_size({"width": 390, "height": 840})
+    for index in range(1, 27):
+        topic(index)
+        reveal()
+        click("Next question")
+        reveal()
+        click("View progress")
+    for index in range(8):
+        click("Review")
+        page.locator(".parts button").nth(index).click()
+        click("Practice")
+        reveal()
+        click("Next question")
+        reveal()
+        click("View progress")
+
+
+if __name__ == "__main__":
+    dist = Path(__file__).resolve().parents[1] / "dsc10_tutor_jlab_backend/dashboard"
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+        page = browser.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+
+        def serve(route):
+            path = route.request.url.removeprefix("http://localhost/")
+            if path == "summaries?assignment=hw2":
+                route.fulfill(json={"ok": True, "hw": {}})
+            elif path == "app/":
+                html = (dist / "index.html").read_text()
+                route.fulfill(content_type="text/html", body=html.replace(
+                    "<html ", '<html data-jlab="true" ', 1))
+            elif path.startswith("app/assets/"):
+                route.fulfill(path=dist / "assets" / Path(path).name)
+            else:
+                route.abort()
+
+        page.route("**/*", serve)
+        page.goto("http://localhost/app/")
+        check(page)
+        assert not errors, errors
+        browser.close()
+        print("Practice checks passed")

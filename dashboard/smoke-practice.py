@@ -64,12 +64,19 @@ if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
         page = browser.new_page()
+        page.context.add_cookies([dict(name="_xsrf", value="test-only", url="http://localhost/")])
         errors = []
+        authenticated = set()
         page.on("pageerror", lambda error: errors.append(str(error)))
 
         def serve(route):
             path = route.request.url.removeprefix("http://localhost/")
-            if path == "summaries?assignment=hw2":
+            if path in ("practice", "summaries?assignment=hw2"):
+                if route.request.headers.get("x-xsrftoken") == "test-only":
+                    authenticated.add(path)
+            if path == "practice":
+                route.fulfill(json={"log": {}, "reviews": {}})
+            elif path == "summaries?assignment=hw2":
                 route.fulfill(json={"ok": True, "hw": {}})
             elif path == "app/":
                 html = (dist / "index.html").read_text()
@@ -82,7 +89,10 @@ if __name__ == "__main__":
 
         page.route("**/*", serve)
         page.goto("http://localhost/app/")
+        # Hub redirects module scripts and CORS stylesheets to OAuth.
+        assert not page.locator('script[type=module], script[crossorigin], link[crossorigin]').count()
         check(page)
+        assert authenticated == {"practice", "summaries?assignment=hw2"}
         assert not errors, errors
         browser.close()
         print("Practice checks passed")

@@ -220,13 +220,17 @@ function demoData(key) {
     return {};
   }
 }
-async function practiceRequest(method = 'GET', event) {
+function xsrfHeaders() {
   const token = document.cookie.split('; ').find(c => c.startsWith('_xsrf='));
+  return { 'X-XSRFToken': decodeURIComponent(token?.slice(6) || '') };
+}
+
+async function practiceRequest(method = 'GET', event) {
   const response = await fetch('../practice', {
     method, cache: 'no-store', keepalive: method !== 'GET',
     headers: {
       'Content-Type': 'application/json',
-      'X-XSRFToken': decodeURIComponent(token?.slice(6) || '')
+      ...xsrfHeaders()
     },
     body: JSON.stringify(event)
   });
@@ -1358,7 +1362,7 @@ if (document.documentElement.dataset.fall) {
     );
 } else if (inLab) {
   Promise.all([
-    fetch('../summaries?assignment=hw2', { cache: 'no-store' })
+    fetch('../summaries?assignment=hw2', { cache: 'no-store', headers: xsrfHeaders() })
       .then(r => r.ok ? r.json() : null)
       .catch(() => null),
     practiceRequest().catch(() => null)

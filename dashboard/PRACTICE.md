@@ -12,6 +12,12 @@ For an update, check the parent stem, data description, question part, answer ch
 
 ## Review schedule
 
-Today uses the most overdue review first, then related topics and new material. Only recorded attempts affect the schedule. The initial HW2 4.3 link indicates exposure only. No score prediction, AI-use inference, raw answers or new server logging. The demo stores the latest review state and up to 20 outcome codes per topic locally. Authenticated JupyterLab and imported profiles use session memory only.
+Today uses the most overdue review first, then related topics and new material. Only recorded attempts affect the schedule. The initial HW2 4.3 link indicates exposure only. No score prediction, AI-use inference, raw answers or new server logging. The demo stores the latest review state and up to 20 outcome codes per topic locally. Imported profiles stay in memory.
+
+## JupyterLab practice history
+
+For a single-user server with a private persistent Jupyter data directory, the authenticated practice endpoint reads one DSC 10 Fall 2026 snapshot on load. Each graded reveal replaces that file atomically. Per topic it keeps 20 outcome codes and retry tokens plus the latest question ID, streak, last attempt time and review date. No answer text, grades or tutor messages. The browser uses this for Progress and Today. Data settings can clear the file.
+
+The file is limited to 32 KiB. Allow space for a temporary second copy during writes. Each server process allows 30 updates per minute. Storage failures switch practice to session only. DSC10_CHATSIGHT_DISABLE_SUMMARIES=1 also disables practice reads and writes, leaving deletion available. DSC10_CHATSIGHT_HISTORY_DIR overrides the data directory for isolated tests. Never point users at a shared directory. Use only one server process per private home. Verify persistent home storage and Hub owner identity before rollout. This is student-controlled practice history and is unsuitable for grading.
 
 The retry intervals (immediate after a miss, one day after a hint-assisted success, then 2, 4 or 7 days after unassisted successes) are pilot choices. Personalized review has been studied in [language learning](https://pubmed.ncbi.nlm.nih.gov/24444515/) and adaptive sequencing in [Python education](https://arxiv.org/abs/2608.16907). Evaluate this specific schedule on fresh, delayed questions before relying on it for DSC 10.

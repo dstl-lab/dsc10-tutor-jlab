@@ -220,7 +220,32 @@ function demoData(key) {
     return {};
   }
 }
-function App({ profile, activity }) {
+async function practiceRequest(method = 'GET', event) {
+  const token = document.cookie.split('; ').find(c => c.startsWith('_xsrf='));
+  const response = await fetch('../practice', {
+    method, cache: 'no-store', keepalive: method !== 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-XSRFToken': decodeURIComponent(token?.slice(6) || '')
+    },
+    body: JSON.stringify(event)
+  });
+  if (!response.ok) throw Error();
+  return response.json();
+}
+
+function App({ profile, activity, initialPractice }) {
+  const [offline, setOffline] = state(inLab && !initialPractice?.reviews);
+  const queue = React.useRef(Promise.resolve());
+  function forget() {
+    if (!window.confirm('Clear all saved DSC 10 practice progress?')) return;
+    queue.current = queue.current.then(() => practiceRequest('DELETE')).then(() => {
+      setLog({});
+      setReviews({});
+      setOffline(false);
+      go('Today');
+    }).catch(() => window.alert('Could not clear history. Please try again.'));
+  }
   const [page, setPage] = state('Today'),
     [modal, open] = state(''),
     [i, select] = state(5),
@@ -228,12 +253,12 @@ function App({ profile, activity }) {
     [hw, setHw] = state(activity?.hw ?? profile?.hw ?? {}),
     [session, setSession] = state(null);
   const [saved, save] = state(() => demoData('cs-practice-v1'));
-  const [privateLog, setLog] = state({});
+  const [privateLog, setLog] = state(initialPractice?.log || {});
   const maya = scores === sample,
     matched = !!profile && scores === profile.scores,
     log = maya ? saved : privateLog;
   const [demoReviews, saveReviews] = state(() => demoData('cs-review-v1'));
-  const [sessionReviews, setReviews] = state({});
+  const [sessionReviews, setReviews] = state(initialPractice?.reviews || {});
   const reviews = maya ? demoReviews : sessionReviews;
   const suggestion = nextReview(bank, reviews, hw);
   const history = Object.fromEntries(
@@ -242,6 +267,13 @@ function App({ profile, activity }) {
     )
   );
   function record(t, v, id) {
+    if (inLab && !offline) {
+      const token = Array.from(crypto.getRandomValues(new Uint8Array(8)),
+        b => b.toString(16).padStart(2, '0')).join('');
+      queue.current = queue.current
+        .then(() => practiceRequest('POST', { topic: t, id, score: v, token }))
+        .catch(() => setOffline(true));
+    }
     const updatedReviews = { ...reviews, [t]: nextRecord(reviews[t], id, v) };
     if (maya) {
       saveReviews(updatedReviews);
@@ -319,7 +351,7 @@ function App({ profile, activity }) {
           </nav>
           <button title="Data settings" onClick={() => open('profile')}>
             {inLab
-              ? 'JupyterLab'
+              ? (offline ? 'Session only' : 'JupyterLab')
               : maya
                 ? 'Maya · Demo'
                 : matched
@@ -359,7 +391,8 @@ function App({ profile, activity }) {
       </main>
       {modal === 'profile' && inLab && (
         <Dialog title="JupyterLab data" close={() => open('')}>
-          <p>Reload to refresh HW2 activity. Practice resets on reload.</p>
+          <p>{offline ? 'New practice won’t be saved.' : 'Last 20 results per topic saved in your Jupyter home.'}</p>
+          <button onClick={forget}>Clear practice history</button>
           <p>
             Quiz grades are disconnected. Class averages are from Fall 2026.
           </p>
@@ -1324,12 +1357,12 @@ if (document.documentElement.dataset.fall) {
       )
     );
 } else if (inLab) {
-  fetch('../summaries?assignment=hw2', { cache: 'no-store' })
-    .then(async (r) => {
-      if (!r.ok) throw Error();
-      const data = await r.json();
-      if (!data?.ok || !data.hw) throw Error();
-      root.render(<App activity={data} />);
-    })
-    .catch(() => root.render(<App activity={{ ok: false, hw: {} }} />));
+  Promise.all([
+    fetch('../summaries?assignment=hw2', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .catch(() => null),
+    practiceRequest().catch(() => null)
+  ]).then(([data, practice]) => root.render(
+    <App activity={data?.ok && data.hw ? data : { ok: false, hw: {} }} initialPractice={practice} />
+  ));
 } else root.render(<App />);

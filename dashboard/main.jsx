@@ -1,3 +1,4 @@
+import TutorSettings from "./TutorSettings";
 import { homeworkByTopic } from './homework';
 import { ActivityCard, ActivityList } from './Activity';
 import bank from './bank.json';
@@ -397,7 +398,8 @@ function App({ profile, activity, initialPractice }) {
         )}
       </main>
       {modal === 'profile' && inLab && (
-        <Dialog title="JupyterLab data" close={() => open('')}>
+        <Dialog title="Tutor & data" close={() => open('')}>
+          <TutorSettings headers={xsrfHeaders} />
           <p>{offline ? 'New practice won’t be saved.' : 'Last 20 results per topic saved in your Jupyter home.'}</p>
           <button onClick={forget}>Clear practice history</button>
           <p>

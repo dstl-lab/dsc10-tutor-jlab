@@ -362,6 +362,10 @@ export default function Chat() {
             })(),
             exam_mode_conversation: undefined,
             prompt: promptToSend,
+            confirmed_question:
+              mode === 'tutor' && availableQuestions.includes(selectedQuestion)
+                ? selectedQuestion
+                : undefined,
             prompt_mode: backendPromptMode,
             reset_conversation: shouldResetNext || undefined
           };

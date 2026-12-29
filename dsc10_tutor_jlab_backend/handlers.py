@@ -14,6 +14,7 @@ from .practice_problems.handler import (
     RandomExamQuestionHandler,
 )
 from .agents.tutor_agent import ask_tutor, stream_ask_tutor
+from .tutor_preferences import TutorPreferencesHandler, owner_allowed
 from .practice_history import PracticeHistoryHandler
 from .chatsight import ChatSightDashboardHandler, ChatSightSummariesHandler
 from .tools.files_tool import ListFilesHandler, ReadFileHandler, SearchFilesHandler
@@ -58,6 +59,8 @@ class AskHandler(APIHandler):
 
             result = await ask_tutor(
                 student_question=body["student_question"],
+                tutor_context=(body.get("confirmed_question") or "")
+                if owner_allowed(self) and not body.get("exam_mode_conversation") else None,
                 notebook_json=body.get("notebook_json"),
                 prompt_mode=body.get("prompt_mode", "append"),
                 conversation_id=body.get("conversation_id"),
@@ -103,6 +106,8 @@ class AskStreamHandler(APIHandler):
         try:
             async for event in stream_ask_tutor(
                 student_question=body["student_question"],
+                tutor_context=(body.get("confirmed_question") or "")
+                if owner_allowed(self) and not body.get("exam_mode_conversation") else None,
                 notebook_json=body.get("notebook_json"),
                 prompt_mode=body.get("prompt_mode", "append"),
                 conversation_id=body.get("conversation_id"),
@@ -138,6 +143,7 @@ def setup_handlers(web_app):
         (url("practice-problems"), PracticeProblemsHandler),
         (url("random-exam-question"), RandomExamQuestionHandler),
         (url("chatsight", "summaries"), ChatSightSummariesHandler),
+        (url("chatsight", "preferences"), TutorPreferencesHandler),
         (url("chatsight", "practice"), PracticeHistoryHandler),
         (url("chatsight", "app"), ChatSightDashboardHandler),
         (url("chatsight", "app", "(.*)"), ChatSightDashboardHandler),

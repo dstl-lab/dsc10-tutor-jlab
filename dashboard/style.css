@@ -1000,3 +1000,18 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.tutor-settings {
+  padding: 18px 0;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #dce8df;
+}
+.tutor-settings label {
+  margin: 12px 0;
+}
+.tutor-settings input[type=checkbox] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #11624f;
+}

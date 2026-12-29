@@ -13,6 +13,7 @@ import { ServerConnection } from '@jupyterlab/services';
  */
 export type PromptMode = 'append' | 'none' | 'override';
 export interface IAskTutorParams {
+  confirmed_question?: string;
   student_question: string;
   notebook_json: string;
   prompt?: string;
@@ -118,6 +119,7 @@ export interface ITutorRequest {
  * @returns The response from the API
  */
 export async function askTutor({
+  confirmed_question,
   student_question,
   notebook_json,
   prompt,
@@ -132,6 +134,7 @@ export async function askTutor({
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
+      confirmed_question,
       student_question,
       notebook_json,
       prompt,
@@ -173,6 +176,7 @@ export function askTutorStream(
             : {})
         },
         body: JSON.stringify({
+          confirmed_question: params.confirmed_question,
           student_question: params.student_question,
           notebook_json: params.notebook_json,
           prompt: params.prompt,

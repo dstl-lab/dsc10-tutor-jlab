@@ -29,3 +29,17 @@ On load, the dashboard joins saved Jupyter counters and practice by topic in mem
 The pilot maps 11 documented questions from links.ts to one primary topic each in homework.js. Unknown and unmapped tasks stay in the activity breakdown. Today prioritizes a failed check with no recorded pass, then confirmed tutor questions, then other activity. The counters cannot establish which check came last, whether the tutor answered, or whether a student needs help.
 
 No additional persistence or polling is required. Unchanged batch retries skip the file rewrite. The existing summary file is limited to 5 MiB, 20,000 rows and 640 new rows per UTC day per private home. The separate practice snapshot has its own cap. The summary store assumes a single course offering per directory. Separate it by term before reusing the same home for another offering.
+
+## Growing tutor pilot
+
+Open JupyterLab → Tutor & data. Standard keeps the usual tutor. Guiding question requests a question on the first reply of new Tutor chats, without reading practice. Switching style turns adaptive use off. In Standard, students may enable Use practice history. Returning to Standard with history off deletes the preference file. Clearing practice leaves settings intact.
+
+Adaptive use requires a confirmed tagged HW2 question, a single matching topic in the text, and two consecutive missed practice attempts. Only the latest outcome has a timestamp and it must be within seven days. These are pilot thresholds. Limit adaptive guidance to once per topic per 24 hours per server process. A restart clears the cooldown. Explicit request patterns, exam and alternate prompt modes, and follow-ups bypass this guidance. Keyword matching cannot detect every intention. Homework edits, grader counts and tutor frequency do not diagnose difficulty.
+
+The server reads a small per-home settings file and, only for eligible adaptive requests, the bounded practice snapshot. It appends fixed teaching guidance to the current model input only. The ordinary tutor still uses the submitted question, notebook and recent conversation as before. No new model calls, student transcripts or database writes are required.
+
+### Local evaluation
+
+Test both endpoints with the model runner and lecture lookup mocked in tests/test_tutor_preferences.py. Check that irrelevant questions, unsupported tags, a recent independent success, missing settings, and the default mode preserve baseline inputs. Also run the dashboard smoke test and verify preferences after a Hub restart with a second synthetic account.
+
+In a local Llama 3.1 pilot using synthetic inputs, a short-explanation variant confused histogram density with bin fraction. The released options on this branch exclude that variant. The six guided probes produced questions with no reported student history, but at least one rephrased the original question. This is a small development sample. Before rollout, compare blinded paired responses from the intended model on fresh questions, including ambiguous requests, and record correctness, helpfulness, repetition and unwanted references separately. Have students rate whether the intervention was welcome.

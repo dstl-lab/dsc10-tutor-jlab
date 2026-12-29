@@ -9,6 +9,7 @@ from google.genai import types
 
 from ..conversation_store import append_message, get_history, reset_history
 from ..gemini_client import get_gemini_model
+from ..tutor_preferences import opening_hint, opening_prompt
 from ..prompts import FOLLOW_UP_INSTRUCTION, PROMPT_MAP
 from .lecture_search_agent import search_lecture_cells_with_agent
 
@@ -139,6 +140,7 @@ async def stream_ask_tutor(
     reset_conversation: bool = False,
     structured_context: dict | None = None,
     server_root: Path | None = None,
+    tutor_context: str | None = None,
 ) -> AsyncIterator[dict]:
     """Stream tutor response as SSE-ready event dicts.
 
@@ -159,6 +161,9 @@ async def stream_ask_tutor(
     )
 
     system_prompt = PROMPT_MAP.get(prompt_mode, PROMPT_MAP["append"])
+    hint = ""
+    if prompt_mode == "append" and not history and tutor_context is not None:
+        hint = opening_hint(student_question, tutor_context)
     model_name = get_gemini_model()
     agent = Agent(
         name="dsc10_tutor",
@@ -182,6 +187,7 @@ async def stream_ask_tutor(
         lecture_context_str="(Lecture examples are being retrieved and will appear below the response.)",
     )
 
+    user_input = opening_prompt(user_input, hint)
     content = types.Content(role="user", parts=[types.Part(text=user_input)])
 
     # Stream tutor response
@@ -248,6 +254,7 @@ async def ask_tutor(
     reset_conversation: bool = False,
     structured_context: dict | None = None,
     server_root: Path | None = None,
+    tutor_context: str | None = None,
 ) -> dict:
     tokens: list[str] = []
     relevant_lectures: list = []
@@ -263,6 +270,7 @@ async def ask_tutor(
         reset_conversation=reset_conversation,
         structured_context=structured_context,
         server_root=server_root,
+        tutor_context=tutor_context,
     ):
         if event["type"] == "token":
             tokens.append(event["text"])

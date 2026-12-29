@@ -1,3 +1,5 @@
+import { homeworkReview } from './homework.js';
+
 // Only explicit practice outcomes schedule a review. A hint by itself is not a miss.
 export function nextReview(bank, records, hw, now = Date.now()) {
   const due = Object.entries(records)
@@ -15,8 +17,8 @@ export function nextReview(bank, records, hw, now = Date.now()) {
             : 'Due for review.'
     };
   }
-  if (!records.histograms && hw?.hw2_q4_3?.some((n) => n > 0))
-    return { t: 'histograms', reason: 'From HW2 4.3.' };
+  const fromHomework = homeworkReview(bank, records, hw);
+  if (fromHomework) return fromHomework;
   const recent = Object.entries(records)
     .filter(([k]) => bank[k])
     .sort(([, a], [, b]) => b.at - a.at);

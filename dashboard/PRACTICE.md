@@ -12,7 +12,7 @@ For an update, check the parent stem, data description, question part, answer ch
 
 ## Review schedule
 
-Today uses the most overdue review first, then related topics and new material. Only recorded attempts affect the schedule. The initial HW2 4.3 link indicates exposure only. No score prediction, AI-use inference, raw answers or new server logging. The demo stores the latest review state and up to 20 outcome codes per topic locally. Imported profiles stay in memory.
+Today offers due practice first, then an unpracticed HW2 topic, then related or new material. Only graded practice attempts affect scores, streaks, badges and the review schedule. No score prediction, AI-use inference, raw answers or new server logging. The demo stores the latest review state and up to 20 outcome codes per topic locally. Imported profiles stay in memory.
 
 ## JupyterLab practice history
 
@@ -21,3 +21,11 @@ For a single-user server with a private persistent Jupyter data directory, the a
 The file is limited to 32 KiB. Allow space for a temporary second copy during writes. Each server process allows 30 updates per minute. Storage failures switch practice to session only. DSC10_CHATSIGHT_DISABLE_SUMMARIES=1 also disables practice reads and writes, leaving deletion available. DSC10_CHATSIGHT_HISTORY_DIR overrides the data directory for isolated tests. Never point users at a shared directory. Use only one server process per private home. Verify persistent home storage and Hub owner identity before rollout. This is student-controlled practice history and is unsuitable for grading.
 
 The retry intervals (immediate after a miss, one day after a hint-assisted success, then 2, 4 or 7 days after unassisted successes) are pilot choices. Personalized review has been studied in [language learning](https://pubmed.ncbi.nlm.nih.gov/24444515/) and adaptive sequencing in [Python education](https://arxiv.org/abs/2608.16907). Evaluate this specific schedule on fresh, delayed questions before relying on it for DSC 10.
+
+## HW2 and tutor activity
+
+On load, the dashboard joins saved Jupyter counters and practice by topic in memory. Reopen to refresh. Progress shows homework question numbers and confirmed tutor query counts alongside practice. “My attempts” excludes homework-only rows. Clearing practice leaves HW2 counters intact.
+
+The pilot maps 11 documented questions from links.ts to one primary topic each in homework.js. Unknown and unmapped tasks stay in the activity breakdown. Today prioritizes a failed check with no recorded pass, then confirmed tutor questions, then other activity. The counters cannot establish which check came last, whether the tutor answered, or whether a student needs help.
+
+No additional persistence or polling is required. Unchanged batch retries skip the file rewrite. The existing summary file is limited to 5 MiB, 20,000 rows and 640 new rows per UTC day per private home. The separate practice snapshot has its own cap. The summary store assumes a single course offering per directory. Separate it by term before reusing the same home for another offering.

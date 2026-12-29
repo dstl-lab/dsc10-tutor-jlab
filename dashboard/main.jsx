@@ -1,3 +1,4 @@
+import { homeworkByTopic } from './homework';
 import { ActivityCard, ActivityList } from './Activity';
 import bank from './bank.json';
 import { nextReview, nextRecord, grade } from './review-plan';
@@ -264,7 +265,8 @@ function App({ profile, activity, initialPractice }) {
   const [demoReviews, saveReviews] = state(() => demoData('cs-review-v1'));
   const [sessionReviews, setReviews] = state(initialPractice?.reviews || {});
   const reviews = maya ? demoReviews : sessionReviews;
-  const suggestion = nextReview(bank, reviews, hw);
+  const homework = homeworkByTopic(hw);
+  const suggestion = nextReview(bank, reviews, homework);
   const history = Object.fromEntries(
     [...new Set([...Object.keys(log), ...Object.keys(maya ? demo : {})])].map(
       (t) => [t, [...(maya ? demo[t] || [] : []), ...(log[t] || [])]]
@@ -330,6 +332,7 @@ function App({ profile, activity, initialPractice }) {
     scores,
     partial,
     suggestion,
+    homework,
     reviews,
     record,
     i
@@ -1231,19 +1234,20 @@ function Course({ practice, review }) {
     </>
   );
 }
-function Progress({ history, log, practice, suggestion, reviews }) {
+function Progress({ history, log, practice, suggestion, reviews, homework }) {
   const [expanded, toggle] = state(false),
     [filter, change] = state('term');
   const data = filter === 'term' ? history : log,
-    keys = Object.keys(data),
-    solved = keys.filter((t) => data[t].includes(2)).length;
+    linked = filter === 'term' ? homework : {},
+    keys = [...new Set([...Object.keys(data), ...Object.keys(linked)])],
+    solved = keys.filter((t) => data[t]?.includes(2)).length;
   const challenge = suggestion.t;
   const badges = [
-    ['First solve', keys.some((t) => data[t].some(Boolean)), Target],
+    ['First solve', keys.some((t) => data[t]?.some(Boolean)), Target],
     [
       'Comeback',
       keys.some((t) =>
-        data[t].some((x, i) => x && data[t].slice(0, i).includes(0))
+        data[t]?.some((x, i) => x && data[t].slice(0, i).includes(0))
       ),
       Repeat
     ],
@@ -1278,11 +1282,11 @@ function Progress({ history, log, practice, suggestion, reviews }) {
           <div className="table">
             <small>Topic</small>
             <small>Previous</small>
-            <small>Latest</small>
+            <small>Latest practice</small>
           </div>
           {!keys.length && <p>No attempts yet.</p>}
           {keys.slice(0, expanded ? undefined : 5).map((t) => {
-            const values = data[t],
+            const values = data[t] || [],
               last = values.at(-1);
             return (
               <button className="row table" key={t} onClick={() => practice(t)}>
@@ -1290,6 +1294,12 @@ function Progress({ history, log, practice, suggestion, reviews }) {
                   <Tile id={t} />
                   <div>
                     {label(t)}
+                    {linked[t] && (
+                      <p>
+                        HW2 · {linked[t].questions.map(q => q.id).join(', ')}
+                        {linked[t].queries > 0 && ' · Tutor ×' + linked[t].queries}
+                      </p>
+                    )}
                     {reviews[t] && (
                       <p>
                         {reviews[t].due <= Date.now()
@@ -1304,8 +1314,8 @@ function Progress({ history, log, practice, suggestion, reviews }) {
                   </div>
                 </div>
                 <span>{statuses[values.at(-2)] || '—'}</span>
-                <em className={['neutral', '', 'pass'][last]}>
-                  {statuses[last]}
+                <em className={['neutral', '', 'pass'][last] || ''}>
+                  {statuses[last] || '—'}
                 </em>
                 <ChevronRight />
               </button>

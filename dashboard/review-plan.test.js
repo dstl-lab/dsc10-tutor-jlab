@@ -75,3 +75,35 @@ test('Tutor cache references resolve to existing problems', () => {
     assert.ok(normalize(row.body).includes(normalize(match.text).slice(0,24)),row.id);
   }
 })
+
+import { homeworkByTopic } from './homework.js';
+
+test('HW2 groups documented questions once and ignores unassigned activity', () => {
+  const counts = [2, 1, 1, 0, 1, 1, 0, 1];
+  const hw = homeworkByTopic({
+    hw2_q1_8: counts, hw2_q3_2: counts, unknown: counts, check_all: counts,
+    hw2_q9_9: counts, hw3_q1_8: counts, hw2_q2_3: Array(8).fill(0)
+  });
+  assert.deepEqual(Object.keys(hw), ['functions']);
+  assert.equal(hw.functions.queries, 2);
+  assert.deepEqual(hw.functions.questions.map(q => q.id), ['1.8', '3.2']);
+  assert.equal(hw.functions.questions[0].edits, 2);
+  assert.equal(nextReview(bank, {}, hw).reason, 'HW2 · Q1.8 · Asked the tutor');
+});
+
+test('Due practice comes first. Tutor use never changes practice scores', () => {
+  const hw = homeworkByTopic({
+    hw2_q2_4: [1, 1, 1, 0, 0, 0, 0, 0],
+    hw2_q3_2: [1, 1, 1, 0, 2, 1, 1, 2],
+    hw2_q1_6: [0, 1, 1, 0, 1, 0, 1, 0]
+  });
+  const records = {};
+  assert.equal(nextReview(bank, records, hw).t, 'aggregation');
+  assert.deepEqual(records, {});
+  records.aggregation = nextRecord(null, '05.19', 2, 100);
+  assert.equal(nextReview(bank, records, hw, 101).t, 'functions');
+  assert.equal(nextReview(bank, records, hw, 101).reason, 'HW2 · Q3.2 · Asked the tutor');
+  assert.equal(records.aggregation.score, 2);
+  records.clt = nextRecord(null, '18.17', 0, 100);
+  assert.equal(nextReview(bank, records, hw, 101).t, 'clt');
+});

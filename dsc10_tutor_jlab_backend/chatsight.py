@@ -155,6 +155,7 @@ def upsert_summary_batch(raw_body: bytes) -> dict:
             day = existing["slot"] // SLOTS_PER_DAY
             day_counts[day] = day_counts.get(day, 0) + 1
 
+        changed = False
         accepted = 0
         for key, item in validated:
             existing = store.get(key)
@@ -166,14 +167,18 @@ def upsert_summary_batch(raw_body: bytes) -> dict:
                     raise SummaryStoreError("daily summary cap reached", status=429)
                 day_counts[day] = day_counts.get(day, 0) + 1
                 store[key] = item
+                changed = True
             else:
-                existing["counts"] = [
+                merged = [
                     max(prev, nxt)
                     for prev, nxt in zip(existing["counts"], item["counts"])
                 ]
+                if merged != existing["counts"]:
+                    existing["counts"] = merged
+                    changed = True
             accepted += 1
 
-        total_bytes = _write_store(path, store)
+        total_bytes = _write_store(path, store) if changed else path.stat().st_size
 
     return {
         "ok": True,
@@ -217,14 +222,22 @@ def read_aggregated_summaries(*, hw2_only: bool = False) -> dict:
 
 
 class ChatSightSummariesHandler(APIHandler):
+    def _check_owner(self):
+        owner = os.environ.get("JUPYTERHUB_USER")
+        if owner and self.current_user.username != owner:
+            raise tornado.web.HTTPError(403)
+
+
     @tornado.web.authenticated
     def get(self):
         self.set_header("Cache-Control", "no-store")
+        self._check_owner()
         hw2_only = self.get_query_argument("assignment", "") == "hw2"
         self.finish(json.dumps(read_aggregated_summaries(hw2_only=hw2_only)))
 
     @tornado.web.authenticated
     def post(self):
+        self._check_owner()
         try:
             result = upsert_summary_batch(self.request.body)
         except SummaryStoreError as exc:

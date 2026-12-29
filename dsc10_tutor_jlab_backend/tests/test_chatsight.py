@@ -181,3 +181,23 @@ async def test_hw2_dashboard_scope(jp_fetch, tmp_path, monkeypatch):
         "unknown": [1] + [0] * 7,
         "hw2_q1_1": [2] + [0] * 7,
     }
+
+
+def test_replay_skips_disk_write(tmp_path, monkeypatch):
+    path = tmp_path / "summaries.json"
+    monkeypatch.setenv("DSC10_CHATSIGHT_SUMMARY_PATH", str(path))
+    row = dict(slot=123, notebook="hw2.ipynb", page="test", task="hw2_q3_2",
+               counts=[2, 1, 1, 0, 1, 1, 0, 2])
+
+    def send():
+        return chatsight.upsert_summary_batch(json.dumps({"rows": [row]}).encode())
+
+    initial = send()
+    def unexpected(*args):
+        raise AssertionError("a replay must not rewrite the file")
+
+    monkeypatch.setattr(chatsight, "_write_store", unexpected)
+    assert send() == initial
+    row["counts"][7] = 1
+    assert send() == initial
+    assert chatsight.read_aggregated_summaries(hw2_only=True)["hw"]["hw2_q3_2"][7] == 2

@@ -67,6 +67,7 @@ if __name__ == "__main__":
         page.context.add_cookies([dict(name="_xsrf", value="test-only", url="http://localhost/")])
         errors = []
         authenticated = set()
+        hw = {}
         page.on("pageerror", lambda error: errors.append(str(error)))
 
         def serve(route):
@@ -77,7 +78,7 @@ if __name__ == "__main__":
             if path == "practice":
                 route.fulfill(json={"log": {}, "reviews": {}})
             elif path == "summaries?assignment=hw2":
-                route.fulfill(json={"ok": True, "hw": {}})
+                route.fulfill(json={"ok": True, "hw": hw})
             elif path == "app/":
                 html = (dist / "index.html").read_text()
                 route.fulfill(content_type="text/html", body=html.replace(
@@ -93,6 +94,15 @@ if __name__ == "__main__":
         assert not page.locator('script[type=module], script[crossorigin], link[crossorigin]').count()
         check(page)
         assert authenticated == {"practice", "summaries?assignment=hw2"}
+        hw.update(hw2_q3_2=[1, 2, 2, 0, 1, 1, 0, 1], unknown=[0] * 7 + [3])
+        page.reload()
+        assert "Asked the tutor" in page.locator(".focus-card p").inner_text()
+        page.get_by_text("Progress", exact=True).first.click()
+        row = page.locator(".row.table").first.inner_text()
+        assert "HW2 · 3.2 · Tutor ×1" in row
+        assert "Solved solo" not in row and "Try again" not in row
+        page.get_by_label("Progress history").select_option("local")
+        assert not page.locator(".row.table").count()
         assert not errors, errors
         browser.close()
         print("Practice checks passed")

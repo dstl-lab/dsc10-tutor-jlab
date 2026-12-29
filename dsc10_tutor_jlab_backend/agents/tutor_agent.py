@@ -9,7 +9,7 @@ from google.genai import types
 
 from ..conversation_store import append_message, get_history, reset_history
 from ..gemini_client import get_gemini_model
-from ..tutor_preferences import personalize
+from ..tutor_preferences import needs_suggestion, personalize
 from ..prompts import FOLLOW_UP_INSTRUCTION, PROMPT_MAP
 from .lecture_search_agent import search_lecture_cells_with_agent
 
@@ -208,10 +208,6 @@ async def stream_ask_tutor(
 
     full_response = "".join(response_parts)
 
-    follow_up_task = asyncio.create_task(
-        _generate_follow_up(student_question, full_response)
-    )
-
     async def _lecture_results() -> list:
         try:
             return await asyncio.wait_for(lecture_task, timeout=30)
@@ -222,7 +218,11 @@ async def stream_ask_tutor(
 
     append_message(conversation_id, student_question, full_response)
 
-    pending: set[asyncio.Task] = {lecture_wait_task, follow_up_task}
+    pending: set[asyncio.Task] = {lecture_wait_task}
+    if prompt_mode != "append" or needs_suggestion(student_question, full_response):
+        pending.add(asyncio.create_task(
+            _generate_follow_up(student_question, full_response)
+        ))
     while pending:
         done, pending = await asyncio.wait(
             pending, return_when=asyncio.FIRST_COMPLETED

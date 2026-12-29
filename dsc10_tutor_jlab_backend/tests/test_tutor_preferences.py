@@ -194,3 +194,75 @@ def test_legacy_guided_and_no_history_on_followup(monkeypatch):
     monkeypatch.setattr(ph, "history", lambda: pytest.fail("unexpected history read"))
     prefs.save(dict(prefs.DEFAULT, adaptive=True, tone=4))
     assert prefs.RULES["tone"][4] in prefs.personalize("original", Q, ID, False)
+
+
+@pytest.mark.parametrize("message", [
+    "I tried .get('price') and got an error. Why?",
+    "I got equal areas. Is that correct?",
+    "What is the difference between density and count?",
+    "I am still stuck. How do I set this up?",
+    "No questions please. Explain the formula.",
+])
+def test_direct_requests_take_priority(message, monkeypatch):
+    prefs.save(dict(prefs.DEFAULT, adaptive=True, approach=0))
+    monkeypatch.setattr(ph, "history", lambda: pytest.fail("unnecessary history read"))
+    result = prefs.personalize("input", message, ID, first=True)
+    assert prefs.NUDGE not in result and prefs.RULES["approach"][0] not in result
+    assert not prefs.needs_suggestion(message, "Here is a hint.")
+
+
+def test_no_piled_on_questions():
+    assert not prefs.needs_suggestion("How do I start?", "Which column is numeric?")
+    assert prefs.needs_suggestion("How do I start?", "Start with the price column.")
+    assert "x/2" in prefs.turn_guidance("Still stuck with half the height")
+    assert "x/2" not in prefs.turn_guidance("Still stuck with groupby")
+
+
+@pytest.mark.parametrize("endpoint", ["ask", "ask-stream"])
+async def test_no_extra_call_after_question(endpoint, jp_fetch, monkeypatch):
+    class Runner:
+        def __init__(self, **kwargs):
+            pass
+
+        async def run_async(self, **kwargs):
+            yield SimpleNamespace(content=SimpleNamespace(parts=[
+                SimpleNamespace(text="Which column is numeric?")]))
+
+    followup = AsyncMock(return_value="unused")
+    monkeypatch.setattr(agent, "Runner", Runner)
+    monkeypatch.setattr(agent, "get_gemini_model", lambda: "test")
+    monkeypatch.setattr(agent, "search_lecture_cells_with_agent", AsyncMock(return_value=[]))
+    monkeypatch.setattr(agent, "_generate_follow_up", followup)
+    response = await jp_fetch(BASE, endpoint, method="POST",
+                              body=json.dumps(dict(student_question=Q)))
+    assert b"Which column" in response.body
+    followup.assert_not_awaited()
+
+
+def test_risky_example_constraints():
+    prefs.save(dict(prefs.DEFAULT, examples=4))
+    note = prefs.personalize("request", "If I quadruple sample size, how does my confidence interval width change?", "", True)
+    assert "ONLY one sample" in note and "Do not compare" in note
+    assert "ONLY one sample" not in prefs.personalize("request", "What is a Python list?", "", True)
+    prefs.save(dict(prefs.DEFAULT, visuals=4))
+    assert "Use symbols" in prefs.personalize("request", "Compare bins in a density histogram", ID, True)
+    assert "specifically for density" in prefs.personalize("request", "Compare a histogram with a bar chart", "", True)
+
+
+def test_style_cannot_remove_teaching_rules():
+    base = agent.PROMPT_MAP["append"]
+    assert "Leave the decisive calculation" in base
+    assert "at most one focused question" in base
+    assert "FULL width is twice" in base
+    assert "Leave the final step open" in prefs.RULES["approach"][4]
+    for mode in ["none", "override"]:
+        assert "Leave the decisive calculation" not in agent.PROMPT_MAP[mode]
+
+
+def test_why_questions_do_not_force_adaptive_guidance(monkeypatch):
+    monkeypatch.setattr(ph, "history", lambda: pytest.fail("unnecessary history read"))
+    q = "Why does grouping reduce the row count?"
+    prefs.save(ON)
+    assert prefs.personalize("input", q, "hw2_q1_6", True) == "input"
+    prefs.save(dict(prefs.DEFAULT, approach=0))
+    assert prefs.NUDGE in prefs.personalize("input", q, "hw2_q1_6", True)

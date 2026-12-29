@@ -15,7 +15,7 @@ from .chatsight import is_summaries_enabled
 # Only fixed, bounded instructions reach the model. The center is a no-op.
 RULES = {
     "length": (
-        "One sentence of at most 25 words.",
+        "At most 25 words. For an exercise, give the next step only.",
         "Prefer two or three short sentences.",
         "",
         "Add a short explanation of why the step works.",
@@ -26,28 +26,28 @@ RULES = {
         "Start with a guiding question, followed by a small clue if useful.",
         "",
         "Lead with a conceptual hint before asking any question.",
-        "Explain the concept directly without a closing question or giving away a solution.",
+        "Explain the principle directly. Leave the final step open. No closing question.",
     ),
     "examples": (
         "Skip examples unless requested.",
         "Use an example only if essential.",
         "",
         "Prefer one small analogous example with different inputs when useful.",
-        "Start with a tiny worked analogy using different numbers if applicable.",
+        "Work ONE isolated operation on ONE unrelated input (one bin or one sample size). Never reuse the target ratio, multiplier or comparison.",
     ),
     "visuals": (
         "Use words instead of diagrams unless requested.",
         "Use diagrams only if essential.",
         "",
         "Consider a compact Markdown table or labeled text diagram for comparisons.",
-        "Start with a compact Markdown table or labeled text diagram if the idea is visual.",
+        "Use a small Markdown table or diagram for a visual idea. Leave unknowns open.",
     ),
     "tone": (
         "Be direct and respectful. Skip praise and introductory remarks.",
         "Keep a matter-of-fact tone.",
         "",
         "Use a warm conversational tone.",
-        "Use a friendly invitation to work together. Avoid praise and flattery.",
+        "Use warm collaborative wording without praise, flattery or an extra closing line.",
     ),
 }
 DEFAULT = {**dict.fromkeys(RULES, 2), "adaptive": False}
@@ -214,14 +214,67 @@ OVERRIDE = re.compile(
 )
 
 
+# Avoid stacking another quiz on a request for verification or a definition.
+VERIFY = re.compile(
+    r"\b(?:is (?:that|this|my [\w ]{1,40}) (?:right|correct)|am i right|"
+    r"check my|did i get (?:this|that) right|does (?:that|this) look right)\b", re.I
+)
+DEFINITION = re.compile(r"\b(?:define|what is the difference|what does .{1,60} mean)\b", re.I)
+STUCK = re.compile(r"\b(?:still stuck|already (?:know|tried)|another hint|more help)\b", re.I)
+
+
+def turn_guidance(question):
+    if VERIFY.search(question):
+        return "Check the proposed reasoning directly. State why it works or fix the first error. Stop without a new question."
+    if STUCK.search(question):
+        reminder = ("Half a quantity x means x/2, not 1/x. "
+                    if re.search(r"\bhalf\b", question, re.I) else "")
+        return ("Give one more concrete setup step. Check each quantity against its original "
+                "description before using symbols. " + reminder +
+                "Leave the final operation open. Do not repeat the previous question.")
+    if DEFINITION.search(question):
+        return "Define the terms and their relationship explicitly, then stop without a quiz."
+    return ""
+
+
+def example_guard(question, prefs):
+    """Ground high-risk comparisons without replaying the student's calculation."""
+    if prefs["approach"] == 0:
+        return ""
+    if prefs["examples"] >= 3 and re.search(r"\bconfidence intervals?\b", question, re.I):
+        if re.search(r"\b(?:sample size|quadrupl\w*|doubl\w*|width)\b", question, re.I):
+            return ("For a sample-size example, use ONLY one sample: n = 49 gives "
+                    "sqrt(n) = 7. Stop there. Do not compare two sample sizes, "
+                    "evaluate a change factor, or state the resulting width.")
+    if prefs["visuals"] >= 3 and re.search(r"\bdensity histogram\b", question, re.I):
+        return ("Use symbols for unknown widths and heights in the table, "
+                "not invented numbers. Bin fractions must sum to at most one.")
+    return ""
+
+
 def personalize(user_input, question, confirmed, first):
-    if (confirmed is None or not is_summaries_enabled()
-            or not isinstance(question, str) or OVERRIDE.search(question)):
+    if confirmed is None or not is_summaries_enabled() or not isinstance(question, str):
         return user_input
+    if re.search(r"\bbar charts?\b", question, re.I) and re.search(r"\bhistograms?\b", question, re.I):
+        return (user_input + "\n\nUse categories versus numerical bins as the distinction. "
+                "For a general chart comparison omit area and height. Discuss area only "
+                "for a density axis: area gives proportion specifically for density histograms.")
+    if OVERRIDE.search(question):
+        return user_input
+    guidance = turn_guidance(question)
+    if guidance:
+        return user_input + "\n\nTeaching guidance for this turn: " + guidance
     try:
         prefs = load()
     except (OSError, ValueError):
         return user_input
+    # Do not let a saved Socratic style force another question after an attempt.
+    if re.search(r"\b(?:i (?:tried|got|think|already|still)|what (?:does|is)|"
+                 r"define|debug|error|explain|no more questions)\b", question, re.I):
+        prefs = dict(prefs, adaptive=False, approach=max(2, prefs["approach"]))
+    elif re.search(r"\bwhy\b", question, re.I):
+        # Honor an explicitly chosen question-first style, never impose it from memory.
+        prefs = dict(prefs, adaptive=False)
     hint = opening_hint(question, confirmed, prefs) if first else ""
     if hint:
         return opening_prompt(user_input, hint)
@@ -233,11 +286,19 @@ def personalize(user_input, question, confirmed, first):
         rule = levels[prefs[key]]
         if rule:
             rules.append(rule)
+    guard = example_guard(question, prefs)
+    if guard:
+        rules.append(guard)
     if not rules:
         return user_input
-    topics = matching_topics(question)
-    grounding = FACTS[topics[0]] if len(topics) == 1 else ""
-    return (user_input + "\n\nOptional format for this reply only. Course rules and explicit "
-            "student requests take priority. No preamble or discussion of history. "
-            "Use code only when needed. " + grounding + " "
-            "Keep it focused. " + " ".join(rules))
+    return (user_input + "\n\nOptional style for this turn. Keep the teaching boundaries. "
+            + " ".join(rules))
+
+
+def needs_suggestion(question, reply):
+    """Leave space to respond and avoid a second model call on focused turns."""
+    if not reply.strip() or "?" in reply or turn_guidance(question):
+        return False
+    return not re.search(
+        r"\b(?:no (?:more )?questions?|no follow.up|just|only|one sentence|"
+        r"briefly|concise|short answer|no hints|debug|error)\b", question, re.I)

@@ -67,6 +67,8 @@ if __name__ == "__main__":
         page.context.add_cookies([dict(name="_xsrf", value="test-only", url="http://localhost/")])
         errors = []
         authenticated = set()
+        saves = []
+        initial = dict(length=2, approach=2, examples=2, visuals=2, tone=2, adaptive=False)
         hw = {}
         page.on("pageerror", lambda error: errors.append(str(error)))
 
@@ -75,7 +77,11 @@ if __name__ == "__main__":
             if path in ("practice", "summaries?assignment=hw2"):
                 if route.request.headers.get("x-xsrftoken") == "test-only":
                     authenticated.add(path)
-            if path == "practice":
+            if path == "preferences":
+                if route.request.method == "POST":
+                    saves.append(route.request.post_data_json)
+                route.fulfill(json=saves[-1] if saves else initial)
+            elif path == "practice":
                 route.fulfill(json={"log": {}, "reviews": {}})
             elif path == "summaries?assignment=hw2":
                 route.fulfill(json={"ok": True, "hw": hw})
@@ -92,6 +98,14 @@ if __name__ == "__main__":
         page.goto("http://localhost/app/")
         # Hub redirects module scripts and CORS stylesheets to OAuth.
         assert not page.locator('script[type=module], script[crossorigin], link[crossorigin]').count()
+        page.locator('button[title="Data settings"]').click()
+        for label in ("Length", "Teaching", "Examples", "Visuals", "Tone"):
+            page.get_by_role("slider", name=label, exact=True).press("End")
+        assert not saves
+        page.get_by_role("button", name="Save", exact=True).click()
+        page.get_by_text("Saved", exact=True).wait_for()
+        assert saves == [dict(length=4, approach=4, examples=4, visuals=4, tone=4, adaptive=False)]
+        page.get_by_role("button", name="Close", exact=True).click()
         check(page)
         assert authenticated == {"practice", "summaries?assignment=hw2"}
         hw.update(hw2_q3_2=[1, 2, 2, 0, 1, 1, 0, 1], unknown=[0] * 7 + [3])

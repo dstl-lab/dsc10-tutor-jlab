@@ -1,0 +1,31 @@
+dialog:has(.ts) {width:min(800px,95vw);max-height:94dvh}
+.ts-layout {display:grid;grid-template-columns: 1fr 1fr;gap:32px;margin:22px 0}
+.ts-axis {margin-bottom:15px}
+.ts-axis b,.ts-memory {font-size:15px;font-weight:640}
+.ts-axis span {color:#116953;font-size:13px;font-weight:550}
+.ts small {text-transform:none;letter-spacing:0;color:#536e65;font-size:12px;font-weight:480}
+.ts input[type=range] {appearance:none;display:block;width:100%;height:22px;margin:2px 0;cursor:pointer;background:linear-gradient(to right,#12735a var(--fill,50%),#dce9e1 var(--fill,50%)) center/100% 5px no-repeat}
+.ts input[type=range]::-webkit-slider-thumb {appearance:none;width:17px;height:17px;border:3px solid #116453;border-radius:50%;background:#ddfa9e;box-shadow:0 1px 4px #13453240}
+.ts input[type=range]::-moz-range-thumb {width:12px;height:12px;border:3px solid #116453;border-radius:50%;background:#ddfa9e}
+.ts input:focus-visible {outline:2px solid #0a8065;outline-offset:3px}
+.ts-memory {padding-top:10px;border-top:1px solid var(--line);cursor:pointer}
+.ts-memory input {flex:none;width:19px;height:19px;accent-color:#116453;margin:3px}
+.ts-preview {align-self:start;background:linear-gradient(150deg,#f4f9e9,#e3f3ec);padding:22px;border-radius:18px}
+.ts-preview>small:first-child {font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:#116453;gap:6px}
+.ts-preview h3 {font-size:19px;margin:14px 0;line-height:1.3}
+.ts-preview p {color:#224439;font-size:15px;margin:10px 0;line-height:1.5}
+.ts-figure {padding:14px;border-radius:13px;background:#ffffffda;margin-top:16px}
+.ts-plot {height:90px;border-bottom:1px solid #579581;display:flex;align-items:end;justify-content:center}
+.ts-plot div {background:linear-gradient(#258468,#105547);color:white;border-radius:5px 5px 0 0;display:grid;place-items:center;font-size:14px;font-weight:620;transition:height .18s,width .18s}
+.ts-figure label,.ts-math {display:flex;align-items:center;justify-content:center;gap:10px;margin-top:9px;font-size:13px;color:#115749;font-weight:600}
+.ts-end {padding:15px 0;border-top:1px solid var(--line)}
+.ts .ts-save {background:#12594b;color:white;padding:9px 28px;border-radius:24px}
+.ts-end button {font-size:14px}
+.ts-end svg {width:15px}
+@media(max-width:670px){
+  .ts-layout {grid-template-columns:1fr;gap:14px}
+  dialog:has(.ts) article {padding:16px}
+  .ts-axis {margin-bottom:10px}
+  .ts-preview {padding:16px}
+}
+@media(prefers-reduced-motion:reduce){.ts-plot div{transition:none}}

@@ -78,7 +78,7 @@ async def test_settings(jp_fetch, monkeypatch):
             await jp_fetch(*ROUTE, method="POST", body=json.dumps(value))
         assert exc.value.code == 400
     await jp_fetch(*ROUTE, method="POST", body=json.dumps(ON))
-    assert prefs.load() == ON
+    assert prefs.load() == dict(prefs.DEFAULT, adaptive=True)
     assert prefs.path().stat().st_mode & 0o777 == 0o600
     assert prefs.path().stat().st_size <= 128
     monkeypatch.setenv("JUPYTERHUB_USER", "other-owner")
@@ -148,3 +148,49 @@ def test_synthetic_probes(message, tag, topic, monkeypatch):
     assert hint == prefs.FACTS[topic] + " " + prefs.NUDGE
     assert len(prefs.opening_prompt("", hint)) < 500
     assert prefs.opening_hint(message, tag) == ""
+
+
+def test_all_slider_combinations(monkeypatch):
+    from itertools import product
+    values = dict(prefs.DEFAULT)
+    monkeypatch.setattr(prefs, "load", lambda: values)
+    for levels in product(range(5), repeat=5):
+        values.update(zip(prefs.RULES, levels))
+        assert prefs.normalize(values) == values
+        assert len(json.dumps(values).encode()) <= 128
+        text = prefs.personalize("original", Q, ID, True)
+        assert (text == "original") == (levels == (2,) * 5)
+        assert len(text) < 900
+        assert ID not in text
+
+
+@pytest.mark.parametrize("key", prefs.RULES)
+def test_single_axis(key):
+    outputs = set()
+    for level in range(5):
+        prefs.save(dict(prefs.DEFAULT, **{key: level}))
+        outputs.add(prefs.personalize("original", Q, ID, True))
+        assert prefs.personalize("original", "Just a short example please", ID, True) == "original"
+        assert prefs.personalize("original", Q, None, True) == "original"
+    assert len(outputs) == 5
+
+
+async def test_slider_validation_and_reset(jp_fetch):
+    value = dict(prefs.DEFAULT, visuals=4, length=3, adaptive=True)
+    for bad in [True, -1, 5, 1.5, "3", None]:
+        with pytest.raises(HTTPClientError) as exc:
+            await jp_fetch(*ROUTE, method="POST", body=json.dumps(dict(value, tone=bad)))
+        assert exc.value.code == 400
+    await jp_fetch(*ROUTE, method="POST", body=json.dumps(value))
+    assert json.loads((await jp_fetch(*ROUTE)).body) == value
+    await jp_fetch(*ROUTE, method="POST", body=json.dumps(prefs.DEFAULT))
+    assert not prefs.path().exists()
+
+
+def test_legacy_guided_and_no_history_on_followup(monkeypatch):
+    prefs.path().parent.mkdir(exist_ok=True, parents=True)
+    prefs.path().write_text('{"style":"guided","adaptive":false}')
+    assert prefs.load() == dict(prefs.DEFAULT, approach=0)
+    monkeypatch.setattr(ph, "history", lambda: pytest.fail("unexpected history read"))
+    prefs.save(dict(prefs.DEFAULT, adaptive=True, tone=4))
+    assert prefs.RULES["tone"][4] in prefs.personalize("original", Q, ID, False)

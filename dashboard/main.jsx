@@ -398,13 +398,13 @@ function App({ profile, activity, initialPractice }) {
         )}
       </main>
       {modal === 'profile' && inLab && (
-        <Dialog title="Tutor & data" close={() => open('')}>
+        <Dialog title="Customize your tutor" close={() => open('')}>
           <TutorSettings headers={xsrfHeaders} />
-          <p>{offline ? 'New practice won’t be saved.' : 'Last 20 results per topic saved in your Jupyter home.'}</p>
+          <details><summary>Practice data</summary><p>{offline ? 'New practice won’t be saved.' : 'Last 20 results per topic saved in your Jupyter home.'}</p>
           <button onClick={forget}>Clear practice history</button>
           <p>
             Quiz grades are disconnected. Class averages are from Fall 2026.
-          </p>
+          </p></details>
         </Dialog>
       )}
       {modal === 'profile' && !inLab && (
